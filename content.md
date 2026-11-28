@@ -1,51 +1,121 @@
 ---
-title: Freelance Google Ads, Websites and Automation | Charles Bannister
-description: I’m Charles Bannister. I manage Google Ads, build websites and improve conversion rates. I also write software that connects it all together, automates the mundane, and improves performance.
+title: Make technology work better for your business | Charles Bannister
+description: I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
 ---
 
-# Google Ads that lead to real sales.
+# Make technology work better for your business.
 
-I’m Charles Bannister. I manage Google Ads, build websites and improve conversion rates. I *also* write software that connects it all together, automates the mundane, and improves performance.
+I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
+From eliminating repetitive work to building entirely new systems, I identify where technology can make a meaningful difference and make it happen.
 
-[Ask for a free consultation](src/contact.html) · [See my work](src/work.html)
+[Book a free introductory call](src/contact.html) · [Find the job worth fixing first](src/calculator.html)
 
-- About 14 years in marketing and technology
-- Millions of US dollars in ad spend I’ve helped manage
-- Work directly with me. I do the account work myself.
+- Works with the tools you already use
+- Fixed price, agreed upfront
+- Yours to keep
 
-Client logos: GoDaddy, Purple, LightHub Direct, Steel Landscaping Co. and Kitchen Provisions.
+Software, AI systems, data pipelines and automations for businesses ranging from small independent companies to **GoDaddy**. [Read client reviews](src/reviews.html)
 
-## What I can help with
+## What could your business be doing better?
 
-- [Google Ads management](src/google-ads.html)
-- [End-to-end paid marketing](src/end-to-end.html)
-- [Websites, landing pages and CRO](src/websites.html)
-- [Custom software and automation](src/automation.html)
+Most businesses have processes that are more complicated, expensive or time-consuming than they need to be.
+Perhaps your team spends hours producing reports, transferring information between systems or completing repetitive administrative tasks. Perhaps you’re interested in AI but aren’t sure how to put it to practical use.
+**You don’t need to know what technology you need. Identifying the right solution is part of what I do.**
 
-## Selected work
+## Does this sound like you?
 
-[Campaign Zip Sync](src/campaign-zip-sync.html) adjusts where Google Ads run so the business can stop paying for clicks in ZIP codes where nobody buys the resulting calls.
+- Have significant repetitive, computer-based work.
+- Have established processes but operational inefficiencies.
+- Want to benefit from AI but lack implementation expertise.
+- Cannot justify hiring a full-time software engineer.
+- Have sufficient resources to invest in improving operations.
 
-## Google Ads software I’ve worked on
+## Are you interested in:
 
-I built [Shabba](https://shabba.io/) for people who manage Google Ads, and publish free Google Ads scripts there. I’ve also worked on [AdEvolver](https://adevolver.com/), which brings account trends, budget pacing and alerts together for agencies.
+- Increasing profitability without increasing headcount.
+- Reducing administrative workloads.
+- Getting more value from existing employees.
+- Remaining competitive as technology evolves.
+- Removing operational bottlenecks.
+- Reducing dependence on individual employees and their knowledge.
 
-## What clients say
+How I can help
 
-[Read client reviews](src/reviews.html).
+### AI integration
+Put AI to practical use across your business. Build intelligent assistants, improve decision-making, automate complex tasks and make your company’s knowledge more accessible.
 
-## How we’d get started
+### Business process automation
+Reduce repetitive work, connect existing systems and free up your team’s time to focus on more valuable activities.
 
-Start with a free consultation. For Google Ads enquiries, I follow it with a complimentary account review and a short video. We can schedule another call if you’d like to go through what I found.
+### Custom software
+Build tools around the way your business actually works, rather than changing the way you work to accommodate existing software.
 
-## A few questions you might have
+### Data and reporting
+Bring information together, automate reporting and give your team better visibility into business performance.
 
-[See how I work](src/how-i-work.html), how monthly fees are agreed and what’s included in a paid audit.
+### Technology strategy
+Understand what’s possible, where to invest and how to introduce new technology without unnecessary cost or complexity.
 
-## Let’s see if we’re a good fit.
+### Team enablement
+Help your employees become more confident and capable with AI, automation and modern software tools.
 
-Tell me what you want to improve. We’ll talk through what you’ve tried, what’s getting in the way and where I can help.
+[See all services in detail](src/services.html)
 
-Born and Raised: Oswaldtwistle, Lancashire
+## Practical solutions. Not technology for the sake of it.
 
-Calling Home: Chicago, IL
+Sometimes the best solution is a simple automation. Sometimes it’s an internal application, an AI assistant or an entirely new system.
+I work independently of particular software providers and technologies, choosing solutions based on what makes sense for your business.
+The goal is to make your business more capable, not more complicated.
+
+## From idea to implementation
+
+1. **Understand** Explore how your business operates, identify inefficiencies and understand what you’re trying to achieve.
+2. **Prioritise** Identify opportunities based on their potential value, cost and complexity.
+3. **Build** Implement practical solutions that fit into your existing business operations.
+4. **Improve** Measure the results, refine what works and identify further opportunities.
+
+## Real businesses. Real systems.
+
+### The ads were running. Nobody could buy the calls.
+A tool that checks a buyer feed every 15 minutes and updates Google Ads to match.
+
+### Taking the paperwork off a compliance business.
+Measuring hours before and after. Results to follow.
+
+[See all work and results](src/work.html)
+
+## Which repetitive job should you fix first?
+
+List the jobs your team repeats and see what each one adds up to over a year. Instant results, no sign-up.
+[Try the calculator](src/calculator.html)
+
+## No black boxes.
+
+You should understand what you’re paying for and be able to run it without me.
+
+### Written documentation
+How the system works and the rules it follows, in plain English, so the knowledge stays with your business.
+
+### Training for your team
+Your people know how to use it, check it and make small changes themselves.
+
+### A target agreed upfront
+Before any work starts, we agree what success looks like, in hours, money or errors, and measure it after launch.
+
+## Commercial experience. Technical expertise.
+
+I’ve spent the past eight years helping businesses solve problems through technology, combining commercial experience with hands-on software engineering.
+My work includes building software, AI systems, data pipelines and automations for businesses ranging from small independent companies to GoDaddy.
+I’m also the founder of **AdEvolver** and **Shabba**, two software platforms designed to help marketing professionals work more efficiently.
+
+## Let’s find out what’s possible.
+
+You don’t need a project specification, a technical background or even a clear idea of what you want to build.
+An initial conversation is an opportunity to explore how your business works and where technology could make a difference.
+
+1. **Free call** We talk about how your business works and where time goes.
+2. **Review** I look at the work in detail and list the best opportunities.
+3. **Fixed-price proposal** A clear scope, price and timeline for the one worth doing first.
+4. **Build and launch** Working on your real data, with your team trained.
+
+[Book a free introductory call](src/contact.html)

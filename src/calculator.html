@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="List the repetitive jobs your team does and see what they add up to over a year, and which one to fix first."><link rel="canonical" href="calculator.html"><link rel="icon" href="favicon.ico"><title>Busywork calculator | Charles Bannister</title><script src="theme.js"></script><link rel="stylesheet" href="consultancy.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">Charles Bannister</a><div class="navlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="calculator.html" aria-current="page">Calculator</a> <a href="about.html">About</a></div><a class="talk" href="contact.html">Book a free call</a></nav></header>
+<main id="main">
+<section class="wrap home-intro">
+  <p class="kicker">Busywork calculator</p>
+  <h1>Which job should you <em>fix first</em>?</h1>
+  <p class="lead">List the jobs your team does over and over. You’ll see what each one adds up to over a year, and which is the best place to start. It all runs in your browser and nothing is saved or sent.</p>
+</section>
+<section class="wrap calc">
+  <form id="calc" class="calc-form" onsubmit="return false">
+    <fieldset><legend>Your repetitive jobs</legend>
+      <p class="hint">We’ve filled in three common examples. Change them, delete them or add your own.</p>
+      <div id="tasks" class="tasks"></div>
+      <button type="button" id="add" class="addtask">+ Add another job</button>
+    </fieldset>
+    <fieldset><legend>What does an hour of your team’s time cost?</legend>
+      <p class="hint">Include employer costs such as payroll taxes and benefits. If you’re not sure, $40 is a reasonable US average for office work.</p>
+      <div class="money"><span>$</span><input type="number" id="rate" min="10" max="500" step="5" value="40" aria-label="Cost per hour in dollars"><span>an hour</span></div>
+    </fieldset>
+  </form>
+  <aside class="results" aria-live="polite">
+    <p class="kicker">Over a year</p>
+    <div class="big"><span id="rHours">0</span><small>hours on these jobs</small></div>
+    <dl>
+      <div><dt>That’s about</dt><dd id="rWeeks">0 working weeks</dd></div>
+      <div><dt>Cost of that time</dt><dd id="rCost">$0</dd></div>
+      <div><dt>Each month</dt><dd id="rMonth">0 hours</dd></div>
+    </dl>
+    <div class="saving"><p class="kicker">Start here</p>
+      <p class="first"><strong id="rFirst">–</strong> <span id="rFirstWhy"></span></p>
+      <ol id="rRank" class="rank"></ol>
+    </div>
+    <div class="saving"><p class="kicker">Worth spending</p>
+      <p class="back">Taking the routine steps out of these jobs could free about <strong id="rFree">0 hours</strong> a year. A project costing up to <strong id="rBudget">$0</strong> would pay for itself within twelve months.</p>
+    </div>
+    <a class="button" href="contact.html">Talk through these numbers</a>
+    <details><summary>The maths</summary>
+      <p>Each job: minutes each time × people doing it × times a year. A daily job counts 230 working days, a weekly job 46 weeks and a monthly job 12 months, allowing for holidays.</p>
+      <p>A working week is 37.5 hours.</p>
+      <p>The share that could be automated depends on how you describe each job: 75% for “same steps every time”, 50% for “mostly the same” and 20% for “needs judgement”. Jobs are ranked by the dollar value of that share.</p>
+      <p>These are rough estimates. On a free call we can look at your real processes.</p>
+    </details>
+  </aside>
+</section>
+</main>
+<footer><div class="wrap"><div><a class="brand" href="index.html">Charles Bannister</a><p>AI, automation and custom software.<br>Born and raised in Oswaldtwistle, Lancashire. Based in Chicago.</p></div><div class="footlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="calculator.html">Calculator</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="reviews.html">Client reviews</a> <a href="https://www.linkedin.com/in/charles-bannister/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/charlesbannister" target="_blank" rel="noopener">GitHub</a></div></div></footer>
+<template id="row">
+  <div class="task">
+    <label class="tname">Job<input name="name"></label>
+    <label>Every<select name="freq"><option value="230">day</option><option value="46">week</option><option value="12">month</option></select></label>
+    <label>Minutes each<input name="mins" type="number" min="1" max="2000"></label>
+    <label>People<input name="people" type="number" min="1" max="200"></label>
+    <label class="tkind">How it’s done<select name="kind"><option value="0.75">Same steps every time</option><option value="0.5">Mostly the same</option><option value="0.2">Needs judgement</option></select></label>
+    <button type="button" class="remove" aria-label="Remove this job">×</button>
+  </div>
+</template>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},list=$('tasks'),tpl=$('row');
+  var money=function(n){return '$'+(Math.round(n/100)*100).toLocaleString('en-US')};
+  var num=function(n){return Math.round(n).toLocaleString('en-US')};
+  var examples=[
+    ['Building the weekly sales report','46',90,1,'0.75'],
+    ['Copying orders into the accounts system','230',25,1,'0.75'],
+    ['Chasing customers for missing details','230',15,2,'0.5']];
+  function add(t){
+    var r=tpl.content.firstElementChild.cloneNode(true),f=function(n){return r.querySelector('[name='+n+']')};
+    f('name').value=t[0];f('freq').value=t[1];f('mins').value=t[2];f('people').value=t[3];f('kind').value=t[4];
+    r.querySelector('.remove').onclick=function(){r.remove();calc()};
+    list.appendChild(r);
+  }
+  function calc(){
+    var rate=Math.max(+$('rate').value||0,0),rows=[].slice.call(list.querySelectorAll('.task')),total=0,free=0,jobs=[];
+    rows.forEach(function(r,i){
+      var g=function(n){return r.querySelector('[name='+n+']').value};
+      var hrs=(+g('mins')||0)/60*(+g('people')||0)*(+g('freq'));
+      var save=hrs*(+g('kind'));total+=hrs;free+=save;
+      jobs.push({name:g('name')||('Job '+(i+1)),hrs:hrs,save:save});
+    });
+    jobs.sort(function(a,b){return b.save-a.save});
+    $('rHours').textContent=num(total);
+    $('rWeeks').textContent=(total/37.5).toFixed(1)+' working weeks';
+    $('rCost').textContent=money(total*rate);
+    $('rMonth').textContent=num(total/12)+' hours';
+    $('rFree').textContent=num(free)+' hours';
+    $('rBudget').textContent=money(free*rate);
+    var top=jobs[0];
+    $('rFirst').textContent=top&&top.hrs?top.name:'Add a job to see where to start';
+    $('rFirstWhy').textContent=top&&top.hrs?'could free about '+num(top.save)+' hours ('+money(top.save*rate)+') a year.':'';
+    var max=top?top.save||1:1;
+    $('rRank').innerHTML=jobs.map(function(j){var p=Math.round(j.save/max*100);return '<li><span>'+j.name.replace(/</g,'&lt;')+'</span><i style="width:'+p+'%"></i><b>'+num(j.save)+' h</b></li>'}).join('');
+  }
+  examples.forEach(add);
+  $('add').onclick=function(){add(['','46',30,1,'0.5']);calc();list.lastElementChild.querySelector('input').focus()};
+  document.getElementById('calc').addEventListener('input',calc);
+  document.getElementById('calc').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body></html>

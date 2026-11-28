@@ -22,7 +22,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   button.textContent = 'Sending…';
   error.hidden = true;
-  data.message = 'Enquiry: ' + data.service + '\n\n' + message;
+  data.message = 'Team size: ' + data.service + '\n\n' + message;
   delete data.service;
 
   try {

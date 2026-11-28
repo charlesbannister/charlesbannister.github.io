@@ -17,22 +17,29 @@ function readRequired(relativePath) {
   return readFileSync(filePath, "utf8");
 }
 
-test("homepage offers freelance services and uses one tools marquee", () => {
+test("homepage sells AI, automation and custom software and links the new pages", () => {
   const html = readRequired("src/index.html");
 
   assert.match(html, /Charles Bannister/);
-  for (const page of ["google-ads", "end-to-end", "websites", "automation"]) {
+  for (const page of ["services", "work", "calculator", "about", "contact"]) {
     assert.match(html, new RegExp(`href="${page}\\.html"`));
-    assert.doesNotMatch(readRequired(`src/${page}.html`), /class="logo-marquee"/);
+    const sub = readRequired(`src/${page}.html`);
+    assert.match(sub, /href="consultancy\.css"/);
+    assert.doesNotMatch(sub, /name="robots" content="noindex|class="mocknote"|Placeholder/);
   }
-  assert.equal([...html.matchAll(/class="logo-marquee /g)].length, 1);
-  assert.match(html, /id="services"[\s\S]*?class="logo-marquee /);
-  assert.doesNotMatch(html, /data-marquee-toggle|name="robots" content="noindex/);
+  assert.doesNotMatch(html, /name="robots" content="noindex|class="mocknote"/);
   assert.doesNotMatch(html, /mailto:|id="mockups"|Client mockups/);
 });
 
+test("calculator ranks jobs in the browser and sends nothing", () => {
+  const html = readRequired("src/calculator.html");
+  assert.match(html, /id="tasks"/);
+  assert.match(html, /id="rRank"/);
+  assert.doesNotMatch(html, /fetch\(|<form[^>]*action=/);
+});
+
 test("external links open a new tab and internal links stay in the current tab", () => {
-  for (const page of ["index", "about", "automation", "campaign-zip-sync", "contact", "end-to-end", "google-ads", "how-i-work", "reviews", "websites", "work"]) {
+  for (const page of ["index", "about", "automation", "calculator", "campaign-zip-sync", "contact", "services", "end-to-end", "google-ads", "how-i-work", "reviews", "websites", "work"]) {
     const html = readRequired(`src/${page}.html`);
     for (const [link, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
       if (href.startsWith("https://")) {
