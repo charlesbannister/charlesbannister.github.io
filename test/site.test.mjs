@@ -187,3 +187,23 @@ test("reading index lists each article once, in descending publication order", (
   assert.ok(dates.every(Number.isFinite));
   assert.deepEqual(dates, [...dates].sort((a, b) => b - a));
 });
+
+test("food meals have unique titles, known pantry ingredients and oat and cereal breakfasts", async () => {
+  const { recipeIngredients } = await import("../src/food/pantry.js");
+  const { meals } = await import("../src/food/recipes.js");
+  const { popularMeals } = await import("../src/food/popular-meals.js");
+  const { sourcedMeals } = await import("../src/food/sourced-meals.js");
+  const { items } = await import("../src/food/a-la-carte.js");
+  const all = [...sourcedMeals, ...meals, ...popularMeals, ...items];
+
+  const titles = all.map(recipe => recipe.title.toLowerCase());
+  assert.deepEqual(titles.filter((title, index) => titles.indexOf(title) !== index), []);
+  const unknown = all.flatMap(recipe => recipeIngredients(recipe))
+    .filter(ingredient => ingredient.missing).map(ingredient => ingredient.text);
+  assert.deepEqual(unknown, []);
+
+  const breakfasts = [...sourcedMeals, ...meals].filter(recipe => recipe.category === "Breakfast");
+  for (const word of ["porridge", "overnight oats", "granola", "muesli", "cornflakes"]) {
+    assert.ok(breakfasts.some(recipe => `${recipe.title} ${recipe.ingredients}`.toLowerCase().includes(word)), word);
+  }
+});

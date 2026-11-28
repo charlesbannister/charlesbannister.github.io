@@ -34,6 +34,8 @@ Use `python3 tools/update-food-catalog.py --check-source "RecipeTin Eats"` to ch
 
 Publisher recipe indexes help find candidates. [Budget Bytes recipe index](https://www.budgetbytes.com/index/) · [King Arthur Baking recipes](https://www.kingarthurbaking.com/recipes)
 
+Meals taken from publisher sites (NHS, Jamie Oliver, RecipeTin Eats, King Arthur Baking and others in the allowed list) live in `tools/food-sourced-meals.json`. Keep the original quantities, write the method in your own words and link the original; no rating threshold applies. BBC sites ask automated tools not to read their recipes, so add those by hand only. Each ingredient must match an item in `src/food/pantry-items.js`; `npm test` lists any that don't.
+
 ## Contact form
 
 The homepage form posts JSON to a small AWS Lambda (function URL) in the Shabba AWS account (`216989108664`, `us-east-2`, stack `charlesbannister-contact-form`). It emails each message to Charles through SES from `hello@charlesbannister.com`, with the visitor as Reply-To, then sends the visitor a fixed thank-you email (no form text is echoed, so the form can't be used to send other people's words). The reply text is the `AckText` stack parameter. Spam guards: hidden `website` honeypot, at least 3 seconds on the page, length limits, 5 messages an hour per IP. Logs: CloudWatch `/aws/lambda/charlesbannister-contact-form` (one JSON line per request, no message text).

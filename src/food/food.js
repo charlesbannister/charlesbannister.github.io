@@ -2,14 +2,15 @@ import { items } from "./a-la-carte.js";
 import { getUnavailableIds, pantryGroups, pantryLabels, recipeIngredients, saveUnavailableIds } from "./pantry.js";
 import { popularMeals } from "./popular-meals.js";
 import { meals } from "./recipes.js";
+import { sourcedMeals } from "./sourced-meals.js";
 
 const sections = [
   {
     id: "meals",
-    entries: [...meals, ...popularMeals],
-    filters: ["All", "Dinner", "Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Wraps & burgers", "Seafood"],
+    entries: [...sourcedMeals, ...meals, ...popularMeals],
+    filters: ["All", "Dinner", "Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Curry & traybakes", "Wraps & burgers", "Seafood"],
     noun: "meal",
-    placeholder: "Try salmon rice",
+    placeholder: "Try porridge or salmon",
     selected: "All",
   },
   {

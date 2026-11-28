@@ -16,12 +16,16 @@ from urllib.robotparser import RobotFileParser
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tools/food-a-la-carte.json"
 POPULAR_DATA = ROOT / "tools/food-popular-picks.json"
+SOURCED_DATA = ROOT / "tools/food-sourced-meals.json"
 OUTPUT = ROOT / "src/food/a-la-carte.js"
 POPULAR_OUTPUT = ROOT / "src/food/popular-meals.js"
+SOURCED_OUTPUT = ROOT / "src/food/sourced-meals.js"
 AGENT = "CharlesBannisterFoodRecipeIndex/1.0 (+https://charlesbannister.com/food/)"
 CATEGORIES = ("Sides", "Standalone mains", "Starters", "Snacks")
-MEAL_CATEGORIES = ("Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Wraps & burgers", "Seafood")
+MEAL_CATEGORIES = ("Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Wraps & burgers", "Seafood", "Curry & traybakes")
 SOURCE_URLS = {
+    "NHS": r"https://www\.nhs\.uk/healthier-families/recipes/[a-z0-9-]+/",
+    "Jamie Oliver": r"https://www\.jamieoliver\.com/recipes/[a-z0-9-]+/[a-z0-9-]+/?",
     "BBC Food": r"https://www\.bbc\.co\.uk/food/recipes/[a-z0-9_]+",
     "Good Food": r"https://www\.bbcgoodfood\.com/recipes/[a-z0-9-]+",
     "RecipeTin Eats": r"https://www\.recipetineats\.com/[a-z0-9-]+/",
@@ -187,7 +191,11 @@ def load_catalog():
             raise ValueError(f"Invalid section or dinner status for {pick.get('title')}")
     validate_items(items, CATEGORIES)
     validate_items(meals, MEAL_CATEGORIES)
-    return items, meals
+    sourced = load_array(SOURCED_DATA)
+    if any(not item.get("source") or type(item.get("dinner")) is not bool for item in sourced):
+        raise ValueError(f"Every entry in {SOURCED_DATA.name} needs a source and a dinner status")
+    validate_items(meals + sourced, MEAL_CATEGORIES)
+    return items, meals, sourced
 
 
 def write_module(path, name, items, check):
@@ -198,7 +206,7 @@ def write_module(path, name, items, check):
         if not path.exists() or path.read_text(encoding="utf-8") != module:
             raise ValueError(f"{path.name} is stale. Run python3 tools/update-food-catalog.py.")
     else:
-        path.write_text(module, encoding="utf-8")
+        path.write_text(module, encoding="utf-8", newline="\n")
 
 
 def main():
@@ -210,11 +218,11 @@ def main():
     parser.add_argument("--url", action="append", help="candidate recipe URL to check; repeat to check a batch")
     options = parser.parse_args()
     try:
-        items, meals = load_catalog()
+        items, meals, sourced = load_catalog()
         source_name = "Good Food" if options.check_good_food else options.check_source
         if source_name:
             urls = options.url or [
-                item["source"]["url"] for item in items + meals
+                item["source"]["url"] for item in items + meals + sourced
                 if (item.get("source") or {}).get("name") == source_name
             ]
             return check_sources(source_name, sorted(set(urls)))
@@ -222,6 +230,7 @@ def main():
             parser.error("--url requires --check-source")
         write_module(OUTPUT, "items", items, options.check)
         write_module(POPULAR_OUTPUT, "popularMeals", meals, options.check)
+        write_module(SOURCED_OUTPUT, "sourcedMeals", sourced, options.check)
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1

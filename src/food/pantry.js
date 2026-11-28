@@ -33,7 +33,23 @@ const equivalentItems = {
   "mustard": ["dijon", "english-mustard", "french-mustard"],
   "vinaigrette": ["cheese-vinaigrette", "italian-dressing"],
   "lemon juice": ["lemons", "bottled-lemon-juice"],
-  "lime": ["lime-juice"],
+  "lime": ["limes", "lime-juice"],
+  "potato": ["potatoes", "jacket-potatoes"],
+  "potatoes": ["potatoes", "jacket-potatoes"],
+  "green chilies": ["fresh-chillies", "green-chilies"],
+  "boiling water": [],
+  "vinegar": ["red-wine-vinegar", "white-wine-vinegar"],
+  "nut butter": ["peanut-butter"],
+  "chicken pieces": ["chicken-breast", "chicken-thighs"],
+  "flatbreads": ["flatbreads", "tortillas"],
+  "frozen berries": ["frozen-berries", "raspberries", "blueberries"],
+  "frozen fruit": ["frozen-berries", "mango", "peaches"],
+  "fresh fruit": ["bananas", "apples", "pears", "oranges", "frozen-berries", "raspberries", "blueberries"],
+  "mixed nuts": ["almonds", "hazelnuts", "pecans", "walnuts", "peanuts"],
+  "vegetable or chicken stock": ["vegetable-stock", "chicken-broth", "chicken-bouillon"],
+  "chicken or vegetable stock": ["vegetable-stock", "chicken-broth", "chicken-bouillon"],
+  "beef or vegetable stock": ["vegetable-stock", "beef-bouillon"],
+  "beef or chicken stock": ["beef-bouillon", "chicken-broth", "chicken-bouillon"],
   "yeast": ["instant-yeast", "active-yeast"],
   "chicken": ["chicken-breast", "chicken-thighs"],
   "noodles": ["pasta", "rice-ramen"],
@@ -66,7 +82,7 @@ export function saveUnavailableIds(unavailableIds) {
 }
 
 const AMOUNT = /^(?:about\s+)?[0-9⅛¼⅓⅜½⅝⅔¾⅞]+(?:[ ./⁄–—-]+[0-9⅛¼⅓⅜½⅝⅔¾⅞]+)*\s*/u;
-const MEASUREMENT = /^(?:(?:heaped|level)\s+)?(?:cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|grams?|kg|g|oz|ounces?|lbs?|pounds?|ml|liters?|milliliters?|slices?|strips?|knobs?|pinches?|pinch|dash|drops?|cloves?|handfuls?)\b\.?\s*(?:of\s+)?/;
+const MEASUREMENT = /^(?:(?:heaped|level)\s+)?(?:cups?|tbsp\.?|tsp\.?|tablespoons?|teaspoons?|grams?|kg|g|oz|ounces?|lbs?|pounds?|ml|liters?|litres?|milliliters?|cm|bunch(?:es)?|thumb|slices?|strips?|knobs?|pinches?|pinch|dash|drops?|cloves?|handfuls?)\b\.?\s*(?:of\s+)?/;
 const PREP_PREFIX = /^(?:(?:thinly|finely|freshly)\s+)?(?:boneless|skinless|peeled|grated|thin|thick|drained|rinsed|sliced|shredded|diced|cubed|chopped|crumbled|softened|melted|large|small|medium|dry|cold|chilled|hot|warm|lukewarm|thawed|cooked|cans?)\b\s*/;
 const OPTIONAL = /(?:\(\s*optional\s*\)|,\s*optional\b|\bif desired\b)/i;
 
