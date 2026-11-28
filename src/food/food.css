@@ -1459,6 +1459,10 @@ dialog:has(> .timer-tray:not([hidden])) .focus-result { padding-bottom: 150px; }
   body:has(#shopping-panel:not([hidden])) :is(header, .timer-tray) { display: none; }
 }
 
+/* ---------- À la carte food types ---------- */
+.filters:has(+ .type-filters) { margin-bottom: 12px; }
+.type-filters { padding-top: 12px; border-top: 1px solid var(--line); }
+
 /* ---------- The week's meals ---------- */
 .week {
   display: grid;

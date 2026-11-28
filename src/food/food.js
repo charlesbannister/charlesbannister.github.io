@@ -1,6 +1,8 @@
 import { items } from "./a-la-carte.js";
 import { openCookMode } from "./cook-mode.js";
 import { methodSteps } from "./durations.js";
+import { foodTypes, typesOf } from "./food-types.js";
+import { mealParts } from "./meal-parts.js";
 import {
   addCustomItem, getUnavailableIds, isCustomItem, OTHER_GROUP, pantryGroups, pantryLabels, recipeIngredients,
   removeCustomItem, saveUnavailableIds,
@@ -15,10 +17,20 @@ import { hasTimers, onTimersChange } from "./timers.js";
 const FAVOURITES = "★ Favourites";
 const FAVOURITES_KEY = "food-favourites-v1";
 
+const ALL_FOOD = "All food";
+const allMeals = [...sourcedMeals, ...meals, ...popularMeals];
+// À la carte also lists every meal that is one dish; combined meals are there as their separate parts.
+const alaCarte = [...items, ...allMeals.filter(({ title }) => !Object.hasOwn(mealParts, title))];
+const itemSet = new Set(items);
+function courseOf(recipe) {
+  if (itemSet.has(recipe)) return recipe.category;
+  return recipe.category === "Breakfast" ? "Breakfast" : "Standalone mains";
+}
+
 const sections = [
   {
     id: "meals",
-    entries: [...sourcedMeals, ...meals, ...popularMeals],
+    entries: allMeals,
     filters: ["All", FAVOURITES, "Dinner", "Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Curry & traybakes", "Wraps & burgers", "Seafood"],
     noun: "meal",
     placeholder: "Try porridge or salmon",
@@ -26,8 +38,11 @@ const sections = [
   },
   {
     id: "a-la-carte",
-    entries: items,
-    filters: ["All", FAVOURITES, "Sides", "Standalone mains", "Starters", "Snacks"],
+    entries: alaCarte,
+    filters: ["All", FAVOURITES, "Sides", "Standalone mains", "Starters", "Snacks", "Breakfast"],
+    course: courseOf,
+    types: [ALL_FOOD, ...foodTypes],
+    selectedType: ALL_FOOD,
     noun: "dish",
     placeholder: "Try broccoli or rice",
     selected: "All",
@@ -144,7 +159,8 @@ function render() {
     if (section.selected === "All") matchesFilter = true;
     else if (section.selected === FAVOURITES) matchesFilter = favourites.has(recipe.title);
     else if (section.selected === "Dinner") matchesFilter = recipe.dinner;
-    else matchesFilter = recipe.category === section.selected;
+    else matchesFilter = (section.course?.(recipe) ?? recipe.category) === section.selected;
+    if (section.types && section.selectedType !== ALL_FOOD) matchesFilter &&= typesOf(recipe).has(section.selectedType);
     const searchable = [recipe.title, recipe.description, recipe.ingredients].join(" ").toLowerCase();
     return matchesFilter && terms.every((term) => searchable.includes(term));
   });
@@ -249,20 +265,26 @@ for (const [index, section] of sections.entries()) {
 
   if (!section.entries) continue;
   section.grid = section.panel.querySelector(".grid");
-  const filterGroup = section.panel.querySelector(".filters");
-  for (const name of section.filters) {
+  addChips(section.panel.querySelector(".filters"), section.filters, section.selected, (name) => { section.selected = name; });
+  if (section.types) {
+    addChips(section.panel.querySelector(".type-filters"), section.types, section.selectedType, (name) => { section.selectedType = name; });
+  }
+}
+
+function addChips(group, names, selected, choose) {
+  for (const name of names) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "chip";
     button.textContent = name;
-    button.setAttribute("aria-pressed", String(section.selected === name));
+    button.setAttribute("aria-pressed", String(name === selected));
     button.addEventListener("click", () => {
-      filterGroup.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      group.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
       button.setAttribute("aria-pressed", "true");
-      section.selected = name;
+      choose(name);
       render();
     });
-    filterGroup.append(button);
+    group.append(button);
   }
 }
 

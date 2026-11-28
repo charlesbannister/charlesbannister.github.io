@@ -1,5 +1,936 @@
 [
   {
+    "category": "Standalone mains",
+    "title": "Breaded chicken cutlets",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · ½ tsp paprika · ½ tsp garlic powder · salt · vegetable oil",
+    "method": "Halve the chicken breasts through the middle and pound them to an even ½ inch. Season the flour, beat the eggs and mix the crumbs with paprika and garlic powder. Coat each cutlet in flour, egg and crumbs, pressing firmly. Fry in a shallow layer of hot oil for 3 to 4 minutes per side, until golden and 165°F inside. Drain on a rack and salt while hot."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Oven-baked breaded chicken cutlets",
+    "minutes": 30,
+    "ingredients": "2 chicken breasts · 2 tbsp mayonnaise · 1 tbsp Dijon mustard · 1 cup panko breadcrumbs · 1 tbsp olive oil · salt",
+    "method": "Heat the oven to 425°F. Toast the panko with the oil in a pan until golden. Halve the chicken breasts into thin cutlets, spread with mayonnaise and mustard, then press into the crumbs. Bake on a rack for 14 to 18 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Parmesan breaded chicken cutlets",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · ¾ cup panko breadcrumbs · ½ cup parmesan · olive oil · black pepper",
+    "method": "Cut the chicken into thin cutlets. Coat in flour, then beaten egg, then panko mixed with grated parmesan and pepper. Fry in olive oil over medium heat for 3 to 4 minutes per side, until deep golden and 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Panko chicken katsu cutlets",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ¼ cup cornstarch · 2 eggs · 1 cup panko breadcrumbs · vegetable oil · salt",
+    "method": "Pound the chicken breasts to ½ inch and salt them. Coat in cornstarch, beaten egg and panko. Fry in a shallow layer of hot oil for 3 to 4 minutes per side, until crisp and 165°F inside. Rest for two minutes and slice into strips."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Chicken parmigiana cutlets",
+    "minutes": 35,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · ¾ cup marinara sauce · ½ cup mozzarella · 2 tbsp parmesan · olive oil",
+    "method": "Heat the oven to 425°F. Bread thin chicken cutlets in flour, egg and crumbs and brown them in oil for 2 to 3 minutes per side. Top with marinara and both cheeses. Bake for 10 to 12 minutes, until bubbling and 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Hot honey breaded chicken cutlets",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup panko breadcrumbs · ½ tsp paprika · 2 tbsp hot honey · vegetable oil",
+    "method": "Bread thin chicken cutlets in seasoned flour, egg and panko mixed with paprika. Fry for 3 to 4 minutes per side, until 165°F inside. Drizzle with warmed hot honey."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Lemon and herb breaded chicken cutlets",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · 1 lemon · 1 tsp herbs de Provence · olive oil",
+    "method": "Mix the crumbs with the herbs and grated lemon zest. Bread thin chicken cutlets in flour, egg and crumbs. Fry for 3 to 4 minutes per side, until 165°F inside, and serve with lemon wedges."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Chicken schnitzel",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · 1 lemon · vegetable oil",
+    "method": "Pound the chicken as thin as you can, about ¼ inch. Coat in flour, egg and crumbs without pressing hard. Fry in hot oil for 2 to 3 minutes per side, until 165°F inside. Serve with lemon."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Breaded chicken tenders",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · ½ cup plain flour · 2 eggs · 1 cup panko breadcrumbs · ½ tsp garlic powder · ½ tsp paprika · vegetable oil",
+    "method": "Cut the chicken into strips. Coat in seasoned flour, egg and panko. Fry for 3 minutes per side, or bake at 425°F for 15 to 18 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Cornflake chicken tenders",
+    "minutes": 30,
+    "ingredients": "2 chicken breasts · 2 cups cornflakes · 1 egg · 2 tbsp yogurt · ½ tsp paprika · salt · 1 tbsp vegetable oil",
+    "method": "Heat the oven to 425°F. Coat chicken strips in egg beaten with yogurt, then in crushed cornflakes mixed with paprika, salt and oil. Bake on a rack for 15 to 18 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Buttermilk popcorn chicken",
+    "minutes": 30,
+    "ingredients": "2 chicken breasts · ½ cup buttermilk · 1 cup plain flour · ¼ cup cornstarch · 1 tsp paprika · salt · vegetable oil",
+    "method": "Cut the chicken into bite-size pieces and soak in buttermilk for 10 minutes. Toss in flour, cornstarch, paprika and salt. Fry in batches for 4 to 5 minutes, until crisp and 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Breaded turkey cutlets",
+    "minutes": 25,
+    "ingredients": "300g turkey breast · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · 1 lemon · vegetable oil",
+    "method": "Slice and pound the turkey into thin cutlets. Coat in flour, egg and crumbs. Fry for 3 minutes per side, until 165°F inside, and serve with lemon."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Breaded white fish fillets",
+    "minutes": 25,
+    "ingredients": "2 white fish fillets · ¼ cup plain flour · 1 egg · 1 cup panko breadcrumbs · 1 lemon · vegetable oil",
+    "method": "Pat the fish dry and coat in flour, egg and panko. Fry for 3 to 4 minutes per side, until it flakes and reaches 145°F. Serve with lemon."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Homemade fish fingers",
+    "minutes": 30,
+    "ingredients": "2 white fish fillets · ¼ cup plain flour · 1 egg · 1 cup breadcrumbs · 1 tbsp vegetable oil",
+    "method": "Heat the oven to 425°F and oil a baking sheet. Cut the fish into fingers, coat in flour, egg and crumbs and turn in the oil. Bake for 12 to 15 minutes, turning once, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Breaded prawns",
+    "minutes": 20,
+    "ingredients": "200g prawns · ¼ cup cornstarch · 1 egg · 1 cup panko breadcrumbs · vegetable oil · sweet chili sauce",
+    "method": "Pat peeled prawns dry and coat in cornstarch, egg and panko. Fry for 2 minutes per side, until opaque throughout. Serve with the sauce."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Breaded aubergine cutlets",
+    "minutes": 35,
+    "ingredients": "1 aubergine · ½ cup plain flour · 2 eggs · 1 cup breadcrumbs · ¼ cup parmesan · olive oil",
+    "method": "Slice the aubergine into ½ inch rounds, salt for 10 minutes and pat dry. Coat in flour, egg and crumbs mixed with parmesan. Fry for 3 to 4 minutes per side, until tender and crisp."
+  },
+  {
+    "category": "Sides",
+    "title": "Breaded courgette fries",
+    "minutes": 30,
+    "ingredients": "2 courgettes · ¼ cup plain flour · 2 eggs · 1 cup panko breadcrumbs · ¼ cup parmesan · olive oil",
+    "method": "Heat the oven to 425°F. Cut the courgettes into batons and coat in flour, egg and panko mixed with parmesan. Drizzle with oil and bake for 20 minutes, until crisp."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pan-seared chicken breasts",
+    "minutes": 20,
+    "ingredients": "2 chicken breasts · 1 tbsp olive oil · 1 tbsp butter · salt · black pepper",
+    "method": "Pound the chicken to an even thickness and season. Cook in oil over medium-high heat for 5 to 7 minutes per side, adding the butter at the end to baste, until 165°F inside. Rest for five minutes."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Simple roast chicken thighs",
+    "minutes": 45,
+    "ingredients": "4 chicken thighs · 1 tbsp olive oil · 1 tsp garlic powder · 1 tsp paprika · salt",
+    "method": "Heat the oven to 425°F. Rub the chicken with oil and seasoning. Roast for 30 to 40 minutes, until browned and at least 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soyaki chicken",
+    "minutes": 20,
+    "ingredients": "2 chicken breasts · ¼ cup Soyaki sauce · 1 tbsp vegetable oil",
+    "method": "Cut the chicken into strips and brown in hot oil for 6 to 8 minutes, until 165°F inside. Add the sauce and bubble for a minute to glaze."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Hoisin chicken strips",
+    "minutes": 20,
+    "ingredients": "2 chicken breasts · 3 tbsp hoisin sauce · 1 tbsp soy sauce · 1 tbsp vegetable oil",
+    "method": "Brown chicken strips in hot oil for 6 to 8 minutes, until 165°F inside. Stir in both sauces and cook for a minute until sticky."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Tandoori chicken breast",
+    "minutes": 30,
+    "ingredients": "2 chicken breasts · ½ cup yogurt · 1 tbsp tandoori seasoning · 1 tbsp lemon juice · 1 tbsp vegetable oil",
+    "method": "Coat the chicken in yogurt, seasoning and lemon juice. Roast at 425°F on an oiled sheet for 18 to 24 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Harissa chicken",
+    "minutes": 30,
+    "ingredients": "4 chicken thighs · 2 tbsp harissa · 1 tbsp honey · 1 tbsp olive oil",
+    "method": "Coat boneless chicken in harissa, honey and oil. Roast at 425°F for 20 to 25 minutes, until at least 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pesto chicken",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · 3 tbsp pesto · 1 tbsp olive oil",
+    "method": "Brown the chicken in oil for 2 minutes per side. Spread with pesto and bake at 400°F for 12 to 16 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Taco chicken",
+    "minutes": 20,
+    "ingredients": "2 chicken breasts · ½ cup taco simmer sauce · 1 tbsp vegetable oil",
+    "method": "Brown diced chicken in oil for 5 minutes. Add the sauce and simmer for 5 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Barbecue pulled chicken",
+    "minutes": 35,
+    "ingredients": "2 chicken breasts · ½ cup barbecue sauce · ½ cup chicken broth",
+    "method": "Simmer the chicken in the broth, covered, for 18 to 22 minutes, until 165°F inside. Shred, return to the pan with the sauce and cook until sticky."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Lemon-tahini chicken",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · 2 tbsp tahini · 2 tbsp lemon juice · 1 garlic clove · 1 tbsp olive oil",
+    "method": "Cook the chicken in oil for 5 to 7 minutes per side, until 165°F inside. Whisk the tahini, lemon juice and crushed garlic with warm water until pourable and spoon over the sliced chicken."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Creamy Dijon chicken",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · 1 tbsp Dijon mustard · ½ cup cream · ½ cup chicken broth · 1 tbsp butter",
+    "method": "Brown the chicken in butter for 5 minutes per side. Add the broth, mustard and cream and simmer for 4 to 6 minutes, until the sauce coats a spoon and the chicken reaches 165°F."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Dijon roast chicken thighs",
+    "minutes": 40,
+    "ingredients": "4 chicken thighs · 2 tbsp Dijon mustard · 1 tbsp honey · 1 tbsp olive oil",
+    "method": "Coat the chicken in mustard, honey and oil. Roast at 425°F for 25 to 35 minutes, until at least 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soy and vinegar chicken adobo",
+    "minutes": 45,
+    "ingredients": "4 chicken thighs · ¼ cup soy sauce · ¼ cup white wine vinegar · 4 garlic cloves · 1 tsp black pepper · ½ cup water",
+    "method": "Brown the chicken. Add everything else and simmer, partly covered, for 30 minutes, until at least 165°F inside. Uncover and reduce the sauce to a glaze."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Jerk chicken skewers",
+    "minutes": 30,
+    "ingredients": "2 chicken breasts · 1 tbsp jerk seasoning · 1 lime · 1 tbsp vegetable oil",
+    "method": "Toss chicken cubes with jerk seasoning, lime juice and oil. Thread onto skewers and grill for 10 to 14 minutes, turning, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Hot honey chicken meatballs",
+    "minutes": 20,
+    "ingredients": "10 chicken meatballs · 2 tbsp hot honey · 1 tbsp soy sauce",
+    "method": "Heat the meatballs as the packet directs until 165°F inside. Toss in a hot pan with the honey and soy sauce until sticky."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Chicken meatballs in marinara",
+    "minutes": 20,
+    "ingredients": "10 chicken meatballs · 1 cup marinara sauce · 2 tbsp parmesan",
+    "method": "Simmer the meatballs in the sauce, covered, for 12 to 15 minutes, until 165°F inside. Finish with parmesan."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Chicken meatballs in mushroom gravy",
+    "minutes": 25,
+    "ingredients": "10 chicken meatballs · 150g mushrooms · 1 tbsp butter · 1 cup chicken broth · 2 tbsp gravy granules",
+    "method": "Brown the sliced mushrooms in butter. Add the broth and meatballs and simmer for 12 to 15 minutes, until 165°F inside. Stir in the granules to thicken."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Marmalade-Dijon meatball skewers",
+    "minutes": 25,
+    "ingredients": "10 chicken meatballs · 2 tbsp orange marmalade · 1 tbsp Dijon mustard",
+    "method": "Heat the meatballs until 165°F inside. Thread onto skewers, brush with marmalade and mustard and grill for 2 to 3 minutes, until glazed."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pan-fried chicken sausages",
+    "minutes": 15,
+    "ingredients": "4 chicken sausages · 1 tbsp vegetable oil",
+    "method": "Cook in oil over medium heat for 10 to 14 minutes, turning often, until browned and 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Shredded poached chicken",
+    "minutes": 25,
+    "ingredients": "2 chicken breasts · 2 cups chicken broth",
+    "method": "Cover the chicken with broth and simmer gently for 14 to 18 minutes, until 165°F inside. Rest, then shred with a little of the broth."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soyaki turkey",
+    "minutes": 15,
+    "ingredients": "300g ground turkey · ¼ cup Soyaki sauce · 1 tbsp vegetable oil",
+    "method": "Brown the turkey in oil for 8 minutes, breaking it up, until 165°F inside. Stir in the sauce and cook until glossy."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Turkey and feta meatloaf",
+    "minutes": 45,
+    "ingredients": "500g ground turkey · ½ cup feta · ½ cup breadcrumbs · 1 egg · ½ onion",
+    "method": "Mix everything, with the onion finely chopped, and shape into a loaf. Bake at 375°F for 35 to 40 minutes, until 165°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Turkey taco mince",
+    "minutes": 15,
+    "ingredients": "300g ground turkey · ½ cup taco simmer sauce · 1 tbsp vegetable oil",
+    "method": "Brown the turkey for 8 minutes, until 165°F inside. Add the sauce and simmer for 3 minutes."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Plain smash burger patties",
+    "minutes": 10,
+    "ingredients": "2 smash burger patties · salt · black pepper",
+    "method": "Cook in a very hot dry pan for 2 to 3 minutes per side, seasoning well, until 160°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Taco beef",
+    "minutes": 15,
+    "ingredients": "300g ground beef · ½ cup taco simmer sauce",
+    "method": "Brown the beef for 8 minutes, until 160°F inside, and drain. Add the sauce and simmer for 3 minutes."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soy beef with water chestnuts",
+    "minutes": 15,
+    "ingredients": "300g ground beef · 3 tbsp soy sauce · 1 tbsp honey · ½ cup sliced water chestnuts",
+    "method": "Brown the beef for 8 minutes, until 160°F inside. Add everything else and cook until sticky."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Bolognese sauce",
+    "minutes": 45,
+    "ingredients": "300g ground beef · 1 onion · 1 carrot · 1 can diced tomatoes · 2 tbsp tomato paste · 1 tbsp olive oil",
+    "method": "Soften the chopped onion and carrot in oil. Brown the beef until 160°F inside, then add the tomatoes and paste and simmer for 25 minutes."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Braised steak and onions",
+    "minutes": 150,
+    "ingredients": "500g braising steak · 2 onions · 2 tbsp plain flour · 2 cups beef stock · 1 tbsp vegetable oil",
+    "method": "Flour and brown the beef, then soften the sliced onions. Add the stock, cover and cook at 325°F for 2 hours, until tender."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pan-fried sausages",
+    "minutes": 20,
+    "ingredients": "4 sausages · 1 tbsp vegetable oil",
+    "method": "Cook over medium-low heat for 15 to 18 minutes, turning often, until browned and 160°F inside."
+  },
+  {
+    "category": "Sides",
+    "title": "Crispy bacon",
+    "minutes": 20,
+    "ingredients": "6 bacon strips",
+    "method": "Lay on a lined baking sheet and bake at 400°F for 14 to 18 minutes, until crisp."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pork and apple patties",
+    "minutes": 25,
+    "ingredients": "400g pork mince · 1 apple · ½ cup breadcrumbs · 1 egg · 1 tbsp vegetable oil",
+    "method": "Mix the pork with the grated apple, crumbs and egg. Shape into patties and fry for 5 to 6 minutes per side, until 160°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soy and ginger pork mince",
+    "minutes": 20,
+    "ingredients": "400g pork mince · 3 tbsp soy sauce · 1 tbsp honey · 1 tbsp fresh ginger · 2 garlic cloves",
+    "method": "Brown the pork with grated ginger and garlic for 8 to 10 minutes, until 160°F inside. Add the soy sauce and honey and cook until sticky."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Pan-fried salmon fillets",
+    "minutes": 15,
+    "ingredients": "2 salmon fillets · 1 tbsp olive oil · salt · 1 lemon",
+    "method": "Season the salmon and cook skin side down for 5 to 6 minutes. Turn and cook for 2 to 3 minutes more, until 145°F inside. Serve with lemon."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Soyaki-glazed salmon",
+    "minutes": 20,
+    "ingredients": "2 salmon fillets · 3 tbsp Soyaki sauce",
+    "method": "Brush the salmon with sauce and bake at 400°F for 12 to 15 minutes, until 145°F inside, brushing again halfway."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Lemon garlic salmon fillets",
+    "minutes": 20,
+    "ingredients": "2 salmon fillets · 2 garlic cloves · 1 tbsp butter · 1 lemon",
+    "method": "Top the salmon with crushed garlic, butter and lemon slices. Bake at 400°F for 12 to 15 minutes, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Chili crisp salmon",
+    "minutes": 20,
+    "ingredients": "2 salmon fillets · 1 tbsp Mexican chili crisp · 1 tbsp honey",
+    "method": "Spread the salmon with chili crisp and honey. Bake at 400°F for 12 to 15 minutes, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Marmalade-soy salmon",
+    "minutes": 20,
+    "ingredients": "2 salmon fillets · 2 tbsp orange marmalade · 1 tbsp soy sauce",
+    "method": "Brush the salmon with marmalade and soy sauce. Bake at 400°F for 12 to 15 minutes, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Sweet chili salmon",
+    "minutes": 20,
+    "ingredients": "2 salmon fillets · 3 tbsp sweet chili sauce",
+    "method": "Coat the salmon in sauce and bake at 400°F for 12 to 15 minutes, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Almond-crusted salmon",
+    "minutes": 25,
+    "ingredients": "2 salmon fillets · ⅓ cup almonds · 1 tbsp Dijon mustard",
+    "method": "Spread the salmon with mustard and press on the chopped almonds. Bake at 400°F for 12 to 16 minutes, until 145°F inside."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Penang salmon curry",
+    "minutes": 25,
+    "ingredients": "2 salmon fillets · 2 tbsp Penang curry paste · 1 can coconut milk · 1 tbsp fish sauce",
+    "method": "Fry the paste for a minute, add the coconut milk and fish sauce and simmer for 5 minutes. Poach salmon chunks in the sauce for 6 to 8 minutes, until 145°F inside."
+  },
+  {
+    "category": "Starters",
+    "title": "Smoked salmon with lemon and capers",
+    "minutes": 5,
+    "ingredients": "100g smoked salmon · 1 tbsp capers · 1 lemon",
+    "method": "Arrange ready-to-eat smoked salmon on a plate, scatter with capers and serve with lemon."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Tuna mayonnaise",
+    "minutes": 5,
+    "ingredients": "1 can tuna · 2 tbsp mayonnaise · 1 tbsp lemon juice",
+    "method": "Drain the tuna and mix with the mayonnaise and lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Fried eggs",
+    "minutes": 5,
+    "ingredients": "2 eggs · 1 tbsp butter",
+    "method": "Fry in foaming butter over medium heat until the whites are set and the yolks are as firm as you like."
+  },
+  {
+    "category": "Sides",
+    "title": "Boiled eggs",
+    "minutes": 12,
+    "ingredients": "4 eggs",
+    "method": "Lower into simmering water. Cook for 7 minutes for soft yolks or 10 minutes for firm, then cool in cold water."
+  },
+  {
+    "category": "Sides",
+    "title": "Poached eggs",
+    "minutes": 8,
+    "ingredients": "2 eggs · 1 tbsp white wine vinegar",
+    "method": "Add the vinegar to gently simmering water. Slip in the eggs and poach for 3 to 4 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Soft scrambled eggs",
+    "minutes": 8,
+    "ingredients": "4 eggs · 1 tbsp butter · 1 tbsp cream",
+    "method": "Beat the eggs with the cream. Cook gently in butter, stirring slowly, until just set."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Cheddar omelette",
+    "minutes": 10,
+    "ingredients": "3 eggs · ⅓ cup cheddar · 1 tbsp butter",
+    "method": "Pour the beaten eggs into foaming butter and draw in the edges until nearly set. Add the cheese, fold and cook until melted."
+  },
+  {
+    "category": "Sides",
+    "title": "Oven-baked halloumi fries",
+    "minutes": 20,
+    "ingredients": "halloumi fries",
+    "method": "Bake as the packet directs, turning once, until golden."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Oven-baked veggie burger patties",
+    "minutes": 20,
+    "ingredients": "2 veggie burgers",
+    "method": "Bake as the packet directs, turning once, until browned and hot throughout."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Oven-baked pizza",
+    "minutes": 20,
+    "ingredients": "1 frozen pizza",
+    "method": "Bake as the packet directs, until the cheese bubbles and the base is crisp."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Lentil and spinach dal",
+    "minutes": 35,
+    "ingredients": "1 cup lentils · 1 cup frozen spinach · 1 onion · 2 garlic cloves · 1 tbsp curry powder · 1 tbsp vegetable oil",
+    "method": "Soften the onion and garlic in oil. Add the curry powder, lentils and 3 cups of water and simmer until soft, 20 to 30 minutes. Stir in the spinach until hot."
+  },
+  {
+    "category": "Sides",
+    "title": "Steamed broccoli",
+    "minutes": 8,
+    "ingredients": "2 cups frozen broccoli · salt",
+    "method": "Steam for 5 to 6 minutes, until bright and just tender, then season."
+  },
+  {
+    "category": "Sides",
+    "title": "Roast broccoli",
+    "minutes": 25,
+    "ingredients": "3 cups frozen broccoli · 1 tbsp olive oil · salt",
+    "method": "Toss with oil and salt and roast at 425°F for 20 minutes, until browned at the edges."
+  },
+  {
+    "category": "Sides",
+    "title": "Pan-cooked asparagus",
+    "minutes": 10,
+    "ingredients": "200g frozen asparagus · 1 tbsp olive oil · 1 tbsp lemon juice",
+    "method": "Cook in hot oil for 5 to 7 minutes, until tender, and finish with lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttered peas",
+    "minutes": 6,
+    "ingredients": "2 cups frozen peas · 1 tbsp butter",
+    "method": "Simmer for 3 minutes, drain and toss with butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Soy butter peas",
+    "minutes": 8,
+    "ingredients": "2 cups frozen peas · 1 tbsp butter · 1 tbsp soy sauce · 2 spring onions",
+    "method": "Warm the peas in butter for 4 minutes. Add the soy sauce and sliced spring onions."
+  },
+  {
+    "category": "Sides",
+    "title": "Mushy peas",
+    "minutes": 5,
+    "ingredients": "1 can mushy peas · 1 tbsp butter",
+    "method": "Warm gently with the butter, stirring often."
+  },
+  {
+    "category": "Sides",
+    "title": "Lemon pea mash",
+    "minutes": 12,
+    "ingredients": "2 cups frozen peas · 1 tbsp butter · 1 tbsp lemon juice",
+    "method": "Simmer the peas for 4 minutes, drain and mash with butter and lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttered sweetcorn",
+    "minutes": 6,
+    "ingredients": "1 can sweet corn · 1 tbsp butter",
+    "method": "Drain and warm in butter for 4 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Garlic green beans",
+    "minutes": 12,
+    "ingredients": "200g green beans · 2 garlic cloves · 1 tbsp olive oil",
+    "method": "Boil the beans for 4 minutes and drain. Fry the sliced garlic in oil for 30 seconds and toss with the beans."
+  },
+  {
+    "category": "Sides",
+    "title": "Honey-glazed carrots",
+    "minutes": 20,
+    "ingredients": "4 carrots · 1 tbsp butter · 1 tbsp honey",
+    "method": "Simmer sliced carrots in a little water for 8 minutes. Let the water boil off, then add butter and honey and glaze for 2 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Cumin roast carrots",
+    "minutes": 35,
+    "ingredients": "5 carrots · 1 tbsp olive oil · 1 tsp cumin",
+    "method": "Toss carrot batons with oil and cumin and roast at 400°F for 25 to 30 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Honey roast parsnips",
+    "minutes": 40,
+    "ingredients": "4 parsnips · 1 tbsp vegetable oil · 1 tbsp honey",
+    "method": "Roast parsnip batons in oil at 400°F for 30 minutes. Add the honey and roast for 5 minutes more."
+  },
+  {
+    "category": "Sides",
+    "title": "Mashed swede",
+    "minutes": 30,
+    "ingredients": "1 swede · 1 tbsp butter · black pepper",
+    "method": "Simmer diced swede for 20 to 25 minutes, until soft. Drain well and mash with butter and pepper."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttered cabbage",
+    "minutes": 12,
+    "ingredients": "½ cabbage · 1 tbsp butter · salt",
+    "method": "Cook shredded cabbage in butter and a splash of water for 6 to 8 minutes, until just tender."
+  },
+  {
+    "category": "Sides",
+    "title": "Stir-fried pak choi with ginger",
+    "minutes": 10,
+    "ingredients": "2 pak choi · 1 tbsp fresh ginger · 1 tbsp soy sauce · 1 tbsp vegetable oil",
+    "method": "Fry grated ginger in oil for 20 seconds. Add the pak choi and cook for 3 to 4 minutes, then add the soy sauce."
+  },
+  {
+    "category": "Sides",
+    "title": "Garlic butter mushrooms",
+    "minutes": 12,
+    "ingredients": "250g mushrooms · 1 tbsp butter · 2 garlic cloves",
+    "method": "Brown the mushrooms in butter for 7 minutes. Add crushed garlic for the last minute."
+  },
+  {
+    "category": "Sides",
+    "title": "Sautéed lemon courgettes",
+    "minutes": 12,
+    "ingredients": "2 courgettes · 1 tbsp olive oil · 1 tbsp lemon juice",
+    "method": "Fry sliced courgettes in oil for 6 to 8 minutes, until browned, and finish with lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Roast aubergine with tahini",
+    "minutes": 35,
+    "ingredients": "1 aubergine · 2 tbsp olive oil · 2 tbsp tahini · 1 tbsp lemon juice",
+    "method": "Roast aubergine cubes in oil at 425°F for 25 minutes. Drizzle with tahini loosened with lemon juice and water."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttery leeks",
+    "minutes": 15,
+    "ingredients": "2 leeks · 1 tbsp butter",
+    "method": "Cook sliced leeks in butter over low heat, covered, for 10 to 12 minutes, until soft."
+  },
+  {
+    "category": "Sides",
+    "title": "Sesame mangetout",
+    "minutes": 6,
+    "ingredients": "200g mangetout · 1 tsp sesame oil · 1 tsp soy sauce",
+    "method": "Stir-fry for 2 to 3 minutes and toss with sesame oil and soy sauce."
+  },
+  {
+    "category": "Sides",
+    "title": "Roast tomatoes",
+    "minutes": 30,
+    "ingredients": "6 tomatoes · 1 tbsp olive oil · 1 tsp herbs de Provence",
+    "method": "Halve the tomatoes, dress with oil and herbs and roast at 400°F for 20 to 25 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Roasted peppers",
+    "minutes": 30,
+    "ingredients": "3 bell peppers · 1 tbsp olive oil",
+    "method": "Slice the peppers, toss with oil and roast at 425°F for 20 to 25 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Roast mixed vegetables",
+    "minutes": 35,
+    "ingredients": "1 courgette · 1 bell pepper · 1 onion · 1 tbsp olive oil",
+    "method": "Chop the vegetables, toss with oil and roast at 425°F for 25 to 30 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Wilted garlic spinach",
+    "minutes": 8,
+    "ingredients": "2 cups frozen spinach · 1 garlic clove · 1 tbsp olive oil",
+    "method": "Fry sliced garlic in oil, add the spinach and cook until hot and the liquid has gone."
+  },
+  {
+    "category": "Sides",
+    "title": "Fried onions",
+    "minutes": 20,
+    "ingredients": "2 onions · 1 tbsp butter",
+    "method": "Cook sliced onions slowly in butter for 15 to 20 minutes, until golden."
+  },
+  {
+    "category": "Sides",
+    "title": "Big green salad",
+    "minutes": 8,
+    "ingredients": "1 lettuce · ½ cucumber · 2 tbsp Italian dressing",
+    "method": "Tear the lettuce, slice the cucumber and toss with the dressing."
+  },
+  {
+    "category": "Sides",
+    "title": "Tomato and onion salad",
+    "minutes": 10,
+    "ingredients": "4 tomatoes · ½ onion · 1 tbsp olive oil · 1 tsp red wine vinegar",
+    "method": "Slice the tomatoes and onion thinly and dress with oil and vinegar."
+  },
+  {
+    "category": "Sides",
+    "title": "Rocket and parmesan salad",
+    "minutes": 5,
+    "ingredients": "2 handfuls rocket · 2 tbsp parmesan · 1 tbsp olive oil · 1 tsp balsamic glaze",
+    "method": "Dress the rocket with oil, then top with shaved parmesan and balsamic glaze."
+  },
+  {
+    "category": "Sides",
+    "title": "Classic coleslaw",
+    "minutes": 12,
+    "ingredients": "¼ cabbage · 1 carrot · 3 tbsp mayonnaise · 1 tsp white wine vinegar",
+    "method": "Shred the cabbage and carrot and mix with the mayonnaise and vinegar."
+  },
+  {
+    "category": "Sides",
+    "title": "Lime slaw",
+    "minutes": 10,
+    "ingredients": "¼ cabbage · 1 carrot · 1 lime · 1 tbsp olive oil",
+    "method": "Shred the cabbage and carrot and dress with lime juice and oil."
+  },
+  {
+    "category": "Sides",
+    "title": "Apple slaw",
+    "minutes": 10,
+    "ingredients": "¼ cabbage · 1 apple · 2 tbsp yogurt · 1 tsp lemon juice",
+    "method": "Shred the cabbage and apple and mix with yogurt and lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Cucumber raita",
+    "minutes": 8,
+    "ingredients": "½ cucumber · ½ cup yogurt · ¼ tsp cumin",
+    "method": "Grate and squeeze the cucumber, then mix with the yogurt and cumin."
+  },
+  {
+    "category": "Sides",
+    "title": "Mashed potatoes",
+    "minutes": 30,
+    "ingredients": "500g potatoes · 2 tbsp butter · ¼ cup milk",
+    "method": "Simmer potato chunks for 15 to 20 minutes, until soft. Drain, steam dry and mash with butter and hot milk."
+  },
+  {
+    "category": "Sides",
+    "title": "Spring onion mash",
+    "minutes": 30,
+    "ingredients": "500g potatoes · 2 tbsp butter · ¼ cup milk · 3 spring onions",
+    "method": "Simmer potato chunks until soft and drain. Mash with the butter, hot milk and sliced spring onions."
+  },
+  {
+    "category": "Sides",
+    "title": "Mustard potatoes",
+    "minutes": 25,
+    "ingredients": "500g potatoes · 1 tbsp Dijon mustard · 1 tbsp butter",
+    "method": "Simmer potato chunks for 12 to 15 minutes, until tender, then drain and toss with mustard and butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Roast potatoes",
+    "minutes": 60,
+    "ingredients": "700g potatoes · 3 tbsp vegetable oil · salt",
+    "method": "Simmer peeled chunks for 8 minutes, drain and shake until fluffy. Roast in hot oil at 425°F for 40 to 45 minutes, turning once."
+  },
+  {
+    "category": "Sides",
+    "title": "Oven chips",
+    "minutes": 45,
+    "ingredients": "500g potatoes · 2 tbsp vegetable oil · salt",
+    "method": "Cut into chips, rinse and dry well. Toss with oil and bake at 425°F for 30 to 35 minutes, turning once."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttered boiled potatoes",
+    "minutes": 25,
+    "ingredients": "500g potatoes · 1 tbsp butter · salt",
+    "method": "Simmer potato chunks in salted water for 12 to 15 minutes, until tender, and toss with butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Plain jacket potatoes",
+    "minutes": 15,
+    "ingredients": "2 jacket potatoes · 1 tbsp butter",
+    "method": "Heat the cooked jackets as the packet directs, until hot through, then split and butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Sweet potato fries",
+    "minutes": 40,
+    "ingredients": "2 sweet potatoes · 1 tbsp cornstarch · 2 tbsp vegetable oil",
+    "method": "Cut into fries, toss with cornstarch and then oil and bake at 425°F for 25 to 30 minutes, turning once."
+  },
+  {
+    "category": "Sides",
+    "title": "Sweet potato mash",
+    "minutes": 25,
+    "ingredients": "2 sweet potatoes · 1 tbsp butter",
+    "method": "Simmer peeled chunks for 12 to 15 minutes, drain and mash with butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Plain rice",
+    "minutes": 20,
+    "ingredients": "1 cup rice · salt",
+    "method": "Rinse the rice and cook as the packet directs. Rest covered for five minutes and fluff."
+  },
+  {
+    "category": "Sides",
+    "title": "Lime and herb rice",
+    "minutes": 20,
+    "ingredients": "1 cup rice · 1 lime · 1 tbsp fresh herbs",
+    "method": "Cook the rice as the packet directs and fluff with lime juice and chopped herbs."
+  },
+  {
+    "category": "Sides",
+    "title": "Plain couscous",
+    "minutes": 10,
+    "ingredients": "1 cup couscous · 1 tbsp butter",
+    "method": "Cook as the packet directs and fluff with butter."
+  },
+  {
+    "category": "Sides",
+    "title": "Lemon couscous",
+    "minutes": 10,
+    "ingredients": "1 cup couscous · 1 lemon · 1 tbsp olive oil",
+    "method": "Cook as the packet directs, then fluff with lemon juice and oil."
+  },
+  {
+    "category": "Sides",
+    "title": "Roasted pepper couscous",
+    "minutes": 12,
+    "ingredients": "1 cup couscous · ½ cup roasted peppers · 1 tbsp olive oil",
+    "method": "Cook as the packet directs, then fold in the sliced peppers and oil."
+  },
+  {
+    "category": "Sides",
+    "title": "Chickpea couscous",
+    "minutes": 12,
+    "ingredients": "1 cup couscous · 1 cup chickpeas · 1 tbsp lemon juice",
+    "method": "Cook as the packet directs, then fold in warmed, drained chickpeas and lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Plain quinoa",
+    "minutes": 20,
+    "ingredients": "1 cup quinoa · salt",
+    "method": "Rinse and simmer in 2 cups of water for 15 minutes. Rest for five minutes and fluff."
+  },
+  {
+    "category": "Sides",
+    "title": "Lemon quinoa",
+    "minutes": 20,
+    "ingredients": "1 cup quinoa · 1 lemon · 1 tbsp olive oil",
+    "method": "Cook the quinoa as the packet directs and fluff with lemon juice and oil."
+  },
+  {
+    "category": "Sides",
+    "title": "Buttered pasta",
+    "minutes": 15,
+    "ingredients": "200g pasta · 1 tbsp butter · 2 tbsp parmesan",
+    "method": "Cook the pasta as the packet directs. Toss with butter, parmesan and a splash of cooking water."
+  },
+  {
+    "category": "Sides",
+    "title": "Garlic and oil spaghetti",
+    "minutes": 15,
+    "ingredients": "200g pasta · 3 garlic cloves · 3 tbsp olive oil",
+    "method": "Cook the pasta. Gently fry sliced garlic in oil until pale gold and toss with the pasta and a splash of its water."
+  },
+  {
+    "category": "Sides",
+    "title": "Tomato pasta",
+    "minutes": 20,
+    "ingredients": "200g pasta · 1 cup marinara sauce",
+    "method": "Cook the pasta as the packet directs and toss with the hot sauce."
+  },
+  {
+    "category": "Sides",
+    "title": "Sesame noodles",
+    "minutes": 12,
+    "ingredients": "200g rice ramen · 1 tbsp sesame oil · 1 tbsp soy sauce",
+    "method": "Cook the noodles as the packet directs, drain and toss with sesame oil and soy sauce."
+  },
+  {
+    "category": "Sides",
+    "title": "Simple baked beans",
+    "minutes": 5,
+    "ingredients": "1 can baked beans",
+    "method": "Warm gently for 4 to 5 minutes, stirring often."
+  },
+  {
+    "category": "Sides",
+    "title": "Garlicky butter beans",
+    "minutes": 12,
+    "ingredients": "1 can butter beans · 2 garlic cloves · 1 tbsp olive oil",
+    "method": "Fry sliced garlic in oil for 30 seconds, add the drained beans and warm for 5 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Refried black beans",
+    "minutes": 15,
+    "ingredients": "1 can black beans · ½ onion · ½ tsp cumin · 1 tbsp vegetable oil",
+    "method": "Soften chopped onion in oil with the cumin. Add the beans and a splash of water and mash while they cook."
+  },
+  {
+    "category": "Sides",
+    "title": "Garlic bread",
+    "minutes": 15,
+    "ingredients": "1 baguette · 3 tbsp butter · 2 garlic cloves",
+    "method": "Slice the baguette, spread with butter mixed with crushed garlic and bake at 400°F for 10 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Cheesy garlic bread",
+    "minutes": 18,
+    "ingredients": "1 baguette · 3 tbsp butter · 2 garlic cloves · ½ cup mozzarella",
+    "method": "Halve the baguette, spread with garlic butter, top with cheese and bake at 400°F for 12 minutes."
+  },
+  {
+    "category": "Sides",
+    "title": "Warm flatbreads",
+    "minutes": 5,
+    "ingredients": "2 flatbreads",
+    "method": "Warm in a dry pan for a minute per side."
+  },
+  {
+    "category": "Sides",
+    "title": "Onion gravy",
+    "minutes": 25,
+    "ingredients": "2 onions · 1 tbsp butter · 1 cup beef stock · 2 tbsp gravy granules",
+    "method": "Cook sliced onions slowly in butter for 15 minutes. Add hot stock and granules and stir until thick."
+  },
+  {
+    "category": "Sides",
+    "title": "Katsu curry sauce",
+    "minutes": 25,
+    "ingredients": "1 onion · 1 carrot · 1 tbsp curry powder · 1 tbsp plain flour · 1 cup vegetable stock · 1 tbsp soy sauce · 1 tbsp honey · 1 tbsp vegetable oil",
+    "method": "Soften the chopped onion and carrot in oil. Add the curry powder and flour, then the stock, and simmer for 12 minutes. Add the soy sauce and honey and blend."
+  },
+  {
+    "category": "Sides",
+    "title": "Tzatziki dip",
+    "minutes": 10,
+    "ingredients": "½ cucumber · ½ cup yogurt · 1 garlic clove · 1 tbsp lemon juice",
+    "method": "Grate and squeeze the cucumber and mix with the yogurt, crushed garlic and lemon juice."
+  },
+  {
+    "category": "Sides",
+    "title": "Guacamole dip",
+    "minutes": 8,
+    "ingredients": "2 avocados · 1 lime · ¼ onion · 1 tomato",
+    "method": "Mash the avocados with lime juice and fold in the finely chopped onion and tomato."
+  },
+  {
+    "category": "Sides",
+    "title": "Fresh tomato salsa",
+    "minutes": 10,
+    "ingredients": "3 tomatoes · ¼ onion · 1 lime · 1 tbsp fresh herbs",
+    "method": "Finely chop the tomatoes and onion and mix with lime juice and herbs."
+  },
+  {
+    "category": "Standalone mains",
+    "title": "Turkey sandwich",
+    "minutes": 8,
+    "ingredients": "2 slices bread · 3 slices turkey breast · 1 tbsp mayonnaise · lettuce",
+    "method": "Layer ready-to-eat turkey and lettuce between bread spread with mayonnaise."
+  },
+  {
     "category": "Sides",
     "title": "Buttery spiced pilau rice",
     "minutes": 30,
