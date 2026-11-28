@@ -5,6 +5,7 @@ import {
   addCustomItem, getUnavailableIds, isCustomItem, OTHER_GROUP, pantryGroups, pantryLabels, recipeIngredients,
   removeCustomItem, saveUnavailableIds,
 } from "./pantry.js";
+import { planLabel, setUpPlanner } from "./planner.js";
 import { popularMeals } from "./popular-meals.js";
 import { meals } from "./recipes.js";
 import { renderShopping, setUpShopping } from "./shopping.js";
@@ -129,6 +130,7 @@ function recipeCard(entry, detail = false) {
       <div class="card-actions">
         ${recipe.method ? `<button class="open-steps primary-action" type="button">Cook mode</button>` : ""}
         <button class="open-cook" type="button"><span class="expand-icon" aria-hidden="true"></span>Full screen</button>
+        <button class="plan-button" type="button">${escapeHtml(planLabel(recipe.title))}</button>
       </div>
     </article>`;
 }
@@ -652,3 +654,9 @@ document.getElementById("close-pantry").addEventListener("click", () => pantryDi
 for (const dialog of [stockDialog, pantryDialog, focusDialog]) {
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
+
+setUpPlanner({
+  recipe: (title) => recipesByTitle.get(title),
+  openRecipe: openFocus,
+  showSection: (id) => activateSection(sections.findIndex((section) => section.id === id)),
+});

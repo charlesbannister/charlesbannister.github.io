@@ -19,28 +19,6 @@ body {
   font: 16px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
-header {
-  background: linear-gradient(125deg,#e8f1e3 0%,#f9f3de 65%,#fbead5);
-  padding: 56px max(24px,calc((100vw - 1160px)/2)) 48px;
-  border-bottom: 1px solid var(--line);
-}
-
-h1 {
-  font-family: Georgia,serif;
-  font-size: clamp(42px,6vw,70px);
-  line-height: 1.02;
-  letter-spacing: -.045em;
-  margin: 12px 0 18px;
-  max-width: 750px;
-}
-
-header p {
-  max-width: 680px;
-  color: #506453;
-  font-size: 18px;
-  margin: 0;
-}
-
 .wrap {
   max-width: 1160px;
   margin: auto;
@@ -566,9 +544,6 @@ html:has(.random-dialog[open]) {
 }
 
 @media print {
-  header {
-    padding: 20px 0;
-  }
   .wrap {
     padding: 20px 0;
   }
@@ -590,9 +565,6 @@ html:has(.random-dialog[open]) {
 }
 
 @media (max-width: 600px) {
-  header {
-    padding: 38px 24px;
-  }
   .wrap {
     padding: 24px 16px 50px;
   }
@@ -1485,4 +1457,194 @@ dialog:has(> .timer-tray:not([hidden])) .focus-result { padding-bottom: 150px; }
   .shopping-title { display: block; }
   .shopping-items { grid-template-columns: repeat(2, 1fr); }
   body:has(#shopping-panel:not([hidden])) :is(header, .timer-tray) { display: none; }
+}
+
+/* ---------- The week's meals ---------- */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.week-day.is-today { border: 2px solid var(--green); padding: 11px 9px 9px; }
+.week-date strong { display: block; font: 700 17px/1.2 Georgia, serif; }
+.week-date span { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.is-today .week-date strong { color: var(--green); }
+.week-meals { display: grid; gap: 6px; }
+
+.week-meal {
+  display: grid;
+  gap: 3px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #edf2e9;
+  color: var(--ink);
+  font: 600 13px/1.3 system-ui;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.week-meal:hover { background: #e0ead9; }
+.week-slot { color: var(--green); font-size: 11px; font-weight: 700; }
+.week-dish + .week-dish::before { content: "+ "; color: var(--muted); }
+
+.week-add {
+  min-height: 44px;
+  margin-top: auto;
+  border: 1px dashed #b9c9b9;
+  border-radius: 10px;
+  background: none;
+  color: var(--green);
+  font: 600 20px/1 system-ui;
+  cursor: pointer;
+}
+
+.week-add:hover { background: #f2f6ed; }
+
+.build-bar {
+  position: sticky;
+  z-index: 10;
+  top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 16px;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 8px 30px #23362533;
+}
+
+.build-bar[hidden] { display: none; }
+.build-text { flex: 1 1 220px; min-width: 0; font-size: 14px; line-height: 1.3; }
+.build-text strong, .build-text span { display: block; overflow-wrap: anywhere; }
+.slot-choice { display: flex; gap: 6px; }
+.slot-choice .chip { min-height: 44px; }
+.build-bar .chip { border-color: #ffffff66; background: none; color: #fff; }
+.build-bar .chip[aria-pressed="true"] { background: #fff; color: var(--green); }
+
+.build-done {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--green);
+  font: 700 14px system-ui;
+  cursor: pointer;
+}
+
+.plan-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--green);
+  font: 700 14px system-ui;
+  cursor: pointer;
+}
+
+.plan-button:hover { background: #edf2e9; }
+.day-dialog .slot-choice { margin: 14px 0; }
+.day-list { display: grid; gap: 6px; }
+
+.day-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 14px;
+  border: 1px solid #ccd9cb;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: 14px/1.3 system-ui;
+  text-align: left;
+  cursor: pointer;
+}
+
+.day-choice[aria-pressed="true"] { border-color: var(--green); background: #edf2e9; }
+.day-with { grid-row: 2; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.day-with:empty { display: none; }
+.day-choice:has(.day-with:empty) .day-name { grid-row: 1 / span 2; }
+.day-tick { grid-column: 2; grid-row: 1 / span 2; color: var(--green); font-size: 20px; font-weight: 700; }
+.meal-dishes { display: grid; gap: 8px; margin: 14px 0; padding: 0; list-style: none; }
+.meal-dishes li { display: flex; align-items: center; gap: 4px; }
+
+.meal-open {
+  flex: 1;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #edf2e9;
+  color: var(--ink);
+  font: 600 16px/1.3 system-ui;
+  text-align: left;
+  cursor: pointer;
+}
+
+.meal-open span { display: block; color: var(--muted); font-size: 12px; }
+.meal-move { display: flex; gap: 8px; margin: 14px 0; }
+
+.meal-move select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #ccd9cb;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 16px system-ui;
+}
+
+.week button:focus-visible, .plan-button:focus-visible,
+.day-dialog button:focus-visible, .meal-dialog :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.build-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Phones: one row per day, so the whole week shows without scrolling sideways. */
+@media (max-width: 800px) {
+  .week { grid-template-columns: 1fr; gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .week-day, .week-day.is-today {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) 44px;
+    align-items: center;
+    min-height: 0;
+    padding: 3px 6px 3px 12px;
+    border: 0;
+    border-radius: 0;
+  }
+  .week-day + .week-day { border-top: 1px solid var(--line); }
+  .week-day.is-today { background: #f2f6ed; }
+  .week-date strong { font-size: 15px; }
+  .week-add { margin: 0; border: 0; }
+  .wrap { padding-top: 16px; }
+  .build-text { flex-basis: 100%; }
+  .slot-choice { flex: 1; }
+  .slot-choice .chip { padding: 8px 10px; }
+}
+
+@media print {
+  .week, .build-bar, .plan-button, .day-dialog, .meal-dialog { display: none !important; }
 }

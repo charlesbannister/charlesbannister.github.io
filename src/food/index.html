@@ -9,11 +9,14 @@
   <script type="module" src="./food.js"></script>
 </head>
 <body>
-  <header>
-    <h1>What can we make?</h1>
-    <p>Find a meal or pick dishes to mix and match.</p>
-  </header>
   <main class="wrap">
+    <h1 class="visually-hidden">What can we make?</h1>
+    <ol id="week" class="week" aria-label="Planned meals"></ol>
+    <div id="build-bar" class="build-bar" role="group" aria-label="Meal being planned" hidden>
+      <div id="build-text" class="build-text" role="status"></div>
+      <div id="build-slots" class="slot-choice" role="group" aria-label="Meal of the day"></div>
+      <button id="build-done" class="build-done" type="button">Done</button>
+    </div>
     <div class="recipe-tabs" role="tablist" aria-label="Recipe sections">
       <button id="meals-tab" class="recipe-tab" type="button" role="tab" aria-selected="true" aria-controls="meals-panel">Meals</button>
       <button id="a-la-carte-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="a-la-carte-panel" tabindex="-1">À la carte</button>
@@ -133,6 +136,27 @@
     <div class="step-nav">
       <button id="step-back" type="button">Back</button>
       <button id="step-forward" class="primary-action" type="button">Next step</button>
+    </div>
+  </dialog>
+  <dialog id="day-dialog" class="stock-dialog day-dialog" aria-labelledby="day-title">
+    <h2 id="day-title" class="stock-title"></h2>
+    <div id="day-slots" class="slot-choice" role="group" aria-label="Meal of the day"></div>
+    <div id="day-list" class="day-list" role="group" aria-label="Day"></div>
+    <div class="stock-actions">
+      <button id="day-done" class="stock-primary" type="button">Done</button>
+    </div>
+  </dialog>
+  <dialog id="meal-dialog" class="stock-dialog meal-dialog" aria-labelledby="meal-title">
+    <h2 id="meal-title" class="stock-title"></h2>
+    <ul id="meal-dishes" class="meal-dishes"></ul>
+    <button id="meal-add" class="print" type="button">+ Add a dish</button>
+    <div class="meal-move">
+      <select id="meal-day" aria-label="Move to day"></select>
+      <select id="meal-slot" aria-label="Move to meal"></select>
+    </div>
+    <div class="stock-actions">
+      <button id="meal-remove" class="stock-secondary" type="button">Remove meal</button>
+      <button id="meal-done" class="stock-primary" type="button">Done</button>
     </div>
   </dialog>
   <dialog id="stock-dialog" class="stock-dialog" aria-labelledby="stock-title">
