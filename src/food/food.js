@@ -7,8 +7,10 @@ import {
   addCustomItem, getUnavailableIds, isCustomItem, OTHER_GROUP, pantryGroups, pantryLabels, recipeIngredients,
   removeCustomItem, saveUnavailableIds,
 } from "./pantry.js";
-import { planLabel, setUpPlanner } from "./planner.js";
+import { makeBackup, restoreBackup } from "./backup.js";
+import { pastMealsOf, planLabel, plannedTitles, recipeReview, recordText, setUpPlanner } from "./planner.js";
 import { popularMeals } from "./popular-meals.js";
+import { leftOut, plannedProteins, proteins, proteinsOf } from "./proteins.js";
 import { meals } from "./recipes.js";
 import { renderShopping, setUpShopping } from "./shopping.js";
 import { sourcedMeals } from "./sourced-meals.js";
@@ -49,6 +51,7 @@ const sections = [
   },
   { id: "pantry" },
   { id: "shopping" },
+  { id: "history" },
 ];
 
 const recipeToolbar = document.getElementById("recipe-toolbar");
@@ -124,6 +127,11 @@ function favouriteButton(title) {
   return `<button type="button" class="favourite" aria-pressed="${saved}" aria-label="Favourite" title="${saved ? "Remove from favourites" : "Add to favourites"}">${saved ? "★" : "☆"}</button>`;
 }
 
+function pastList(title) {
+  const past = pastMealsOf(title);
+  return past.length ? `<div class="past-meals"><strong>When we had it</strong><ul>${past.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul></div>` : "";
+}
+
 function recipeCard(entry, detail = false) {
   const { recipe, ingredients } = entry;
   const title = escapeHtml(recipe.title);
@@ -137,6 +145,7 @@ function recipeCard(entry, detail = false) {
         </span>
       </div>
       <h2>${detail ? title : `<button type="button" class="card-open" aria-haspopup="dialog">${title}</button>`}</h2>
+      <div class="card-record">${escapeHtml(recordText(recipe.title))}</div>
       ${recipe.description ? `<p>${escapeHtml(recipe.description)}</p>` : ""}
       ${ingredients.length ? `<div class="label">Ingredients</div>
       <div class="ingredients">${ingredientLine(ingredients, detail)}</div>` : ""}
@@ -147,12 +156,86 @@ function recipeCard(entry, detail = false) {
         <button class="open-cook" type="button"><span class="expand-icon" aria-hidden="true"></span>Full screen</button>
         <button class="plan-button" type="button">${escapeHtml(planLabel(recipe.title))}</button>
       </div>
+      ${detail ? recipeReview(recipe.title) + pastList(recipe.title) : ""}
     </article>`;
 }
+
+// ---------- Leave out meats and fish, such as ones already planned ----------
+const LEAVE_KEY = "food-leave-out-v1";
+const leaveOut = loadLeaveOut();
+let shownHidden = "";
+
+function loadLeaveOut() {
+  try {
+    const saved = JSON.parse(globalThis.localStorage.getItem(LEAVE_KEY));
+    return { planned: saved?.planned === true, chosen: new Set(proteins.filter((name) => saved?.chosen?.includes(name))) };
+  } catch {
+    return { planned: false, chosen: new Set() };
+  }
+}
+
+function proteinsOnPlan() {
+  return plannedProteins(plannedTitles().map((title) => recipesByTitle.get(title)).filter(Boolean));
+}
+
+const hiddenProteins = () => leftOut(leaveOut, proteinsOnPlan());
+
+function renderLeaveOut() {
+  const onPlan = proteinsOnPlan();
+  const hidden = leftOut(leaveOut, onPlan);
+  const everything = proteins.every((name) => leaveOut.chosen.has(name));
+  const chip = (value, label, on, locked = false) => `<button type="button" class="chip" data-leave="${escapeHtml(value)}" aria-pressed="${on}"${locked ? " disabled" : ""}>${escapeHtml(label)}</button>`;
+  const focused = document.activeElement?.dataset?.leave;
+  const group = document.getElementById("leave-out-chips");
+  group.innerHTML = chip("*planned", "Already planned", leaveOut.planned)
+    + chip("*all", "All meat & fish", everything)
+    + proteins.map((name) => chip(name, onPlan.has(name) ? `${name} · planned` : name, hidden.has(name), leaveOut.planned && onPlan.has(name))).join("");
+  document.getElementById("leave-out-summary").textContent = hidden.size === proteins.length ? "All meat & fish"
+    : hidden.size ? [...hidden].join(", ") : leaveOut.planned ? "Already planned (none yet)" : "Nothing";
+  document.getElementById("leave-out-clear").hidden = !hidden.size && !leaveOut.planned;
+  if (focused) group.querySelector(`[data-leave="${CSS.escape(focused)}"]`)?.focus();
+}
+
+function leaveOutChanged() {
+  renderLeaveOut();
+  const now = [...hiddenProteins()].sort().join("|");
+  if (now === shownHidden) return;
+  shownHidden = now;
+  const scroll = window.scrollY;
+  render();
+  window.scrollTo(0, scroll);
+}
+
+function saveLeaveOut() {
+  try {
+    globalThis.localStorage.setItem(LEAVE_KEY, JSON.stringify({ planned: leaveOut.planned, chosen: [...leaveOut.chosen] }));
+  } catch {
+    // Still applies for this visit.
+  }
+  leaveOutChanged();
+}
+
+document.getElementById("leave-out-chips").addEventListener("click", ({ target }) => {
+  const value = target.closest("[data-leave]")?.dataset.leave;
+  if (!value) return;
+  if (value === "*planned") leaveOut.planned = !leaveOut.planned;
+  else if (value === "*all") {
+    const everything = proteins.every((name) => leaveOut.chosen.has(name));
+    leaveOut.chosen = new Set(everything ? [] : proteins);
+  } else if (!leaveOut.chosen.delete(value)) leaveOut.chosen.add(value);
+  saveLeaveOut();
+});
+document.getElementById("leave-out-clear").addEventListener("click", () => {
+  leaveOut.planned = false;
+  leaveOut.chosen.clear();
+  saveLeaveOut();
+  document.querySelector("#leave-out summary").focus();
+});
 
 function render() {
   const section = sections[activeIndex];
   if (!section.entries) return;
+  const hidden = hiddenProteins();
   const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = section.entries.filter((recipe) => {
     let matchesFilter;
@@ -161,6 +244,7 @@ function render() {
     else if (section.selected === "Dinner") matchesFilter = recipe.dinner;
     else matchesFilter = (section.course?.(recipe) ?? recipe.category) === section.selected;
     if (section.types && section.selectedType !== ALL_FOOD) matchesFilter &&= typesOf(recipe).has(section.selectedType);
+    if (hidden.size && [...proteinsOf(recipe)].some((name) => hidden.has(name))) return false;
     const searchable = [recipe.title, recipe.description, recipe.ingredients].join(" ").toLowerCase();
     return matchesFilter && terms.every((term) => searchable.includes(term));
   });
@@ -172,12 +256,14 @@ function render() {
   const plural = section.noun === "dish" ? "dishes" : "meals";
   count.textContent = `${shownRecipes.length} ${shownRecipes.length === 1 ? section.noun : plural}`;
   randomButton.disabled = shownRecipes.length === 0;
+  const leaving = hidden.size > 0;
   let emptyMessage = `No ${plural} match that search. Try another ingredient or choose All.`;
   if (inStockOnly.checked && matches.length) {
     emptyMessage = `No matching ${plural} are fully in stock. Turn off In stock only to see what you’re missing.`;
   } else if (section.selected === FAVOURITES && !terms.length) {
     emptyMessage = `No favourite ${plural} yet. Tap the ☆ on a recipe to save it here.`;
   }
+  if (leaving) emptyMessage += " Some are hidden by Leave out.";
   section.grid.innerHTML = shownRecipes.length
     ? shownRecipes.map((entry) => recipeCard(entry)).join("")
     : `<div class="empty">${emptyMessage}</div>`;
@@ -681,4 +767,27 @@ setUpPlanner({
   recipe: (title) => recipesByTitle.get(title),
   openRecipe: openFocus,
   showSection: (id) => activateSection(sections.findIndex((section) => section.id === id)),
+  planChanged: leaveOutChanged,
 });
+
+// ---------- Backup ----------
+document.getElementById("backup-save").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([makeBackup(globalThis.localStorage)], { type: "application/json" }));
+  link.download = "food-backup.json";
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+});
+document.getElementById("backup-open").addEventListener("click", () => document.getElementById("backup-file").click());
+document.getElementById("backup-file").addEventListener("change", async ({ target }) => {
+  const [file] = target.files;
+  target.value = "";
+  if (!file || !window.confirm("Replace the plan, history, reviews, favourites and pantry in this browser with the ones in this file?")) return;
+  try {
+    restoreBackup(await file.text(), globalThis.localStorage);
+    window.location.reload();
+  } catch {
+    document.getElementById("backup-status").textContent = "That file couldn’t be restored.";
+  }
+});
+navigator.storage?.persist?.().catch(() => {}); // Ask the browser not to clear the history.

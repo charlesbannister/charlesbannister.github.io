@@ -1652,3 +1652,51 @@ dialog:has(> .timer-tray:not([hidden])) .focus-result { padding-bottom: 150px; }
 @media print {
   .week, .build-bar, .plan-button, .day-dialog, .meal-dialog { display: none !important; }
 }
+
+/* ---------- Leave out, history, notes and reviews ---------- */
+.leave-out { margin-bottom: 14px; padding: 0 12px; border: 1px solid #ccd9cb; border-radius: 12px; background: var(--card); }
+.leave-out summary { padding: 11px 0; color: var(--green); font: 700 14px/1.4 system-ui; cursor: pointer; }
+.leave-out summary span { font-weight: 500; }
+.leave-out .filters { margin: 2px 0 12px; }
+.leave-out .chip[data-leave^="*"] { border-color: var(--green); }
+.leave-out .chip:disabled { opacity: .75; cursor: default; }
+.leave-out > .text-button { min-height: 44px; }
+.card-record { margin: 0 0 8px; color: #8a5a00; font-size: 13px; font-weight: 600; }
+.card-record:empty { display: none; }
+.review { display: grid; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.review-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.review-star { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #b87900; font: 26px/1 system-ui; cursor: pointer; }
+.review label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+.review textarea {
+  width: 100%;
+  min-height: 62px;
+  padding: 9px 12px;
+  border: 1px solid #ccd9cb;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 16px/1.4 system-ui;
+  resize: vertical;
+  field-sizing: content;
+}
+.review-status { min-height: 1.4em; color: var(--muted); font-size: 12px; }
+.past-meals { font-size: 14px; overflow-wrap: anywhere; }
+.past-meals ul { margin: 6px 0 0; padding-left: 20px; }
+.week-note { color: var(--muted); font-size: 12px; font-weight: 400; font-style: italic; white-space: pre-line; }
+.week-note.is-short { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.history-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.history-day { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.history-add { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 16px; }
+.history-add label { display: grid; gap: 4px; font-size: 14px; }
+.history-add .search { min-width: 0; padding: 8px 12px; min-height: 44px; }
+.backup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+.leave-out summary:focus-visible, .review-star:focus-visible, .review textarea:focus-visible, .history-list button:focus-visible,
+.history-add :focus-visible, .backup button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .recipe-tabs .recipe-tab { padding: 8px 4px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .recipe-tabs .recipe-tab { padding: 8px 1px; font-size: 12.5px; }
+}
+@media print { .leave-out, .review, .past-meals, .backup, .history-add { display: none; } }

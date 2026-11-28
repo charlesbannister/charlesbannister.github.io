@@ -1,6 +1,7 @@
 // The week's plan: date → meal of the day → recipe titles. A meal can hold any mix of mains and dishes.
+import { mealKey, removeReview, swapReviews } from "./reviews.js";
+
 const STORAGE_KEY = "food-plan-v1";
-const KEEP_DAYS = 60;
 export const slots = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"]];
 export const slotLabels = new Map(slots);
 
@@ -50,9 +51,6 @@ function put(date, slot, title) {
 }
 
 function save() {
-  const now = new Date();
-  const oldest = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - KEEP_DAYS));
-  for (const date of Object.keys(plan)) if (date < oldest) delete plan[date];
   try {
     globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(plan));
   } catch {
@@ -70,18 +68,22 @@ export function addDish(date, slot, title) {
 export function removeDish(date, slot, title) {
   const left = dishesFor(date, slot).filter((dish) => dish !== title);
   if (left.length) plan[date][slot] = left;
-  else clear(date, slot);
+  else {
+    clear(date, slot);
+    removeReview(mealKey(date, slot));
+  }
   save();
 }
 
 function clear(date, slot) {
-  if (!plan[date]) return;
+  if (!plan[date]?.[slot]) return;
   delete plan[date][slot];
   if (!Object.keys(plan[date]).length) delete plan[date];
 }
 
 export function removeMeal(date, slot) {
   clear(date, slot);
+  removeReview(mealKey(date, slot));
   save();
 }
 
@@ -94,7 +96,33 @@ export function moveMeal(date, slot, toDate, toSlot) {
   clear(toDate, toSlot);
   for (const title of moving) put(toDate, toSlot, title);
   for (const title of displaced) put(date, slot, title);
+  swapReviews(mealKey(date, slot), mealKey(toDate, toSlot));
   save();
+}
+
+// Every date before today with something planned, newest first.
+export const pastDates = (today) => Object.keys(plan).filter((date) => date < today).sort().reverse();
+
+// The days before today a recipe was planned for, newest first.
+export function timesHad(title, today) {
+  return pastDates(today).flatMap((date) => slots
+    .filter(([slot]) => dishesFor(date, slot).includes(title))
+    .map(([slot]) => ({ date, slot })));
+}
+
+export function dayFromKey(key) {
+  const [year, month, day] = key.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  const format = (options) => new Intl.DateTimeFormat("en-GB", options).format(date);
+  return { key, name: format({ weekday: "short", day: "numeric", month: "short" }), weekday: format({ weekday: "long" }),
+    short: format({ day: "numeric", month: "short", year: "numeric" }) };
+}
+
+export function daysAgo(key, today) {
+  const at = (value) => { const [y, m, d] = value.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  const days = Math.round((at(today) - at(key)) / 86_400_000);
+  if (days === 1) return "yesterday";
+  return days < 14 ? `${days} days ago` : `${Math.round(days / 7)} weeks ago`;
 }
 
 export const isPlanKey = (key) => key === null || key === STORAGE_KEY;

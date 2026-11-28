@@ -22,6 +22,7 @@
       <button id="a-la-carte-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="a-la-carte-panel" tabindex="-1">À la carte</button>
       <button id="pantry-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="pantry-panel" tabindex="-1">Pantry</button>
       <button id="shopping-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="shopping-panel" tabindex="-1">Shopping <span id="shopping-count" class="tab-count" hidden></span></button>
+      <button id="history-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1">History</button>
     </div>
     <div id="recipe-toolbar" class="recipe-toolbar">
       <div class="toolbar">
@@ -37,6 +38,11 @@
       <label class="stock-option">
         <input id="in-stock-only" type="checkbox">In stock only
       </label>
+      <details id="leave-out" class="leave-out">
+        <summary>Leave out: <span id="leave-out-summary">Nothing</span></summary>
+        <div id="leave-out-chips" class="filters" role="group" aria-label="Meat and fish to leave out"></div>
+        <button id="leave-out-clear" class="text-button" type="button" hidden>Show everything</button>
+      </details>
     </div>
     <section id="meals-panel" role="tabpanel" aria-labelledby="meals-tab">
       <div class="filters" role="group" aria-label="Filter meals"></div>
@@ -67,6 +73,20 @@
         <input id="shopping-add-name" class="search" type="text" maxlength="60" placeholder="Add something else" aria-label="Add something to the shopping list" autocomplete="off" required>
         <button class="random-button" type="submit">Add to list</button>
       </form>
+    </section>
+    <section id="history-panel" role="tabpanel" aria-labelledby="history-tab" hidden>
+      <form id="history-add" class="history-add">
+        <label>Add a past meal <input id="history-date" class="search" type="date" required></label>
+        <button class="random-button" type="submit">Choose dishes</button>
+      </form>
+      <p id="history-empty" class="empty">Meals you plan appear here once their day has passed.</p>
+      <ol id="history-list" class="history-list"></ol>
+      <div class="backup">
+        <button id="backup-save" class="print" type="button">Save a backup</button>
+        <button id="backup-open" class="print" type="button">Restore a backup</button>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden aria-label="Backup file">
+        <span id="backup-status" role="status"></span>
+      </div>
     </section>
     <noscript>Enable JavaScript to browse recipes.</noscript>
     <div id="recipe-notes" class="note">
@@ -155,6 +175,7 @@
       <select id="meal-day" aria-label="Move to day"></select>
       <select id="meal-slot" aria-label="Move to meal"></select>
     </div>
+    <div id="meal-review"></div>
     <div class="stock-actions">
       <button id="meal-remove" class="stock-secondary" type="button">Remove meal</button>
       <button id="meal-done" class="stock-primary" type="button">Done</button>

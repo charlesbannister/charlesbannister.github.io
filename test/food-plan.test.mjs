@@ -21,9 +21,30 @@ test("a saved plan is read back, ignoring anything malformed", () => {
 test("a meal can be a main with several dishes, each added once and removable", () => {
   for (const dish of ["Salmon", "Rice", "Greens", "Rice"]) plan.addDish("2099-01-02", "dinner", dish);
   assert.deepEqual(stored()["2099-01-02"], { dinner: ["Salmon", "Rice", "Greens"] });
-  assert.equal(stored()["2000-01-01"], undefined);
   plan.removeDish("2099-01-02", "dinner", "Rice");
   assert.deepEqual(stored()["2099-01-02"].dinner, ["Salmon", "Greens"]);
+});
+
+test("past meals are kept, newest first, with how long ago each recipe was had", () => {
+  plan.addDish("2000-01-03", "lunch", "Long gone");
+  assert.deepEqual(plan.pastDates("2000-01-04"), ["2000-01-03", "2000-01-01"]);
+  assert.deepEqual(plan.timesHad("Long gone", "2000-01-03"), [{ date: "2000-01-01", slot: "dinner" }]);
+  assert.equal(plan.daysAgo("2026-10-31", "2026-11-02"), "2 days ago");
+  assert.equal(plan.daysAgo("2026-11-01", "2026-11-02"), "yesterday");
+  plan.removeMeal("2000-01-03", "lunch");
+  plan.removeMeal("2000-01-01", "dinner");
+});
+
+test("a meal's notes move with it and go when it is removed", async () => {
+  const reviews = await import("../src/food/reviews.js");
+  const key = reviews.mealKey;
+  plan.addDish("2099-02-01", "dinner", "Stew");
+  reviews.setReview(key("2099-02-01", "dinner"), { rating: 4, notes: "Less salt" });
+  plan.moveMeal("2099-02-01", "dinner", "2099-02-02", "lunch");
+  assert.deepEqual(reviews.reviewOf(key("2099-02-02", "lunch")), { rating: 4, notes: "Less salt", review: "" });
+  assert.equal(reviews.hasReview(key("2099-02-01", "dinner")), false);
+  plan.removeMeal("2099-02-02", "lunch");
+  assert.equal(reviews.hasReview(key("2099-02-02", "lunch")), false);
 });
 
 test("moving a meal keeps its dishes, and swaps with a meal already there", () => {
