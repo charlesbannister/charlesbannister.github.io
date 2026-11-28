@@ -222,3 +222,12 @@ test("every site page uses the one dark design", () => {
     assert.doesNotMatch(html, /theme\.js|class="(eyebrow|frame|page-head)/, page);
   }
 });
+
+test("visitors can send a message instead of booking a call", () => {
+  for (const page of ["index", "services"]) {
+    const html = readRequired(`src/${page}.html`);
+    assert.match(html, /<a href="contact\.html#message">Or send me a message<\/a>/);
+    assert.doesNotMatch(html, /Is that job worth fixing\?/);
+  }
+  assert.match(readRequired("src/contact.html"), /data-mode="message" hidden/);
+});

@@ -8,7 +8,7 @@ description: I help businesses save time, reduce costs and get more out of their
 I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
 From eliminating repetitive work to building entirely new systems, I identify where technology can make a meaningful difference and make it happen.
 
-[Book a free introductory call](src/contact.html) · [Is that job worth fixing?](src/calculator.html)
+[Book a free introductory call](src/contact.html) · [Or send me a message](src/contact.html#message)
 
 - Works with the tools you already use
 - Fixed price, agreed upfront
@@ -141,4 +141,4 @@ An initial conversation is an opportunity to explore how your business works and
 3. **Fixed-price proposal** A clear scope, price and timeline for the one worth doing first.
 4. **Build and launch** Working on your real data, with your team trained.
 
-[Book a free introductory call](src/contact.html)
+[Book a free introductory call](src/contact.html) · [Or send me a message](src/contact.html#message)

@@ -4,8 +4,25 @@ const button = form.querySelector('button[type="submit"]');
 const error = form.querySelector('.contact-error');
 const confirmation = form.querySelector('.contact-confirmation');
 const started = performance.now();
-const label = button.textContent;
+let label = button.textContent;
 const fallback = 'Sorry, that didn’t send. Please try again in a minute.';
+
+// contact.html#message swaps the call request for a plain message.
+const modes = document.querySelectorAll('[data-mode]');
+const placeholder = form.elements.message.placeholder;
+function applyMode() {
+  const writing = location.hash === '#message';
+  for (const el of modes) el.hidden = (el.dataset.mode === 'message') !== writing;
+  form.elements.service.disabled = writing;
+  form.elements.message.placeholder = writing ? '' : placeholder;
+  label = writing ? 'Send message' : 'Request a call';
+  if (button.textContent !== 'Sending…') button.textContent = label;
+  error.hidden = true;
+}
+if (modes.length) {
+  applyMode();
+  addEventListener('hashchange', applyMode);
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -13,7 +30,7 @@ form.addEventListener('submit', async event => {
   const data = Object.fromEntries(new FormData(form));
   const message = data.message.trim();
   if (!message) {
-    error.textContent = 'Please tell me what you’d like to improve.';
+    error.textContent = location.hash === '#message' ? 'Please write a message.' : 'Please tell me what you’d like to improve.';
     error.hidden = false;
     form.elements.message.focus();
     return;
@@ -22,7 +39,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true;
   button.textContent = 'Sending…';
   error.hidden = true;
-  data.message = 'Team size: ' + data.service + '\n\n' + message;
+  if (data.service) data.message = 'Team size: ' + data.service + '\n\n' + message;
   delete data.service;
 
   try {

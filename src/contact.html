@@ -3,19 +3,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">Charles Bannister</a><div class="navlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="about.html">About</a></div><a class="talk" href="contact.html" aria-current="page">Book a free call</a></nav></header>
 <main id="main">
-<section class="hero wrap" style="align-items:start"><div><h1>Let’s find out <em>what’s possible</em>.</h1><p class="lead">You don’t need a project specification, a technical background or even a clear idea of what you want to build.</p><p>A 30-minute call to explore how your business works and where technology could make a difference. No obligation.</p>
+<section class="hero wrap" style="align-items:start"><div><div data-mode="call"><h1>Let’s find out <em>what’s possible</em>.</h1><p class="lead">You don’t need a project specification, a technical background or even a clear idea of what you want to build.</p><p>A 30-minute call to explore how your business works and where technology could make a difference. No obligation.</p>
 <div class="reviewcard" style="margin-top:28px"><h2>What happens next</h2><ol><li><strong>Free call.</strong> We talk about how your business works and where time goes.</li><li><strong>Review.</strong> I look at the work in detail and list the best opportunities.</li><li><strong>Fixed-price proposal.</strong> A clear scope, price and timeline for the one worth doing first.</li><li><strong>Build and launch.</strong> Working on your real data, with your team trained.</li></ol></div></div>
+<div data-mode="message" hidden><h1>Send me <em>a message</em>.</h1><p class="lead">Ask a question, describe a problem or just say hello. You don’t need to book a call.</p></div></div>
 <form class="contactform contact-form" data-contact data-endpoint="https://errggmnqgeswannt3tihklrquq0ioqjn.lambda-url.us-east-2.on.aws/" method="post">
 <div class="hp" aria-hidden="true"><label for="contact-trap">Leave this empty</label><input id="contact-trap" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="contactform" data-contact-fields style="padding:0;border:0;background:none">
 <label>Name<input name="name" maxlength="200" autocomplete="name" required></label>
 <label>Company<input name="company" maxlength="200" autocomplete="organization"></label>
 <label>Email<input name="email" type="email" maxlength="320" autocomplete="email" required></label>
-<label>Team size<select name="service"><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label>
-<label>What takes up too much time?<textarea name="message" rows="5" maxlength="4800" required placeholder="For example: we spend every Monday building the same report from three systems."></textarea></label>
+<label data-mode="call">Team size<select name="service"><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label>
+<label><span data-mode="call">What takes up too much time?</span><span data-mode="message" hidden>Your message</span><textarea name="message" rows="5" maxlength="4800" required placeholder="For example: we spend every Monday building the same report from three systems."></textarea></label>
 <button class="button" type="submit" disabled>Request a call</button><p class="contact-error" role="alert" hidden></p><p class="hint">I reply within one working day.</p>
+<p class="hint" data-mode="call"><a href="#message">Or send me a message</a></p><p class="hint" data-mode="message" hidden><a href="#call">Or book a free introductory call</a></p>
 </div>
-<div class="contact-confirmation" role="status" tabindex="-1" hidden><p><strong>Thanks for getting in touch.</strong> I’ll reply by email to find a time for us to talk.</p></div>
+<div class="contact-confirmation" role="status" tabindex="-1" hidden><p><strong>Thanks for getting in touch.</strong> <span data-mode="call">I’ll reply by email to find a time for us to talk.</span><span data-mode="message" hidden>I’ll reply by email within one working day.</span></p></div>
 </form></section>
 <section class="usecases band"><div class="wrap split"><div><h2>Not ready to talk yet?</h2></div><div><p>Finish one sentence about it and I’ll tell you whether I’d fix it, how I’d start, or whether I’d leave it alone.</p><a class="button" href="calculator.html">Check a job</a></div></div></section>
 </main>
