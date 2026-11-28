@@ -1,9 +1,5 @@
-"""charlesbannister.com contact form: emails each message to Charles via SES.
-Spam guards: honeypot, minimum time on page, length limits, per-IP limit."""
-import json
-import os
-import re
-import time
+"""Contact form: email Charles, then a fixed reply to the visitor."""
+import json, os, re, time
 
 import boto3
 
@@ -11,9 +7,10 @@ TO = os.environ["TO_ADDRESS"]
 FROM = os.environ["FROM_ADDRESS"]
 ALLOWED = {o.strip() for o in os.environ["ALLOWED_ORIGINS"].split(",") if o.strip()}
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-LIMITS = {"name": 200, "company": 200, "email": 320, "phone": 50, "message": 5000}
+LIMITS = {"name": 200, "company": 200, "email": 320, "message": 5000}
 MAX_PER_HOUR = 5
 _hits: dict[str, list[float]] = {}
+ACK = os.environ["ACK_TEXT"].replace("\\n", "\n")
 ses = boto3.client("sesv2")
 
 
@@ -50,7 +47,6 @@ def handler(event, context):
         _log("bad_json")
         return _reply(400, {"ok": False, "error": "Something went wrong. Please try again."})
 
-    # Bots: pretend it worked so they learn nothing.
     if str(data.get("website") or "").strip():
         _log("honeypot")
         return _reply(200, {"ok": True})
@@ -81,22 +77,26 @@ def handler(event, context):
         f"Name: {f['name']}",
         f"Company: {f['company'] or '-'}",
         f"Email: {f['email']}",
-        f"Phone: {f['phone'] or '-'}",
         "",
         f["message"],
         "",
-        "-- Sent from the contact form on charlesbannister.com. Reply to answer them.",
+        "-- From the charlesbannister.com contact form.",
     ])
+    def send(to, subj, text, reply=None):
+        ses.send_email(FromEmailAddress=FROM, Destination={"ToAddresses": [to]},
+                       ReplyToAddresses=[reply] if reply else [],
+                       Content={"Simple": {"Subject": {"Data": subj, "Charset": "UTF-8"},
+                                           "Body": {"Text": {"Data": text, "Charset": "UTF-8"}}}})
     try:
-        ses.send_email(
-            FromEmailAddress=FROM,
-            Destination={"ToAddresses": [TO]},
-            ReplyToAddresses=[one_line(f["email"])],
-            Content={"Simple": {"Subject": {"Data": subject, "Charset": "UTF-8"},
-                                "Body": {"Text": {"Data": body, "Charset": "UTF-8"}}}},
-        )
+        send(TO, subject, body, one_line(f["email"]))
     except Exception as exc:
         _log("send_failed", error=type(exc).__name__)
         return _reply(502, {"ok": False, "error": "Sorry, that didn't send. Please try again in a minute."})
-    _log("sent", has_company=bool(f["company"]), has_phone=bool(f["phone"]))
+    try:  # fixed text only
+        send(one_line(f["email"]), "Thanks for getting in touch", ACK)
+        acked = True
+    except Exception as exc:
+        acked = False
+        _log("ack_failed", error=type(exc).__name__)
+    _log("sent", acked=acked)
     return _reply(200, {"ok": True})
