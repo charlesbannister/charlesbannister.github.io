@@ -31,11 +31,14 @@ test("homepage sells AI, automation and custom software and links the new pages"
   assert.doesNotMatch(html, /mailto:|id="mockups"|Client mockups/);
 });
 
-test("calculator ranks jobs in the browser and sends nothing", () => {
+test("job check runs in the browser and only sends through the contact form", () => {
   const html = readRequired("src/calculator.html");
-  assert.match(html, /id="tasks"/);
-  assert.match(html, /id="rRank"/);
-  assert.doesNotMatch(html, /fetch\(|<form[^>]*action=/);
+  assert.match(html, /id="sentence"/);
+  assert.match(html, /more than ten people/);
+  assert.match(html, /This is just one job/);
+  assert.match(html, /data-endpoint="https:[^"]+"/);
+  assert.match(html, /src="contact\.js"/);
+  assert.doesNotMatch(html, /fetch\(|class="mocknote"|<form[^>]*action=/);
 });
 
 test("external links open a new tab and internal links stay in the current tab", () => {

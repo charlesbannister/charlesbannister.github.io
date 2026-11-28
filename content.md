@@ -8,7 +8,7 @@ description: I help businesses save time, reduce costs and get more out of their
 I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
 From eliminating repetitive work to building entirely new systems, I identify where technology can make a meaningful difference and make it happen.
 
-[Book a free introductory call](src/contact.html) · [Find the job worth fixing first](src/calculator.html)
+[Book a free introductory call](src/contact.html) · [Is that job worth fixing?](src/calculator.html)
 
 - Works with the tools you already use
 - Fixed price, agreed upfront
@@ -84,6 +84,11 @@ Lead qualification, follow-ups, proposal generation and CRM maintenance.
 ### Administration
 Data entry, spreadsheet management, document generation and recurring tasks.
 
+## Got a job in mind? See if it’s worth fixing.
+
+Finish one sentence about it and I’ll tell you whether I’d fix it, how I’d start, or whether I’d leave it alone.
+[Check a job](src/calculator.html)
+
 ## Practical solutions. Not technology for the sake of it.
 
 Sometimes the best solution is a simple automation. Sometimes it’s an internal application, an AI assistant or an entirely new system.
@@ -106,11 +111,6 @@ A tool that checks a buyer feed every 15 minutes and updates Google Ads to match
 Measuring hours before and after. Results to follow.
 
 [See all work and results](src/work.html)
-
-## Which repetitive job should you fix first?
-
-List the jobs your team repeats and see what each one adds up to over a year. Instant results, no sign-up.
-[Try the calculator](src/calculator.html)
 
 ## No black boxes.
 

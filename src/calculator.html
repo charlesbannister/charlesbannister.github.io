@@ -1,101 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="List the repetitive jobs your team does and see what they add up to over a year, and which one to fix first."><link rel="canonical" href="https://charlesbannister.com/calculator.html"><link rel="icon" href="favicon.ico"><title>Busywork calculator | Charles Bannister</title><link rel="stylesheet" href="consultancy.css"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Describe one repetitive job in a sentence and find out whether it’s worth fixing, where to start, or whether to leave it alone."><link rel="canonical" href="https://charlesbannister.com/calculator.html"><link rel="icon" href="favicon.ico"><title>Is that job worth fixing? | Charles Bannister</title><link rel="stylesheet" href="consultancy.css"><style>
+[hidden]{display:none!important}
+.home-intro{padding-bottom:30px}
+.sentence{font-size:clamp(22px,2.9vw,38px);line-height:1.75;letter-spacing:-.025em;font-weight:550;max-width:30em;border-top:1px solid var(--line);padding:26px 0 40px;margin:0}
+.sentence select{font:inherit;letter-spacing:inherit;color:#b9db6a;background:#16231c;border:0;border-bottom:2px solid #6f8c4a;border-radius:4px 4px 0 0;padding:0 34px 0 8px;line-height:1.3;height:1.5em;max-width:100%;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23b9db6a' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
+.sentence select:invalid{color:#a9b5a3;border-bottom-style:dashed}.sentence select option{color:#e8ecdc;background:#16231c;font-size:17px}
+.sentence select:focus-visible,.one-job button:focus-visible,button:focus-visible{outline:3px solid #cf691b;outline-offset:3px}
+.answer{border-top:1px solid var(--line);padding:38px 0 80px;min-height:260px}.wait{opacity:.75;font-size:19px}
+.answer h2{max-width:20ch}.answer .why{font-size:clamp(18px,1.65vw,23px);max-width:56ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:30px 0}.cols h3{font-size:22px}.cols>div{border-top:1px solid #4d6650;padding-top:18px}
+.cols input{width:3.6em;font:inherit;color:inherit;background:#16231c;border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.go{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.go button{font:650 17px "Inter Tight",Arial;border:0;cursor:pointer}.go .plain{background:none;color:inherit;text-decoration:underline;padding:12px 0}
+
+#msg{min-height:270px}
+details{max-width:70ch;margin-top:34px;font-size:16px}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:24px}.sentence{line-height:1.8}}
+@media(max-width:480px){.sentence{font-size:20px}.sentence select{letter-spacing:-.04em;padding:0 26px 0 5px;background-position:right 6px center}#msg{min-height:380px}}
+.contact-form{margin-top:30px;max-width:720px;scroll-margin-top:20px}.one-job{background:#16231c;border-left:3px solid #b9db6a;padding:24px clamp(20px,3vw,36px);margin-top:36px;max-width:760px}.one-job h2{font-size:clamp(25px,2.4vw,34px)}.one-job p:last-child{margin-bottom:0}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">Charles Bannister</a><div class="navlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="calculator.html" aria-current="page">Calculator</a> <a href="about.html">About</a></div><a class="talk" href="contact.html">Book a free call</a></nav></header>
-<main id="main">
-<section class="wrap home-intro">
-  <h1>Which job should you <em>fix first</em>?</h1>
-  <p class="lead">List the jobs your team does over and over. You’ll see what each one adds up to over a year, and which is the best place to start. It all runs in your browser and nothing is saved or sent.</p>
-</section>
-<section class="wrap calc">
-  <form id="calc" class="calc-form" onsubmit="return false">
-    <fieldset><legend>Your repetitive jobs</legend>
-      <p class="hint">We’ve filled in three common examples. Change them, delete them or add your own.</p>
-      <div id="tasks" class="tasks"></div>
-      <button type="button" id="add" class="addtask">+ Add another job</button>
-    </fieldset>
-    <fieldset><legend>What does an hour of your team’s time cost?</legend>
-      <p class="hint">Include employer costs such as payroll taxes and benefits. If you’re not sure, $40 is a reasonable US average for office work.</p>
-      <div class="money"><span>$</span><input type="number" id="rate" min="10" max="500" step="5" value="40" aria-label="Cost per hour in dollars"><span>an hour</span></div>
-    </fieldset>
-  </form>
-  <aside class="results" aria-live="polite">
-    <p class="kicker">Over a year</p>
-    <div class="big"><span id="rHours">0</span><small>hours on these jobs</small></div>
-    <dl>
-      <div><dt>That’s about</dt><dd id="rWeeks">0 working weeks</dd></div>
-      <div><dt>Cost of that time</dt><dd id="rCost">$0</dd></div>
-      <div><dt>Each month</dt><dd id="rMonth">0 hours</dd></div>
-    </dl>
-    <div class="saving"><p class="kicker">Start here</p>
-      <p class="first"><strong id="rFirst">–</strong> <span id="rFirstWhy"></span></p>
-      <ol id="rRank" class="rank"></ol>
-    </div>
-    <div class="saving"><p class="kicker">Worth spending</p>
-      <p class="back">Taking the routine steps out of these jobs could free about <strong id="rFree">0 hours</strong> a year. A project costing up to <strong id="rBudget">$0</strong> would pay for itself within twelve months.</p>
-    </div>
-    <a class="button" href="contact.html">Talk through these numbers</a>
-    <details><summary>The maths</summary>
-      <p>Each job: minutes each time × people doing it × times a year. A daily job counts 230 working days, a weekly job 46 weeks and a monthly job 12 months, allowing for holidays.</p>
-      <p>A working week is 37.5 hours.</p>
-      <p>The share that could be automated depends on how you describe each job: 75% for “same steps every time”, 50% for “mostly the same” and 20% for “needs judgement”. Jobs are ranked by the dollar value of that share.</p>
-      <p>These are rough estimates. On a free call we can look at your real processes.</p>
-    </details>
-  </aside>
-</section>
-</main>
-<footer><div class="wrap"><div><a class="brand" href="index.html">Charles Bannister</a><p>AI, automation and custom software.<br>Born and raised in Oswaldtwistle, Lancashire. Based in Chicago.</p></div><div class="footlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="calculator.html">Calculator</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="reviews.html">Client reviews</a> <a href="https://www.linkedin.com/in/charles-bannister/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/charlesbannister" target="_blank" rel="noopener">GitHub</a></div></div></footer>
-<template id="row">
-  <div class="task">
-    <label class="tname">Job<input name="name"></label>
-    <label>Every<select name="freq"><option value="230">day</option><option value="46">week</option><option value="12">month</option></select></label>
-    <label>Minutes each<input name="mins" type="number" min="1" max="2000"></label>
-    <label>People<input name="people" type="number" min="1" max="200"></label>
-    <label class="tkind">How it’s done<select name="kind"><option value="0.75">Same steps every time</option><option value="0.5">Mostly the same</option><option value="0.2">Needs judgement</option></select></label>
-    <button type="button" class="remove" aria-label="Remove this job">×</button>
-  </div>
-</template>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html">Charles Bannister</a><div class="navlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="about.html">About</a></div><a class="talk" href="contact.html">Book a free call</a></nav></header>
+<main id="main"><section class="wrap home-intro"><h1>Is that job worth <em>fixing</em>?</h1><p class="lead">Think of one job your team does over and over. Finish the sentence and I’ll tell you whether I’d fix it, how I’d start, or whether I’d leave it alone.</p></section>
+<section class="wrap"><form id="sentence" onsubmit="return false"><p class="sentence" id="s"></p></form>
+<div class="answer"><div aria-live="polite"><p class="wait" id="wait"></p><div id="out" hidden><h2 id="v"></h2><p class="why" id="why"></p></div></div>
+<div id="more" hidden><div class="cols"><div><h3 id="fixh">Where I’d start</h3><p id="fix"></p></div><div><h3>What stays with a person</h3><p id="person"></p></div><div><h3>The time involved</h3><p id="time"></p><p class="hint">At $<input id="rate" type="number" min="0" max="500" value="40" aria-label="Cost of an hour in dollars"> an hour, the time you could free is worth <span id="cash"></span> a year, if you’d put it to good use.</p></div></div>
+<div class="go"><button class="button" id="talk" type="button">Ask me about this job</button><button class="plain" id="again" type="button">Try another job</button></div>
+<form class="contactform contact-form" id="form" data-contact data-endpoint="https://errggmnqgeswannt3tihklrquq0ioqjn.lambda-url.us-east-2.on.aws/" method="post" hidden>
+<div class="hp" aria-hidden="true"><label for="contact-trap">Leave this empty</label><input id="contact-trap" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="contactform" data-contact-fields style="padding:0;border:0;background:none">
+<h3>Here’s what I’ll get</h3><p>Change or add anything you like. Nothing is sent until you press the button.</p>
+<label>The job<textarea id="msg" name="message" maxlength="4800" required></textarea></label>
+<label>Name<input name="name" maxlength="200" autocomplete="name" required></label>
+<label>Company<input name="company" maxlength="200" autocomplete="organization"></label>
+<label>Email<input name="email" type="email" maxlength="320" autocomplete="email" required></label>
+<label>Team size<select name="service"><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label>
+<button class="button" type="submit" disabled>Request a call</button><p class="contact-error" role="alert" hidden></p><p class="hint">I reply within one working day.</p>
+</div>
+<div class="contact-confirmation" role="status" tabindex="-1" hidden><p><strong>Thanks for getting in touch.</strong> I’ll reply by email to find a time for us to talk.</p></div>
+</form><details><summary>How I reach an answer</summary><p>Times a year: 690 for several times a day (three a day), 230 for every day, 46 for every week, 12 for every month. I multiply that by the time each takes and the number of people, counting “three to five” as four, “six to ten” as eight and “more than ten” as fifteen.</p><p>If the steps never change, I assume 60–90% of the time can come out. With some exceptions it’s 35–60%. If it needs judgement, 10–30%.</p><p>Using the middle of that range: under 25 hours a year I’d usually leave it, 25 to 100 is a small fix, and over 100 is worth a proper look. If a mistake costs you money or a customer, I look at it whatever the hours.</p><p>These are rules of thumb. The real answer depends on your systems, so I’d check before quoting.</p></details></div><aside class="one-job"><h2>This is just one job.</h2><p>We can work across multiple projects, and often combine disparate tasks into a single system. A job that’s too small to fix on its own can be well worth including in something bigger.</p><p><a href="contact.html">Talk to me about the bigger picture</a></p></aside></div></section></main>
+<footer><div class="wrap"><div><a class="brand" href="index.html">Charles Bannister</a><p>AI, automation and custom software.<br>Born and raised in Oswaldtwistle, Lancashire. Based in Chicago.</p></div><div class="footlinks"><a href="services.html">Services</a> <a href="work.html">Work</a> <a href="calculator.html">Is it worth fixing?</a> <a href="about.html">About</a> <a href="contact.html">Contact</a> <a href="reviews.html">Client reviews</a> <a href="https://www.linkedin.com/in/charles-bannister/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/charlesbannister" target="_blank" rel="noopener">GitHub</a></div></div></footer>
 <script>
-(function(){
-  var $=function(id){return document.getElementById(id)},list=$('tasks'),tpl=$('row');
-  var money=function(n){return '$'+(Math.round(n/100)*100).toLocaleString('en-US')};
-  var num=function(n){return Math.round(n).toLocaleString('en-US')};
-  var examples=[
-    ['Building the weekly sales report','46',90,1,'0.75'],
-    ['Copying orders into the accounts system','230',25,1,'0.75'],
-    ['Chasing customers for missing details','230',15,2,'0.5']];
-  function add(t){
-    var r=tpl.content.firstElementChild.cloneNode(true),f=function(n){return r.querySelector('[name='+n+']')};
-    f('name').value=t[0];f('freq').value=t[1];f('mins').value=t[2];f('people').value=t[3];f('kind').value=t[4];
-    r.querySelector('.remove').onclick=function(){r.remove();calc()};
-    list.appendChild(r);
-  }
-  function calc(){
-    var rate=Math.max(+$('rate').value||0,0),rows=[].slice.call(list.querySelectorAll('.task')),total=0,free=0,jobs=[];
-    rows.forEach(function(r,i){
-      var g=function(n){return r.querySelector('[name='+n+']').value};
-      var hrs=(+g('mins')||0)/60*(+g('people')||0)*(+g('freq'));
-      var save=hrs*(+g('kind'));total+=hrs;free+=save;
-      jobs.push({name:g('name')||('Job '+(i+1)),hrs:hrs,save:save});
-    });
-    jobs.sort(function(a,b){return b.save-a.save});
-    $('rHours').textContent=num(total);
-    $('rWeeks').textContent=(total/37.5).toFixed(1)+' working weeks';
-    $('rCost').textContent=money(total*rate);
-    $('rMonth').textContent=num(total/12)+' hours';
-    $('rFree').textContent=num(free)+' hours';
-    $('rBudget').textContent=money(free*rate);
-    var top=jobs[0];
-    $('rFirst').textContent=top&&top.hrs?top.name:'Add a job to see where to start';
-    $('rFirstWhy').textContent=top&&top.hrs?'could free about '+num(top.save)+' hours ('+money(top.save*rate)+') a year.':'';
-    var max=top?top.save||1:1;
-    $('rRank').innerHTML=jobs.map(function(j){var p=Math.round(j.save/max*100);return '<li><span>'+j.name.replace(/</g,'&lt;')+'</span><i style="width:'+p+'%"></i><b>'+num(j.save)+' h</b></li>'}).join('');
-  }
-  examples.forEach(add);
-  $('add').onclick=function(){add(['','46',30,1,'0.5']);calc();list.lastElementChild.querySelector('input').focus()};
-  document.getElementById('calc').addEventListener('input',calc);
-  document.getElementById('calc').addEventListener('change',calc);
-  calc();
-})();
+const J=[
+['builds the same report','Pull the numbers from where they already live and have the report build itself on a schedule.','Reading it and deciding what to do. Someone also signs off the figures for the first few runs.','Ask whether anyone still reads every section. Cutting a page is free.'],
+['copies details between systems','Connect the two systems so the details move once and arrive checked. Anything that doesn’t match goes into a short list.','Working through that list, and anything involving money until you trust it.','Check whether the two systems already have a built-in connection or an import button.'],
+['chases people for information','Track what’s missing in one place and send the reminders automatically, stopping when the thing arrives.','The awkward conversations, and deciding when to pick up the phone.','Write one good reminder and save it as a template.'],
+['sorts emails and enquiries','Have AI read each message, label it, send it to the right person and draft a reply where that helps.','Pressing send. Complaints and anything unusual go straight to a person.','Set up a few inbox rules first. They’re free and may be enough.'],
+['types up details from documents','Have AI pull the details out of each document and show them next to the original for checking.','Approving what was read, especially totals, dates and names.','Ask your suppliers or customers to send the details in a spreadsheet or form.'],
+['writes quotes or proposals','Fill in the parts that are the same every time from one set of details, with your pricing rules built in.','The price on anything unusual, and the part that wins the customer.','Save your best recent one as a template.'],
+['checks for problems','Run the check on a schedule and send a message only when something needs attention.','Deciding what counts as a problem and what to do about it.','Put it in the calendar with a short checklist.']];
+const PL=['build the same report','copy details between systems','chase people for information','sort emails and enquiries','type up details from documents','write quotes or proposals','check for problems'];
+const Q=[['In my business, ',[['one person',1],['two people',2],['three to five people',4],['six to ten people',8],['more than ten people',15]],'how many people?',' '],['',J.map((j,i)=>[j[0],i]),'what’s the job?',' '],['',[['several times a day',690],['every day',230],['every week',46],['every month',12]],'how often?','. '],['It takes <span id="each">them</span> ',[['about ten minutes',10],['about half an hour',30],['an hour or two',90],['half a day',240],['a day or more',480]],'how long?',' each time. '],['The steps ',[['never change',0],['change now and then',1],['need judgement',2]],'how fixed are they?','. '],['If it’s late or wrong, ',[['nobody minds much',0],['it makes more work',1],['it loses money or customers',2]],'what happens?','.']];
+const $=i=>document.getElementById(i);$('s').innerHTML=Q.map(q=>q[0]+`<select required aria-label="${q[2]}"><option value="" disabled selected>${q[2]}</option>${q[1].map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('')}</select>`+q[3]).join('');
+const S=[...document.querySelectorAll('#s select')],ctx=document.createElement('canvas').getContext('2d');
+function size(){S.forEach(s=>{const c=getComputedStyle(s);ctx.font=c.fontWeight+' '+c.fontSize+' "Inter Tight"';s.style.width=Math.ceil(ctx.measureText(s.selectedOptions[0].text).width*.98+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+4)+'px'})}
+const r=n=>n<10?Math.max(1,Math.round(n)):n<100?Math.round(n/5)*5:Math.round(n/10)*10,f=n=>r(n).toLocaleString('en-US');
+const span=(a,b)=>f(a)==f(b)?'about '+f(a)+' of them':f(a)+' to '+f(b)+' of them';
+function calc(e){const many=+S[0].value>1;$('each').textContent=many?'each of them':'them';[...S[1].options].slice(1).forEach((o,i)=>o.textContent=many?PL[i]:J[i][0]);size();const keep=e&&e.target===$('rate');if(!keep)$('form').hidden=true;const n=S.filter(s=>!s.value).length;$('wait').hidden=!n;$('out').hidden=$('more').hidden=!!n;if(n){$('wait').textContent=n==6?'Your answer will appear here.':n+(n==1?' blank':' blanks')+' left.';return}
+const [who,j,fr,m,k,w]=S.map(s=>+s.value),one=fr*m/60,total=one*who,p=[[.6,.9],[.35,.6],[.1,.3]][k],lo=total*p[0],hi=total*p[1],mid=(lo+hi)/2,job=J[j];if(one>1840){$('wait').hidden=false;$('wait').textContent='That comes to more than a full working day, every day, for each person. Try a shorter time, or do it less often.';$('out').hidden=$('more').hidden=true;return}
+let v,y,leave=false,diy=false;
+if(w==2&&(mid<25||(k!=2&&mid<100))){v='Worth fixing, for the mistakes.';y='The time matters less than what happens when it goes wrong. I’d start with a check that catches the mistake before your customer does. The hours saved are a bonus.'}
+else if(k==2&&mid>=25){v='Fix the work around it.';y='The judgement is why a person does this job, so I’d leave that alone. Gathering the details beforehand and writing things up afterwards is where the time can come out.';if(w==2)y+=' Because mistakes are costly here, I’d add a check at the end too.'}
+else if(mid>=100){v='Worth fixing.';y=k?'It takes enough time to justify a proper look, even with the exceptions. I’d automate the usual cases and pass the odd ones to a person.':'It takes real time and the steps don’t change. That’s the best kind of job to automate, and it may not need AI at all.';if(w==2)y+=' Mistakes cost you too, so I’d build the checks in from the start.'}
+else if(mid>=25){v='Worth a small fix.';y='There’s time to save here, but not enough to justify a big project. Try the free option first. If that doesn’t do it, I’d look for a simple automation.';diy=true}
+else{v='On its own, I’d leave this one.';y='Automating just this job would probably cost more than it saves. '+(k==2?'It needs someone’s judgement, and there isn’t much time to win back. ':'')+'Here’s something you can try for nothing.';leave=diy=true}
+$('v').textContent=v;$('why').textContent=y;$('fixh').textContent=leave?'Try this instead':'Where I’d start';$('fix').textContent=diy?job[3]+(leave?'':' If that’s not enough: '+job[1].charAt(0).toLowerCase()+job[1].slice(1)):job[1];$('person').textContent=leave?'All of it, for now. Look again if it starts happening more often.':job[2];
+$('time').textContent=`About ${f(total)} hours a year now. `+(leave?`Automating it might free ${span(lo,hi)}.`:`I’d expect to free ${span(lo,hi)}.`);
+const c=x=>'$'+(Math.round(x*(+$('rate').value||0)/100)*100).toLocaleString('en-US'),a=c(lo),b=c(hi);$('cash').textContent=b=='$0'?'less than $100':a==b?'about '+a:a=='$0'?'up to '+b:a+' to '+b;
+$('talk').hidden=leave;$('again').className=leave?'button':'plain';const t=S.map(s=>s.selectedOptions[0].text);if(!keep)$('msg').value=`In my business, ${t[0]} ${t[1]} ${t[2]}. It takes ${who>1?'each of them':'them'} ${t[3]} each time. The steps ${t[4]}. If it’s late or wrong, ${t[5]}.\n\nThe page said: ${v} ${$('time').textContent}`}
+S.forEach(s=>s.onchange=calc);$('rate').oninput=calc;
+$('talk').onclick=()=>{const f=$('form');f.querySelector('[data-contact-fields]').hidden=false;f.querySelector('.contact-confirmation').hidden=true;f.hidden=false;$('msg').focus({preventScroll:true});f.scrollIntoView({block:'start'})};
+function set(){S.forEach(s=>s.selectedIndex=0);calc()}$('again').onclick=()=>{set();S[0].focus()};
+addEventListener('resize',size);set();document.fonts.load('550 30px "Inter Tight"').then(size);
 </script>
+<script src="contact.js" defer></script>
 </body></html>
