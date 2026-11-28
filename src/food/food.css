@@ -795,15 +795,17 @@ html:has(.cook-dialog[open]) { overflow: hidden; }
   display: flex;
   align-items: flex-start;
   gap: .55em;
-  padding: .18em 0;
   cursor: pointer;
 }
 
-.cook-ingredients input {
-  width: 1em;
-  height: 1em;
+/* Inputs don't inherit the text size, so set it: the box then centres on the first line. */
+.cook-ingredients input,
+.step-ingredients input {
+  width: .9em;
+  height: .9em;
   flex: none;
-  margin: .22em 0 0;
+  margin: calc((1.42em - .9em) / 2) 0 0;
+  font-size: inherit;
   accent-color: var(--green);
 }
 
@@ -892,6 +894,7 @@ button.ing.ingredient-missing:hover { background: #ffe3b3; }
   align-items: flex-start;
   justify-content: space-between;
   gap: .5em;
+  padding: .18em 0;
 }
 
 .cook-ingredients li label { flex: 1; }
@@ -900,8 +903,10 @@ button.ing.ingredient-missing:hover { background: #ffe3b3; }
 .ing-stock {
   flex: none;
   min-width: 2.9em;
-  margin-top: .15em;
-  padding: .1em .55em;
+  height: 1.8em;
+  /* 1.42 lines of recipe text, measured in this button's smaller text */
+  margin-top: calc((1.42em / .66 - 1.8em) / 2);
+  padding: 0 .55em;
   border: 1px solid #b9d0bd;
   border-radius: 99px;
   background: #e6efe1;
@@ -1029,3 +1034,338 @@ button.ing.ingredient-missing:hover { background: #ffe3b3; }
 .pantry-tools .pantry-search { flex: 1 1 200px; }
 .pantry-tools .stock-option { margin-bottom: 0; }
 .pantry-all-in:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Cards that open, favourites ---------- */
+.card.is-openable { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.card.is-openable:hover { border-color: #9bb49e; box-shadow: 0 10px 34px #2336251c; }
+.card.is-openable:has(.card-open:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-open:focus-visible { outline: none; }
+
+.top-end { display: flex; align-items: center; gap: 6px; }
+
+.favourite {
+  width: 40px;
+  height: 40px;
+  margin: -11px -10px -9px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #9aa89d;
+  font: 24px/1 system-ui;
+  cursor: pointer;
+}
+
+.favourite[aria-pressed="true"] { color: #d99a0b; }
+.favourite:hover { background: #f2f6ed; }
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.card-actions .open-cook,
+.card-actions .open-steps { margin: 0; }
+
+.open-steps,
+.step-nav button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--green);
+  font: 700 14px system-ui;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary-action,
+.step-nav .primary-action { background: var(--green); color: #fff; }
+.primary-action:hover { background: #174630; }
+.cook-bar .open-steps { margin-right: auto; }
+.cook-bar .open-steps[hidden] { display: none; }
+
+html:has(.focus-dialog[open], .step-dialog[open]) { overflow: hidden; }
+
+/* ---------- Focused recipe: a card in the middle of the screen ---------- */
+.focus-dialog {
+  width: min(720px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ccd9cb;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 90px #13291e55;
+}
+
+.focus-dialog[open] { display: flex; flex-direction: column; animation: recipe-deal-in .18s ease-out; }
+.focus-dialog::backdrop { background: #142b22bf; }
+.focus-close { position: absolute; top: 12px; right: 12px; z-index: 1; }
+
+.focus-result {
+  padding: clamp(20px, 5vw, 36px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.focus-result .card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.focus-result .top { padding-right: 52px; align-items: center; min-height: 30px; }
+.focus-result .card h2 { margin: 16px 0 14px; font: 400 clamp(30px, 5vw, 42px)/1.1 Georgia, serif; }
+.focus-result .ingredients,
+.focus-result .method,
+.focus-result .card p { font-size: 17px; line-height: 1.6; }
+
+/* ---------- Cook mode ---------- */
+.step-dialog {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.step-dialog[open] { display: flex; flex-direction: column; }
+.step-dialog::backdrop { background: var(--paper); }
+
+.step-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(125deg,#e8f1e3 0%,#f9f3de 65%,#fbead5);
+}
+
+.step-bar h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: 700 clamp(17px, 2.6vw, 24px)/1.25 Georgia, serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step-layout {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.step-main,
+.step-side { padding: 20px max(18px, env(safe-area-inset-right)) 20px max(18px, env(safe-area-inset-left)); }
+
+.step-progress {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.step-text {
+  max-width: 28em;
+  margin: 0 0 22px;
+  font: 400 clamp(25px, calc(2.2vw + 2vh), 48px)/1.32 Georgia, serif;
+}
+
+.step-timers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+.step-timer {
+  min-height: 56px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 14px;
+  background: #b8641f;
+  color: #fff;
+  font: 800 18px system-ui;
+  cursor: pointer;
+}
+
+.custom-timer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+
+.custom-timer input {
+  width: 108px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #cbd8c8;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 16px system-ui;
+}
+
+.custom-timer button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #9bb49e;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--green);
+  font: 700 14px system-ui;
+  cursor: pointer;
+}
+
+.step-next-preview { margin: 26px 0 0; color: var(--muted); font-size: 15px; }
+.step-side { border-top: 1px solid var(--line); }
+.step-side details + details { margin-top: 12px; }
+
+.step-side summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--green);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.step-list { margin: 0; padding-left: 1.7em; }
+.step-list li { margin-bottom: 4px; }
+.step-list li::marker { color: var(--green); font-weight: 800; }
+
+.step-list button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.step-list button:hover { background: #edf2e9; }
+.step-list button[aria-current="step"] { border-color: #9bb49e; background: #edf2e9; font-weight: 650; }
+.step-list li.done button { color: #8a998d; }
+
+.step-ingredients { margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.42; }
+.step-ingredients label { display: flex; align-items: flex-start; gap: .55em; padding: .35em 0; cursor: pointer; }
+.step-ingredients input:checked + span { color: #8a998d; text-decoration: line-through; }
+
+.step-nav {
+  display: flex;
+  gap: 10px;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.step-nav button { min-height: 56px; font-size: 18px; }
+.step-nav button:first-child { flex: 1; }
+.step-nav button:last-child { flex: 2; }
+.step-nav button:disabled { opacity: .45; cursor: default; }
+
+@media (min-width: 820px) {
+  .step-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(280px, 2fr); overflow: hidden; }
+  .step-main, .step-side { min-height: 0; overflow: auto; padding-top: 28px; }
+  .step-main { padding-left: max(36px, env(safe-area-inset-left)); }
+  .step-side { border-top: 0; border-left: 1px solid var(--line); background: var(--card); }
+}
+
+/* ---------- Timers ---------- */
+.timer-tray[hidden] { display: none; }
+
+.timer-tray ul {
+  display: grid;
+  gap: 8px;
+  max-height: 34vh;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  list-style: none;
+}
+
+.timer-tray.is-floating {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: env(safe-area-inset-bottom);
+  width: min(440px, 100%);
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 14px;
+  background: #1f3d2e;
+  color: #fff;
+  box-shadow: 0 8px 24px #13291e40;
+}
+
+.timer.is-paused { background: #56655b; }
+.timer.is-done { background: #a8321f; animation: timer-ring 1s ease-in-out infinite; }
+.timer-time { font: 800 22px system-ui; font-variant-numeric: tabular-nums; }
+
+.timer-label {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timer-actions { display: flex; gap: 6px; }
+
+.timer-actions button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #ffffff66;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: 700 13px system-ui;
+  cursor: pointer;
+}
+
+.timer-actions button:hover { background: #ffffff22; }
+.timer.is-done .timer-remove { border-color: #fff; background: #fff; color: #7c2214; }
+
+@media (max-width: 520px) {
+  .timer { grid-template-columns: auto minmax(0, 1fr); }
+  .timer-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+/* Leave room to scroll the last lines clear of a floating timer. */
+body:has(> .timer-tray:not([hidden])) .wrap,
+dialog:has(> .timer-tray:not([hidden])) .cook-body,
+dialog:has(> .timer-tray:not([hidden])) .focus-result { padding-bottom: 150px; }
+
+@keyframes timer-ring { 50% { filter: brightness(1.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .timer.is-done, .focus-dialog[open] { animation: none; }
+}
+
+@media print {
+  .favourite, .card-actions, .timer-tray, .focus-dialog, .step-dialog { display: none !important; }
+}

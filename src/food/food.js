@@ -1,14 +1,20 @@
 import { items } from "./a-la-carte.js";
+import { openCookMode } from "./cook-mode.js";
+import { methodSteps } from "./durations.js";
 import { getUnavailableIds, pantryGroups, pantryLabels, recipeIngredients, saveUnavailableIds } from "./pantry.js";
 import { popularMeals } from "./popular-meals.js";
 import { meals } from "./recipes.js";
 import { sourcedMeals } from "./sourced-meals.js";
+import { hasTimers, onTimersChange } from "./timers.js";
+
+const FAVOURITES = "★ Favourites";
+const FAVOURITES_KEY = "food-favourites-v1";
 
 const sections = [
   {
     id: "meals",
     entries: [...sourcedMeals, ...meals, ...popularMeals],
-    filters: ["All", "Dinner", "Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Curry & traybakes", "Wraps & burgers", "Seafood"],
+    filters: ["All", FAVOURITES, "Dinner", "Breakfast", "Quick lunch", "Pasta & grains", "Soup & comfort", "Curry & traybakes", "Wraps & burgers", "Seafood"],
     noun: "meal",
     placeholder: "Try porridge or salmon",
     selected: "All",
@@ -16,7 +22,7 @@ const sections = [
   {
     id: "a-la-carte",
     entries: items,
-    filters: ["All", "Sides", "Standalone mains", "Starters", "Snacks"],
+    filters: ["All", FAVOURITES, "Sides", "Standalone mains", "Starters", "Snacks"],
     noun: "dish",
     placeholder: "Try broccoli or rice",
     selected: "All",
@@ -44,6 +50,30 @@ let activeIndex = 0;
 let shownRecipes = [];
 let pickedRecipe = null;
 let shuffleTimer = null;
+const recipesByTitle = new Map(sections.flatMap((section) => section.entries ?? []).map((recipe) => [recipe.title, recipe]));
+const favourites = loadFavourites();
+
+function loadFavourites() {
+  try {
+    const saved = JSON.parse(globalThis.localStorage.getItem(FAVOURITES_KEY));
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveFavourites() {
+  try {
+    globalThis.localStorage.setItem(FAVOURITES_KEY, JSON.stringify([...favourites]));
+  } catch {
+    // Favourites still work for this visit.
+  }
+}
+
+function entryFor(title) {
+  const recipe = recipesByTitle.get(title);
+  return recipe && { recipe, ingredients: recipeIngredients(recipe, unavailableIds) };
+}
 
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => entities[character]);
@@ -59,30 +89,42 @@ function sourceLink(source) {
   </div>`;
 }
 
-function ingredientLine(ingredients) {
+// In the list, tapping anywhere opens the recipe; stock is changed from the opened card.
+function ingredientLine(ingredients, interactive) {
   return ingredients.map(({ text, missing, ids }, i) => {
     const label = `${escapeHtml(text)}${missing ? " <strong>Missing</strong>" : ""}`;
-    if (!ids.length) return missing ? `<span class="ingredient-missing">${label}</span>` : label;
+    if (!interactive || !ids.length) return missing ? `<span class="ingredient-missing">${label}</span>` : label;
     return `<button type="button" class="ing${missing ? " ingredient-missing" : ""}" data-ing="${i}" title="Change whether it’s in">${label}</button>`;
   }).join(" · ");
 }
 
-function recipeCard(entry) {
+function favouriteButton(title) {
+  const saved = favourites.has(title);
+  return `<button type="button" class="favourite" aria-pressed="${saved}" aria-label="Favourite" title="${saved ? "Remove from favourites" : "Add to favourites"}">${saved ? "★" : "☆"}</button>`;
+}
+
+function recipeCard(entry, detail = false) {
   const { recipe, ingredients } = entry;
-  const index = shownRecipes.indexOf(entry);
+  const title = escapeHtml(recipe.title);
   return `
-    <article class="card"${index >= 0 ? ` data-index="${index}"` : ""}>
+    <article class="card${detail ? "" : " is-openable"}" data-recipe="${title}">
       <div class="top">
         <span class="category">${escapeHtml(recipe.category)}</span>
-        ${Number.isFinite(recipe.minutes) ? `<span class="time">~${recipe.minutes} min</span>` : ""}
+        <span class="top-end">
+          ${Number.isFinite(recipe.minutes) ? `<span class="time">~${recipe.minutes} min</span>` : ""}
+          ${favouriteButton(recipe.title)}
+        </span>
       </div>
-      <h2>${escapeHtml(recipe.title)}</h2>
+      <h2>${detail ? title : `<button type="button" class="card-open" aria-haspopup="dialog">${title}</button>`}</h2>
       ${recipe.description ? `<p>${escapeHtml(recipe.description)}</p>` : ""}
       ${ingredients.length ? `<div class="label">Ingredients</div>
-      <div class="ingredients">${ingredientLine(ingredients)}</div>` : ""}
+      <div class="ingredients">${ingredientLine(ingredients, detail)}</div>` : ""}
       ${recipe.method ? `<div class="method"><strong>Method</strong> ${escapeHtml(recipe.method)}</div>` : ""}
       ${sourceLink(recipe.source)}
-      ${index >= 0 ? `<button class="open-cook" type="button" data-index="${index}"><span class="expand-icon" aria-hidden="true"></span>Full screen</button>` : ""}
+      <div class="card-actions">
+        ${recipe.method ? `<button class="open-steps primary-action" type="button">Cook mode</button>` : ""}
+        <button class="open-cook" type="button"><span class="expand-icon" aria-hidden="true"></span>Full screen</button>
+      </div>
     </article>`;
 }
 
@@ -91,9 +133,11 @@ function render() {
   if (!section.entries) return;
   const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = section.entries.filter((recipe) => {
-    const matchesFilter = section.selected === "All" || (
-      section.selected === "Dinner" ? recipe.dinner : recipe.category === section.selected
-    );
+    let matchesFilter;
+    if (section.selected === "All") matchesFilter = true;
+    else if (section.selected === FAVOURITES) matchesFilter = favourites.has(recipe.title);
+    else if (section.selected === "Dinner") matchesFilter = recipe.dinner;
+    else matchesFilter = recipe.category === section.selected;
     const searchable = [recipe.title, recipe.description, recipe.ingredients].join(" ").toLowerCase();
     return matchesFilter && terms.every((term) => searchable.includes(term));
   });
@@ -105,11 +149,14 @@ function render() {
   const plural = section.noun === "dish" ? "dishes" : "meals";
   count.textContent = `${shownRecipes.length} ${shownRecipes.length === 1 ? section.noun : plural}`;
   randomButton.disabled = shownRecipes.length === 0;
-  const emptyMessage = inStockOnly.checked && matches.length
-    ? `No matching ${plural} are fully in stock. Turn off In stock only to see what you’re missing.`
-    : `No ${plural} match that search. Try another ingredient or choose All.`;
+  let emptyMessage = `No ${plural} match that search. Try another ingredient or choose All.`;
+  if (inStockOnly.checked && matches.length) {
+    emptyMessage = `No matching ${plural} are fully in stock. Turn off In stock only to see what you’re missing.`;
+  } else if (section.selected === FAVOURITES && !terms.length) {
+    emptyMessage = `No favourite ${plural} yet. Tap the ☆ on a recipe to save it here.`;
+  }
   section.grid.innerHTML = shownRecipes.length
-    ? shownRecipes.map(recipeCard).join("")
+    ? shownRecipes.map((entry) => recipeCard(entry)).join("")
     : `<div class="empty">${emptyMessage}</div>`;
 }
 
@@ -120,7 +167,7 @@ function randomChoice(recipes) {
 function showRandomRecipe(entry) {
   pickedRecipe = entry;
   randomShuffle.hidden = true;
-  randomResult.innerHTML = recipeCard(entry);
+  randomResult.innerHTML = recipeCard(entry, true);
   randomStatus.textContent = entry.recipe.title;
   randomAgain.removeAttribute("aria-disabled");
 }
@@ -248,11 +295,13 @@ render();
 const cookDialog = document.getElementById("cook-dialog");
 const cookBody = document.getElementById("cook-body");
 const closeCook = document.getElementById("close-cook");
+const cookToSteps = document.getElementById("cook-to-steps");
+const stepDialog = document.getElementById("step-dialog");
+const focusDialog = document.getElementById("focus-dialog");
+const focusResult = document.getElementById("focus-result");
+const closeFocus = document.getElementById("close-focus");
 let cookRecipe = null;
-
-function methodSteps(method) {
-  return method.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((step) => step.trim()).filter(Boolean);
-}
+let awakeForCooking = false;
 
 function cookView({ recipe, ingredients }) {
   const steps = recipe.method ? methodSteps(recipe.method) : [];
@@ -283,33 +332,94 @@ function cookView({ recipe, ingredients }) {
     ${recipe.source ? `<div class="cook-source">${sourceLink(recipe.source)}</div>` : ""}`;
 }
 
+function goFullScreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
+}
+
+function leaveFullScreen() {
+  if (!cookDialog.open && !stepDialog.open && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
 function openCook(entry) {
   if (randomDialog.open) randomDialog.close();
   cookRecipe = entry.recipe;
   cookBody.innerHTML = cookView(entry);
+  cookToSteps.hidden = !entry.recipe.method;
   cookDialog.showModal();
   cookBody.scrollTop = 0;
   closeCook.focus();
-  document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
+  goFullScreen();
+}
+
+function openSteps(entry) {
+  if (randomDialog.open) randomDialog.close();
+  openCookMode(entry);
+  goFullScreen();
+  if (!wantAwake && "wakeLock" in navigator) {
+    awakeForCooking = true;
+    setAwake(true);
+  }
+}
+
+// Cook mode keeps the screen on, and so do any timers it leaves running.
+function releaseCookingWake() {
+  if (!awakeForCooking || stepDialog.open || hasTimers()) return;
+  awakeForCooking = false;
+  setAwake(false);
+}
+
+function openFocus(title) {
+  const entry = entryFor(title);
+  if (!entry) return;
+  focusResult.innerHTML = recipeCard(entry, true);
+  focusDialog.showModal();
+  focusResult.scrollTop = 0;
+}
+
+function toggleFavourite(button) {
+  const card = button.closest("[data-recipe]");
+  const title = card.dataset.recipe;
+  if (favourites.has(title)) favourites.delete(title);
+  else favourites.add(title);
+  saveFavourites();
+  const holder = button.closest("#focus-result, #random-result, .grid");
+  const scroll = window.scrollY;
+  render();
+  window.scrollTo(0, scroll);
+  if (focusDialog.open) focusResult.innerHTML = recipeCard(entryFor(focusResult.firstElementChild.dataset.recipe), true);
+  if (randomDialog.open && pickedRecipe) randomResult.innerHTML = recipeCard(entryFor(pickedRecipe.recipe.title), true);
+  holder?.querySelector(`[data-recipe="${CSS.escape(title)}"] .favourite`)?.focus({ preventScroll: true });
 }
 
 document.addEventListener("click", (event) => {
-  const button = event.target.closest(".open-cook");
-  if (button) {
-    const entry = shownRecipes[Number(button.dataset.index)];
-    if (entry) openCook(entry);
+  const { target } = event;
+  const favourite = target.closest(".favourite");
+  if (favourite) return toggleFavourite(favourite);
+  const full = target.closest(".open-cook");
+  const stepped = target.closest(".open-steps");
+  if (full || stepped) {
+    const title = (full ?? stepped).closest("[data-recipe]")?.dataset.recipe ?? cookRecipe?.title;
+    const entry = entryFor(title);
+    if (entry) (full ? openCook : openSteps)(entry);
     return;
   }
-  const step = event.target.closest(".cook-method li");
-  if (step) step.classList.toggle("done");
+  const step = target.closest(".cook-method li");
+  if (step) return step.classList.toggle("done");
+  const card = target.closest(".grid .card");
+  if (!card || window.getSelection()?.toString()) return;
+  if (target.closest(".card-open") || !target.closest("a, button, input, label")) openFocus(card.dataset.recipe);
 });
 cookBody.addEventListener("change", ({ target }) => {
   target.closest("li")?.classList.toggle("done", target.checked);
 });
 closeCook.addEventListener("click", () => cookDialog.close());
-cookDialog.addEventListener("close", () => {
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+cookDialog.addEventListener("close", leaveFullScreen);
+stepDialog.addEventListener("close", () => {
+  leaveFullScreen();
+  releaseCookingWake();
 });
+onTimersChange(releaseCookingWake);
+closeFocus.addEventListener("click", () => focusDialog.close());
 
 // ---------- Keep screen awake ----------
 const wakeButtons = document.querySelectorAll(".wake-button");
@@ -333,14 +443,19 @@ async function requestWake() {
   }
 }
 
+async function setAwake(value) {
+  wantAwake = value;
+  showWakeState();
+  if (!wantAwake) await wakeLock?.release();
+  else if (!wakeLock) await requestWake();
+}
+
 if ("wakeLock" in navigator) {
   for (const button of wakeButtons) {
     button.hidden = false;
-    button.addEventListener("click", async () => {
-      wantAwake = !wantAwake;
-      showWakeState();
-      if (wantAwake) await requestWake();
-      else await wakeLock?.release();
+    button.addEventListener("click", () => {
+      awakeForCooking = false;
+      setAwake(!wantAwake);
     });
   }
   document.addEventListener("visibilitychange", () => {
@@ -443,8 +558,9 @@ function stockChanged() {
     const fresh = shownRecipes.find(({ recipe }) => recipe === pickedRecipe.recipe)
       ?? { recipe: pickedRecipe.recipe, ingredients: recipeIngredients(pickedRecipe.recipe, unavailableIds) };
     pickedRecipe = fresh;
-    randomResult.innerHTML = recipeCard(fresh);
+    randomResult.innerHTML = recipeCard(fresh, true);
   }
+  if (focusDialog.open) focusResult.innerHTML = recipeCard(entryFor(focusResult.firstElementChild.dataset.recipe), true);
   refreshCook();
   if (stockDialog.open) renderStockSheet();
   for (const manager of pantryManagers) renderPantryManager(manager);
@@ -467,11 +583,8 @@ document.addEventListener("click", (event) => {
   if (ing) {
     event.preventDefault();
     const i = Number(ing.dataset.ing);
-    const card = ing.closest("[data-index]");
-    const ingredients = ing.matches(".ing-stock")
-      ? recipeIngredients(cookRecipe, unavailableIds)
-      : (card && shownRecipes[Number(card.dataset.index)]?.ingredients)
-        ?? (pickedRecipe && recipeIngredients(pickedRecipe.recipe, unavailableIds));
+    const title = ing.matches(".ing-stock") ? cookRecipe.title : ing.closest("[data-recipe]")?.dataset.recipe;
+    const ingredients = entryFor(title)?.ingredients;
     if (ingredients?.[i]) openStock(ingredients[i]);
     return;
   }
@@ -484,6 +597,6 @@ document.addEventListener("click", (event) => {
 
 document.getElementById("stock-done").addEventListener("click", () => stockDialog.close());
 document.getElementById("close-pantry").addEventListener("click", () => pantryDialog.close());
-for (const dialog of [stockDialog, pantryDialog]) {
+for (const dialog of [stockDialog, pantryDialog, focusDialog]) {
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
