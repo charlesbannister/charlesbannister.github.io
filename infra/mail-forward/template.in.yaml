@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Forwards mail for charlesbannister.com to Charles's inbox (SES receiving -> S3 -> Lambda -> SES). Source of truth is infra/mail-forward/handler.py; deploy.sh inlines it.
+
+Parameters:
+  ToAddress:
+    Type: String
+    Description: Inbox that receives forwarded mail. Passed at deploy time, not stored in the repo.
+  Domain:
+    Type: String
+    Default: charlesbannister.com
+  FromEmail:
+    Type: String
+    Default: forwarder@charlesbannister.com
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "charlesbannister-mail-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-after-30-days
+            Status: Enabled
+            ExpirationInDays: 30
+
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ses.amazonaws.com }
+            Action: s3:PutObject
+            Resource: !Sub "${Bucket.Arn}/in/*"
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: forward
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "${Bucket.Arn}/in/*"
+              - Effect: Allow
+                Action: [ses:SendEmail, ses:SendRawEmail]
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: !Ref FromEmail
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: charlesbannister-mail-forward
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 30
+      Role: !GetAtt Role.Arn
+      Environment:
+        Variables:
+          BUCKET: !Ref Bucket
+          TO_ADDRESS: !Ref ToAddress
+          FROM_EMAIL: !Ref FromEmail
+      Code:
+        ZipFile: |
+{{HANDLER}}
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/charlesbannister-mail-forward
+      RetentionInDays: 30
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: ses.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  RuleSet:
+    Type: AWS::SES::ReceiptRuleSet
+    Properties:
+      RuleSetName: charlesbannister-mail
+
+  Rule:
+    Type: AWS::SES::ReceiptRule
+    DependsOn: [BucketPolicy, InvokePermission]
+    Properties:
+      RuleSetName: !Ref RuleSet
+      Rule:
+        Name: forward-all
+        Enabled: true
+        ScanEnabled: true
+        TlsPolicy: Optional
+        Recipients: [!Ref Domain]
+        Actions:
+          - S3Action:
+              BucketName: !Ref Bucket
+              ObjectKeyPrefix: in/
+          - LambdaAction:
+              FunctionArn: !GetAtt Function.Arn
+              InvocationType: Event
+
+Outputs:
+  RuleSetName:
+    Value: !Ref RuleSet

@@ -14,15 +14,8 @@ Parameters:
     Default: Charles Bannister
   AckText:
     Type: String
-    Description: Fixed reply sent to the person who filled in the form. Use 
- for line breaks.
-    Default: "Hello,
-
-Thanks for your message through charlesbannister.com. I've got it and I'll reply within one working day to find a time to talk.
-
-Charles Bannister
-AI, automation and custom software
-https://charlesbannister.com"
+    Description: Fixed reply sent to the person who filled in the form (a literal backslash-n in an override becomes a line break).
+    Default: "Hello,\n\nThanks for your message through charlesbannister.com. I've got it and I'll reply within one working day to find a time to talk.\n\nCharles Bannister\nAI, automation and custom software\nhttps://charlesbannister.com"
   AllowedOrigins:
     Type: String
     Default: "https://charlesbannister.com,https://www.charlesbannister.com,http://localhost:5173,http://127.0.0.1:8800"

@@ -1,0 +1,182 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Forwards mail for charlesbannister.com to Charles's inbox (SES receiving -> S3 -> Lambda -> SES). Source of truth is infra/mail-forward/handler.py; deploy.sh inlines it.
+
+Parameters:
+  ToAddress:
+    Type: String
+    Description: Inbox that receives forwarded mail. Passed at deploy time, not stored in the repo.
+  Domain:
+    Type: String
+    Default: charlesbannister.com
+  FromEmail:
+    Type: String
+    Default: forwarder@charlesbannister.com
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "charlesbannister-mail-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-after-30-days
+            Status: Enabled
+            ExpirationInDays: 30
+
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ses.amazonaws.com }
+            Action: s3:PutObject
+            Resource: !Sub "${Bucket.Arn}/in/*"
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: forward
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "${Bucket.Arn}/in/*"
+              - Effect: Allow
+                Action: [ses:SendEmail, ses:SendRawEmail]
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: !Ref FromEmail
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: charlesbannister-mail-forward
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 30
+      Role: !GetAtt Role.Arn
+      Environment:
+        Variables:
+          BUCKET: !Ref Bucket
+          TO_ADDRESS: !Ref ToAddress
+          FROM_EMAIL: !Ref FromEmail
+      Code:
+        ZipFile: |
+          """Forwards mail sent to any @charlesbannister.com address to Charles's inbox.
+          SES stores each message in S3, then calls this. We rewrite From (SES may only send
+          as our own domain), keep the sender as Reply-To, and drop spam and viruses."""
+          import email
+          import email.utils
+          import json
+          import os
+          from email import policy
+
+          import boto3
+
+          BUCKET = os.environ["BUCKET"]
+          TO = os.environ["TO_ADDRESS"]
+          FROM = os.environ["FROM_EMAIL"]
+          s3 = boto3.client("s3")
+          ses = boto3.client("sesv2")
+          DROP = ("DKIM-Signature", "Return-Path", "Sender", "Message-ID", "Reply-To", "From",
+                  "X-SES-Spam-Verdict", "X-SES-Virus-Verdict", "X-SES-Receipt", "X-SES-DKIM-Signature")
+
+
+          def _log(outcome, **extra):
+              print(json.dumps({"event": "mail_forward", "outcome": outcome, **extra}))
+
+
+          def handler(event, context):
+              rec = event["Records"][0]["ses"]
+              mail, receipt = rec["mail"], rec["receipt"]
+              for k in ("spamVerdict", "virusVerdict"):
+                  if receipt.get(k, {}).get("status") == "FAIL":
+                      _log("dropped", reason=k)
+                      return
+              raw = s3.get_object(Bucket=BUCKET, Key="in/" + mail["messageId"])["Body"].read()
+              msg = email.message_from_bytes(raw, policy=policy.SMTP)
+              orig_from = str(msg.get("From", ""))
+              reply_to = str(msg.get("Reply-To", "")) or orig_from
+              name, addr = email.utils.parseaddr(orig_from)
+              for h in DROP:
+                  del msg[h]
+              msg["From"] = email.utils.formataddr(((name or addr or "Someone") + " via charlesbannister.com", FROM))
+              if reply_to:
+                  msg["Reply-To"] = reply_to
+              msg["X-Original-To"] = ", ".join(receipt.get("recipients", []))
+              try:
+                  ses.send_email(FromEmailAddress=FROM, Destination={"ToAddresses": [TO]},
+                                 Content={"Raw": {"Data": msg.as_bytes()}})
+              except Exception as exc:
+                  _log("send_failed", error=type(exc).__name__, message_id=mail["messageId"])
+                  raise
+              _log("forwarded", recipients=len(receipt.get("recipients", [])))
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/charlesbannister-mail-forward
+      RetentionInDays: 30
+
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: ses.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  RuleSet:
+    Type: AWS::SES::ReceiptRuleSet
+    Properties:
+      RuleSetName: charlesbannister-mail
+
+  Rule:
+    Type: AWS::SES::ReceiptRule
+    DependsOn: [BucketPolicy, InvokePermission]
+    Properties:
+      RuleSetName: !Ref RuleSet
+      Rule:
+        Name: forward-all
+        Enabled: true
+        ScanEnabled: true
+        TlsPolicy: Optional
+        Recipients: [!Ref Domain]
+        Actions:
+          - S3Action:
+              BucketName: !Ref Bucket
+              ObjectKeyPrefix: in/
+          - LambdaAction:
+              FunctionArn: !GetAtt Function.Arn
+              InvocationType: Event
+
+Outputs:
+  RuleSetName:
+    Value: !Ref RuleSet
