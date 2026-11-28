@@ -37,6 +37,7 @@ test("meat, fish and vegetables are kept apart", () => {
       assert.ok(!found.has("Vegetables") && !found.has("Meat-free"), recipe.title);
     }
   }
+  assert.ok(!types("Coconut chickpea curry").includes("Meat-free")); // the paste often contains shrimp
   assert.ok(!types("Onion gravy").includes("Meat-free"));
   assert.ok(!types("Veggie burger with chipotle mayo").includes("Meat"));
 });

@@ -12,7 +12,7 @@ const meatIds = new Set(idsIn("Meat & poultry"));
 const fishIds = new Set(idsIn("Fish & seafood"));
 // Not meat themselves, but made from meat or fish.
 const animalStock = /^(chicken-broth|chicken-bouillon|beef-bouillon|beef-tallow|fish-sauce|oyster-sauce|worcestershire.*|gravy.*|bisto.*)$/;
-const animalText = /\b(?:chicken|turkey|beef|pork|bacon|ham|sausages?|salami|chorizo|fish|prawns?|squid|anchov(?:y|ies)|lard|suet|gelatine?)\b/i;
+const animalText = /\b(?:penang curry paste|thai green curry paste|chicken|turkey|beef|pork|bacon|ham|sausages?|salami|chorizo|fish|prawns?|squid|anchov(?:y|ies)|lard|suet|gelatine?)\b/i;
 
 const TITLE = {
   "Breaded": /\bbreaded\b|schnitzel|katsu cutlet|crumbed|parmigiana|\btenders\b|fish fingers|popcorn chicken/,
