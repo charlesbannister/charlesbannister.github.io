@@ -61,6 +61,29 @@ Help your employees become more confident and capable with AI, automation and mo
 
 [See all services in detail](src/services.html)
 
+## Areas I can help
+
+### Marketing
+Campaign reporting, ad account monitoring, lead tracking and product feeds.
+
+### Finance and accounting
+Invoice processing, payment chasing, reconciliation, expense categorisation and financial reporting.
+
+### HR and recruitment
+Employee onboarding, CV processing, training documentation and holiday management.
+
+### Operations
+Inventory monitoring, scheduling, compliance checks, document processing and quality control.
+
+### Customer service
+Email categorisation, customer feedback analysis, response generation and enquiry routing.
+
+### Sales
+Lead qualification, follow-ups, proposal generation and CRM maintenance.
+
+### Administration
+Data entry, spreadsheet management, document generation and recurring tasks.
+
 ## Practical solutions. Not technology for the sake of it.
 
 Sometimes the best solution is a simple automation. Sometimes it’s an internal application, an AI assistant or an entirely new system.
