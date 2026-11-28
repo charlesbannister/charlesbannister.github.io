@@ -39,7 +39,7 @@ Perhaps your team spends hours producing reports, transferring information betwe
 - Removing operational bottlenecks.
 - Reducing dependence on individual employees and their knowledge.
 
-How I can help
+## How I can help
 
 ### AI integration
 Put AI to practical use across your business. Build intelligent assistants, improve decision-making, automate complex tasks and make your company’s knowledge more accessible.
