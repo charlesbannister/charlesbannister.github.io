@@ -3,10 +3,10 @@ title: Make technology work better for your business | Charles Bannister
 description: I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
 ---
 
-# Make technology work better for your business.
+# Stop doing repetitive work by hand
 
-I help businesses save time, reduce costs and get more out of their teams through AI, automation and custom software.
-From eliminating repetitive work to building entirely new systems, I identify where technology can make a meaningful difference and make it happen.
+I help businesses find the work that wastes time or loses customers, then build tools to fix it.
+That might mean chasing unanswered quotes, pulling together weekly reports, or getting the systems you already use to talk to each other.
 
 [Book a free introductory call](src/contact.html) · [Or send me a message](src/contact.html#message)
 
@@ -14,7 +14,7 @@ From eliminating repetitive work to building entirely new systems, I identify wh
 - Fixed price, agreed upfront
 - Yours to keep
 
-Software, AI systems, data pipelines and automations for businesses ranging from small independent companies to **GoDaddy**. [Read client reviews](src/reviews.html)
+After coding since I was 14, I stepped fully into freelance automation eight years ago. [Read client reviews](src/reviews.html)
 
 ## What could your business be doing better?
 
@@ -24,11 +24,11 @@ Perhaps your team spends hours producing reports, transferring information betwe
 
 ## Does this sound like you?
 
-- Have significant repetitive, computer-based work.
-- Have established processes but operational inefficiencies.
+- Significant repetitive, computer-based work.
+- Established processes but operational inefficiencies.
 - Want to benefit from AI but lack implementation expertise.
 - Cannot justify hiring a full-time software engineer.
-- Have sufficient resources to invest in improving operations.
+- You don’t have sufficient resources to invest in improving operations.
 
 ## Are you interested in:
 
@@ -102,16 +102,6 @@ The goal is to make your business more capable, not more complicated.
 3. **Build** Implement practical solutions that fit into your existing business operations.
 4. **Improve** Measure the results, refine what works and identify further opportunities.
 
-## Real businesses. Real systems.
-
-### The ads were running. Nobody could buy the calls.
-A tool that checks a buyer feed every 15 minutes and updates Google Ads to match.
-
-### Taking the paperwork off a compliance business.
-Measuring hours before and after. Results to follow.
-
-[See all work and results](src/work.html)
-
 ## No black boxes.
 
 You should understand what you’re paying for and be able to run it without me.
@@ -127,9 +117,9 @@ Before any work starts, we agree what success looks like, in hours, money or err
 
 ## Commercial experience. Technical expertise.
 
-I’ve spent the past eight years helping businesses solve problems through technology, combining commercial experience with hands-on software engineering.
-My work includes building software, AI systems, data pipelines and automations for businesses ranging from small independent companies to GoDaddy.
-I’m also the founder of **AdEvolver** and **Shabba**, two software platforms designed to help marketing professionals work more efficiently.
+I’ve spent the past eight plus years helping businesses solve problems through technology, combining commercial experience with hands-on software engineering.
+My work includes building software, AI systems, data pipelines and automations for businesses ranging from small independent companies to GoDaddy and Purple Mattresses.
+I also run **AdEvolver** and **Shabba**, two software platforms designed to help marketing professionals work more efficiently.
 
 ## Let’s find out what’s possible.
 
