@@ -18,6 +18,7 @@
       <button id="meals-tab" class="recipe-tab" type="button" role="tab" aria-selected="true" aria-controls="meals-panel">Meals</button>
       <button id="a-la-carte-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="a-la-carte-panel" tabindex="-1">À la carte</button>
       <button id="pantry-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="pantry-panel" tabindex="-1">Pantry</button>
+      <button id="shopping-tab" class="recipe-tab" type="button" role="tab" aria-selected="false" aria-controls="shopping-panel" tabindex="-1">Shopping <span id="shopping-count" class="tab-count" hidden></span></button>
     </div>
     <div id="recipe-toolbar" class="recipe-toolbar">
       <div class="toolbar">
@@ -43,8 +44,25 @@
       <div class="grid"></div>
     </section>
     <section id="pantry-panel" role="tabpanel" aria-labelledby="pantry-tab" hidden>
-      <p class="pantry-instructions">Uncheck anything you’ve run out of. Changes are saved in this browser.</p>
+      <p class="pantry-instructions">Uncheck anything you’ve run out of and it goes on your <button id="view-shopping" class="text-button" type="button">shopping list</button>. Changes are saved in this browser.</p>
       <div class="pantry-manager"></div>
+    </section>
+    <section id="shopping-panel" role="tabpanel" aria-labelledby="shopping-tab" hidden>
+      <p class="pantry-instructions">Everything that’s out of stock. Tick things off as you shop, then put them back in stock.</p>
+      <div class="shopping-tools">
+        <button id="shopping-copy" class="print" type="button">Copy list</button>
+        <button id="shopping-share" class="print" type="button" hidden>Share</button>
+        <button id="shopping-print" class="print" type="button">Print</button>
+        <button id="shopping-bought" class="random-button" type="button">Put ticked back in stock</button>
+        <span id="shopping-summary" class="count" role="status"></span>
+      </div>
+      <p id="shopping-status" class="pantry-add-status" role="status"></p>
+      <h2 class="shopping-title">Shopping list</h2>
+      <div id="shopping-list" class="pantry-groups"></div>
+      <form id="shopping-add" class="pantry-add">
+        <input id="shopping-add-name" class="search" type="text" maxlength="60" placeholder="Add something else" aria-label="Add something to the shopping list" autocomplete="off" required>
+        <button class="random-button" type="submit">Add to list</button>
+      </form>
     </section>
     <noscript>Enable JavaScript to browse recipes.</noscript>
     <div id="recipe-notes" class="note">

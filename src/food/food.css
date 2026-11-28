@@ -1369,3 +1369,120 @@ dialog:has(> .timer-tray:not([hidden])) .focus-result { padding-bottom: 150px; }
 @media print {
   .favourite, .card-actions, .timer-tray, .focus-dialog, .step-dialog { display: none !important; }
 }
+
+/* ---------- Adding pantry items and the shopping list ---------- */
+.pantry-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.pantry-add .search { flex: 1 1 200px; }
+.pantry-add .stock-option { margin-bottom: 0; }
+
+.pantry-add select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd8c8;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 14px system-ui;
+}
+
+.pantry-add-status { margin: 0 0 10px; color: var(--green); font-size: 14px; font-weight: 650; }
+.pantry-add-status:empty { margin: 0; }
+
+.pantry-row { display: flex; align-items: center; min-width: 0; }
+.pantry-row .pantry-item { flex: 1; }
+
+.pantry-remove {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: 22px/1 system-ui;
+  cursor: pointer;
+}
+
+.pantry-remove:hover { background: #fff0d5; color: #743b12; }
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tab-count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 .45em;
+  border-radius: 99px;
+  background: #b8641f;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tab-count[hidden] { display: none; }
+
+.shopping-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.shopping-tools .print { min-height: 44px; }
+.shopping-tools .print[hidden] { display: none; }
+.shopping-tools .print:disabled { opacity: .5; cursor: default; }
+.shopping-title { display: none; }
+#shopping-list { margin-bottom: 20px; }
+
+.shopping-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 0 12px;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.shopping-item:hover { background: #f2f6ed; }
+.shopping-item input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--green); }
+.shopping-item input:checked + span { color: #8a998d; text-decoration: line-through; }
+.shopping-item:focus-within, .text-button:focus-visible, .pantry-remove:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .recipe-tabs { gap: 0; justify-content: space-between; }
+  .recipe-tab { padding: 8px 7px; font-size: 15px; white-space: nowrap; }
+}
+
+@media print {
+  #shopping-panel .pantry-instructions, .shopping-tools, #shopping-panel .pantry-add, .pantry-add-status { display: none !important; }
+  .shopping-title { display: block; }
+  .shopping-items { grid-template-columns: repeat(2, 1fr); }
+  body:has(#shopping-panel:not([hidden])) :is(header, .timer-tray) { display: none; }
+}

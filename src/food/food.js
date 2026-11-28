@@ -1,9 +1,13 @@
 import { items } from "./a-la-carte.js";
 import { openCookMode } from "./cook-mode.js";
 import { methodSteps } from "./durations.js";
-import { getUnavailableIds, pantryGroups, pantryLabels, recipeIngredients, saveUnavailableIds } from "./pantry.js";
+import {
+  addCustomItem, getUnavailableIds, isCustomItem, OTHER_GROUP, pantryGroups, pantryLabels, recipeIngredients,
+  removeCustomItem, saveUnavailableIds,
+} from "./pantry.js";
 import { popularMeals } from "./popular-meals.js";
 import { meals } from "./recipes.js";
+import { renderShopping, setUpShopping } from "./shopping.js";
 import { sourcedMeals } from "./sourced-meals.js";
 import { hasTimers, onTimersChange } from "./timers.js";
 
@@ -28,6 +32,7 @@ const sections = [
     selected: "All",
   },
   { id: "pantry" },
+  { id: "shopping" },
 ];
 
 const recipeToolbar = document.getElementById("recipe-toolbar");
@@ -507,16 +512,42 @@ function renderPantryManager(manager) {
     <fieldset class="pantry-group">
       <legend class="pantry-group-name">${escapeHtml(label)}</legend>
       <div class="pantry-items">
-        ${items.map(({ id, label: name }) => `<label class="pantry-item">
+        ${items.map(({ id, label: name }) => `<div class="pantry-row"><label class="pantry-item">
           <input type="checkbox" class="stock-input" value="${escapeHtml(id)}"${unavailableIds.has(id) ? "" : " checked"}>
           <span class="pantry-item-name">${escapeHtml(name)}</span>
-        </label>`).join("")}
+        </label>${isCustomItem(id) ? `<button type="button" class="pantry-remove" data-id="${escapeHtml(id)}" aria-label="Delete ${escapeHtml(name)}" title="Delete this item">×</button>` : ""}</div>`).join("")}
       </div>
     </fieldset>`).join("") : `<div class="empty">${outOnly && !query ? "Everything’s in." : "Nothing matches that."}</div>`;
 }
 
+function groupOptions() {
+  const labels = [...new Set([...pantryGroups.map(({ label }) => label), OTHER_GROUP])];
+  return labels.map((label) => `<option${label === OTHER_GROUP ? " selected" : ""}>${escapeHtml(label)}</option>`).join("");
+}
+
+function addToPantry(manager, form) {
+  const name = form.querySelector(".pantry-add-name");
+  const shop = form.querySelector(".pantry-add-out");
+  const item = addCustomItem(name.value, form.querySelector(".pantry-add-group").value);
+  if (!item) return;
+  if (shop.checked) unavailableIds.add(item.id);
+  const section = pantryGroups.find(({ items }) => items.some(({ id }) => id === item.id)).label;
+  const message = item.existed ? `${item.label} is already in ${section}.` : `Added ${item.label} to ${section}.`;
+  manager.querySelector(".pantry-add-status").textContent = shop.checked ? `${message} It’s on the shopping list.` : message;
+  name.value = "";
+  shop.checked = false;
+  stockChanged();
+}
+
 for (const manager of pantryManagers) {
   manager.innerHTML = `
+    <form class="pantry-add">
+      <input class="pantry-add-name search" type="text" maxlength="60" placeholder="Add a new item" aria-label="New pantry item" autocomplete="off" required>
+      <select class="pantry-add-group" aria-label="Section for the new item">${groupOptions()}</select>
+      <label class="stock-option"><input class="pantry-add-out" type="checkbox">Need to buy it</label>
+      <button class="random-button" type="submit">Add item</button>
+    </form>
+    <p class="pantry-add-status" role="status"></p>
     <div class="pantry-tools">
       <input class="pantry-search search" type="search" placeholder="Find an item" aria-label="Find a pantry item">
       <label class="stock-option"><input class="pantry-out-only" type="checkbox">Out only</label>
@@ -524,6 +555,20 @@ for (const manager of pantryManagers) {
       <span class="pantry-summary count" role="status"></span>
     </div>
     <div class="pantry-groups"></div>`;
+  manager.querySelector(".pantry-add").addEventListener("submit", (event) => {
+    event.preventDefault();
+    addToPantry(manager, event.currentTarget);
+  });
+  manager.addEventListener("click", ({ target }) => {
+    const remove = target.closest(".pantry-remove");
+    if (!remove) return;
+    const name = pantryLabels.get(remove.dataset.id);
+    unavailableIds.delete(remove.dataset.id);
+    removeCustomItem(remove.dataset.id);
+    manager.querySelector(".pantry-add-status").textContent = `Deleted ${name}.`;
+    stockChanged();
+    manager.querySelector(".pantry-add-name").focus({ preventScroll: true });
+  });
   manager.querySelector(".pantry-search").addEventListener("input", () => renderPantryManager(manager));
   manager.querySelector(".pantry-out-only").addEventListener("change", () => renderPantryManager(manager));
   manager.querySelector(".pantry-all-in").addEventListener("click", () => {
@@ -564,7 +609,14 @@ function stockChanged() {
   refreshCook();
   if (stockDialog.open) renderStockSheet();
   for (const manager of pantryManagers) renderPantryManager(manager);
+  renderShopping(unavailableIds);
 }
+
+setUpShopping(stockChanged);
+renderShopping(unavailableIds);
+document.getElementById("view-shopping").addEventListener("click", () => {
+  activateSection(sections.findIndex(({ id }) => id === "shopping"), true);
+});
 
 document.addEventListener("change", ({ target }) => {
   if (!target.matches(".stock-input")) return;

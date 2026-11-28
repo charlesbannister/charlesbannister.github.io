@@ -149,3 +149,96 @@ export function recipeIngredients(recipe, unavailableIds = new Set()) {
     optional: OPTIONAL.test(text),
   }));
 }
+
+// ---------- Items people add themselves, saved in this browser ----------
+const CUSTOM_KEY = "food-pantry-custom-v1";
+export const OTHER_GROUP = "Other";
+const customIds = new Set();
+
+const nameKey = (name) => normalize(name).replace(/,/g, "");
+
+export const isCustomItem = (id) => customIds.has(id);
+
+function register({ id, label, group }) {
+  let target = pantryGroups.find((candidate) => candidate.label === group)
+    ?? pantryGroups.find((candidate) => candidate.label === OTHER_GROUP);
+  if (!target) {
+    target = { label: OTHER_GROUP, items: [] };
+    pantryGroups.push(target);
+  }
+  target.items.push({ id, label, aliases: [] });
+  customIds.add(id);
+  pantryIds.add(id);
+  pantryLabels.set(id, label);
+  // Never take over a name that already means something, such as "oil".
+  if (!ingredientsByName.has(nameKey(label))) ingredientsByName.set(nameKey(label), [id]);
+}
+
+function saveCustomItems() {
+  const saved = pantryGroups.flatMap(({ label: group, items }) => items
+    .filter(({ id }) => customIds.has(id))
+    .map(({ id, label }) => ({ id, label, group })));
+  try {
+    globalThis.localStorage.setItem(CUSTOM_KEY, JSON.stringify(saved));
+  } catch {
+    // Added items still work for this visit.
+  }
+}
+
+// Returns { id, label, existed }, or null when there is no usable name.
+export function addCustomItem(name, group = OTHER_GROUP) {
+  const label = String(name).replace(/[·\s]+/g, " ").trim().slice(0, 60);
+  const key = nameKey(label);
+  if (!key) return null;
+  const known = ingredientsByName.get(key);
+  if (known?.length === 1) return { id: known[0], label: pantryLabels.get(known[0]), existed: true };
+  const same = [...customIds].find((id) => nameKey(pantryLabels.get(id)) === key);
+  if (same) return { id: same, label: pantryLabels.get(same), existed: true };
+  const id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  register({ id, label: label[0].toUpperCase() + label.slice(1), group });
+  saveCustomItems();
+  return { id, label: pantryLabels.get(id), existed: false };
+}
+
+export function removeCustomItem(id) {
+  if (!customIds.delete(id)) return;
+  for (const group of pantryGroups) group.items = group.items.filter((item) => item.id !== id);
+  const empty = pantryGroups.findIndex(({ label, items }) => label === OTHER_GROUP && !items.length);
+  if (empty >= 0) pantryGroups.splice(empty, 1);
+  pantryIds.delete(id);
+  pantryLabels.delete(id);
+  for (const [name, ids] of ingredientsByName) {
+    if (ids.length === 1 && ids[0] === id) ingredientsByName.delete(name);
+  }
+  saveCustomItems();
+}
+
+function loadCustomItems() {
+  let saved;
+  try {
+    saved = JSON.parse(globalThis.localStorage.getItem(CUSTOM_KEY));
+  } catch {
+    return;
+  }
+  for (const item of Array.isArray(saved) ? saved : []) {
+    if (typeof item?.id === "string" && item.id.startsWith("custom-") && !pantryIds.has(item.id)
+      && typeof item.label === "string" && nameKey(item.label)) register(item);
+  }
+}
+
+loadCustomItems();
+
+// ---------- Shopping list: whatever is out ----------
+export function shoppingList(unavailableIds) {
+  return pantryGroups
+    .map(({ label, items }) => ({ label, items: items.filter(({ id }) => unavailableIds.has(id)) }))
+    .filter(({ items }) => items.length);
+}
+
+export function shoppingText(groups, ticked = new Set()) {
+  const sections = groups
+    .map(({ label, items }) => ({ label, items: items.filter(({ id }) => !ticked.has(id)) }))
+    .filter(({ items }) => items.length)
+    .map(({ label, items }) => [label, ...items.map((item) => `- ${item.label}`)].join("\n"));
+  return sections.length ? ["Shopping list", ...sections].join("\n\n") : "";
+}
