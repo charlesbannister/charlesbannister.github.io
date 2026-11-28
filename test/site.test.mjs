@@ -111,7 +111,7 @@ test("build writes dist with CNAME, homepage, and mockup", () => {
 
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.ok(existsSync(projectPath("dist/index.html")), "dist/index.html exists");
-  assert.ok(existsSync(projectPath("dist/styles.css")), "dist/styles.css exists");
+  assert.ok(existsSync(projectPath("dist/consultancy.css")), "dist/consultancy.css exists");
   assert.ok(existsSync(projectPath("dist/mockups/washer-disinfectors/index.html")));
   assert.equal(readRequired("dist/CNAME").trim(), "charlesbannister.com");
 });
@@ -205,5 +205,17 @@ test("food meals have unique titles, known pantry ingredients and oat and cereal
   const breakfasts = [...sourcedMeals, ...meals].filter(recipe => recipe.category === "Breakfast");
   for (const word of ["porridge", "overnight oats", "granola", "muesli", "cornflakes"]) {
     assert.ok(breakfasts.some(recipe => `${recipe.title} ${recipe.ingredients}`.toLowerCase().includes(word)), word);
+  }
+});
+
+test("every site page uses the one dark design", () => {
+  const pages = readdirSync(projectPath("src")).filter(name => name.endsWith(".html"));
+  const part = (html, tag) => html.match(new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`))[0].replaceAll(' aria-current="page"', "");
+  const home = readRequired("src/index.html");
+  for (const page of pages) {
+    const html = readRequired(`src/${page}`);
+    assert.deepEqual([...html.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]), ["consultancy.css"], page);
+    for (const tag of ["header", "footer"]) assert.equal(part(html, tag), part(home, tag), `${page} ${tag}`);
+    assert.doesNotMatch(html, /theme\.js|class="(eyebrow|frame|page-head)/, page);
   }
 });
