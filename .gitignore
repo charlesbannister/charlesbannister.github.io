@@ -8,3 +8,4 @@ AGENTS.md
 opencode.json
 .opencode/
 notes/
+__pycache__/
