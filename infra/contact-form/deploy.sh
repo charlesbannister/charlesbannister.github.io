@@ -2,13 +2,13 @@
 # Deploys the contact form stack to the Shabba AWS account (216989108664, us-east-2).
 # Works from the Mac, the Windows laptop or the AWS worker (all have the `shabba` profile).
 # Usage: infra/contact-form/deploy.sh   (TO_ADDRESS defaults to the current recipient)
-# Optional: FROM_EMAIL (default hello@charlesbannister.com).
+# Optional: FROM_EMAIL (default me@charlesbannister.com).
 # The sender's domain must be verified in SES. On the first run this script creates the
 # SES domain identity, prints the DNS records to add at Namecheap, and stops until they verify.
 set -euo pipefail
 unset AWS_PROFILE AWS_DEFAULT_PROFILE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_REGION AWS_DEFAULT_REGION
 cd "$(dirname "$0")"
-FROM_EMAIL="${FROM_EMAIL:-hello@charlesbannister.com}"
+FROM_EMAIL="${FROM_EMAIL:-me@charlesbannister.com}"
 DOMAIN="${FROM_EMAIL#*@}"
 aws_() { aws --profile shabba --region us-east-2 "$@"; }
 PY=python3; "$PY" -c pass 2>/dev/null || PY=python  # Windows has a python3 stub that only opens the Store
