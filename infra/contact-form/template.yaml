@@ -7,7 +7,7 @@ Parameters:
     Description: Where messages are emailed. Passed at deploy time, not stored in the repo.
   FromEmail:
     Type: String
-    Default: hello@charlesbannister.com
+    Default: me@charlesbannister.com
     Description: Sender for both emails. Its domain must be verified in SES (deploy.sh checks).
   FromName:
     Type: String
