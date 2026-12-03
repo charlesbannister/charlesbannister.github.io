@@ -116,12 +116,13 @@ export const pantryGroups = [
       item("coconut-drink", "Coconut milk drink"),
       item("single-cream", "Single cream"),
       item("manchego", "Manchego cheese"),
+      item("gruyere", "Gruyère cheese", "Gruyère", "gruyere", "Gruyère or raclette"),
     ],
   },
   {
     label: "Bread & freezer meals",
     items: [
-      item("bread", "Bread", "bread slices", "sandwich bread", "sandwich loaf", "bread cubes", "white bread", "wholemeal bread", "fruit bread", "crusty bread", "slices bread"),
+      item("bread", "Bread", "bread slices", "sandwich bread", "sandwich loaf", "bread cubes", "white bread", "wholemeal bread", "fruit bread", "crusty bread", "slices bread", "sourdough bread", "slices sourdough bread", "sourdough"),
       item("english-muffins", "English muffins", "English muffin"),
       item("tortillas", "Tortillas", "tortilla", "flour tortilla", "flour tortillas", "wholemeal wrap"),
       item("halloumi-fries", "Frozen halloumi fries", "halloumi fries"),
