@@ -144,3 +144,20 @@ test("an incorrect source reference gets one chance to be corrected before paid 
   assert.equal(discoveries,2);
   assert.equal(report.ideas.length,1);
 });
+
+test("open discovery looks for named operators with evidence of growth in different sectors",async()=>{
+  const service=services();
+  const prompts=[];
+  const report=await research(options([]),{...service,analyse:(stage,prompt)=>{
+    prompts.push(prompt);
+    if (stage==="discover") return {ideas:["Mobile fixes","Office collection","Remote fitting","Repair club","Overflow"]
+      .map((title,i)=>({...item,title,ids:[i+1],businesses:["Fix Co "+(i+1)]}))};
+    return service.analyse(stage);
+  }});
+  assert.equal(report.searches.length,33);
+  assert.equal(report.ideas.length,4);
+  assert.deepEqual(report.ideas.map(idea=>idea.traction[0].url),[1,2,3,4].map(n=>result(n).url));
+  assert.match(prompts[0],/different sectors/);
+  assert.ok(report.searches.slice(0,5).some(q=>q.includes('"fastest growing"')));
+  assert.ok(report.searches.slice(0,5).every(q=>q.startsWith("UK ")));
+});

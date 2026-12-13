@@ -145,17 +145,21 @@ export async function research({source,target,category,limit}, {search,analyse,l
   const base = [source,category].filter(Boolean).join(" ");
   const searches = [
     "regional news local business expands second location customers",
-    "trade magazine independent operators repeat bookings growth",
-    "specialist business directory local services providers reviews",
-    "small business awards winners innovative services turnover",
-    "family business our story years serving customers book online"
+    'trade news "expands" independent operator new sites demand',
+    'specialist franchise directory mobile services "established" branches',
+    '"fastest growing" services business awards winners revenue',
+    '"our story" "thousands of customers" family run specialist services'
   ].map(q=>base+" "+q);
   log("Searching for source businesses in " + source);
   const {hits} = await collect(searches,source,"source",search);
   requireValid(hits.length,"No usable discovery results");
   const seeds = await checked("discover",`${instruction}
-Discover up to ${limit} distinct models with signs of traction in the source market, restricted to
-the category when supplied. Prioritise unusual replicable services with concrete evidence.
+Aim for ${limit} distinct models from different sectors where possible. If a category is supplied,
+stay within it. Scan every result for a named source-market operator. Include expansion, opening
+a second site, sustained operations or reported sales as leads for follow-up searches, even where
+the precise growth figures are unknown. A model need not already show a target gap at this stage.
+Prefer replicable local services with concrete evidence over generic products and large multinationals.
+Avoid broad industry trends, directories themselves and businesses outside the source market.
 Group businesses solving the same problem. For each model supply a short descriptive title,
 exact business names visible in their cited titles or descriptions, their excerpt ids, and three different short search phrases in the TARGET's
 local vocabulary without place names: direct service term, customer's underlying problem
@@ -192,7 +196,9 @@ quoted claims), other for directories or anecdotes. Write one plain sentence spl
 and offer (predicate, e.g. "pay per bag for overnight laundry."). Explain proximity or route economics in local. Cite source traction (repeat sales, expansion,
 longevity or revenue). Rate strength strong only for concrete verified traction, weak for mere listings.
 Use TARGET ids only for alternatives and demand. Check actual local service, nationwide coverage,
-substitutes and failed attempts. Name the closest offers and differences, including shutdowns if
+substitutes and failed attempts. Prioritise the closest offers, using at most five alternatives,
+three traction signals and three demand signals. Include all material direct matches before weaker
+substitutes. Name the closest offers and differences, including shutdowns if
 supported. Classify each alternative's fit. Use direct when an active provider offers the same
 service in the target, including a nationwide provider with verified coverage. Use substitute for an
 active different solution, closed for past attempts, outside when service excludes the target,
