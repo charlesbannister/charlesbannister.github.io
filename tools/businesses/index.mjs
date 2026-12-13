@@ -3,15 +3,17 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { realpathSync, writeFileSync } from "node:fs";
 import { brave, braveKey, luna } from "./providers.mjs";
-import { research } from "./research.mjs";
+import { research, educational } from "./research.mjs";
 import { render } from "./render.mjs";
 
 const usage = `Usage: business-finder [options]
   --source UK        Country or city, e.g. Manchester or Melbourne
   --target US        Country or city, e.g. Chicago or Seattle
   --category TEXT    Optional focus. Omit for open discovery
+  --problem TEXT     Optional target customer problem to investigate
   --limit 4          Maximum ideas to assess (1–8). 5 initial searches, then 7 per idea
   --preview FILE     Save a new local HTML file instead of publishing
+Finds self-service online products with a permanent free plan. Excludes teaching and coaching.
 Requires Brave Search access and Codex CLI signed in with ChatGPT.
 By default the completed shortlist and search terms go to the site's /businesses/ page.`;
 
@@ -19,14 +21,15 @@ export function options(args) {
   const {values} = parseArgs({args,options:{
     source:{type:"string",default:"UK"},target:{type:"string",default:"US"},
     category:{type:"string",default:""},limit:{type:"string",default:"4"},preview:{type:"string"},
-    help:{type:"boolean",short:"h"}
+    problem:{type:"string",default:""},help:{type:"boolean",short:"h"}
   }});
   if (values.help) return values;
-  for (const key of ["source","target","category"]) {
+  for (const key of ["source","target","category","problem"]) {
     values[key] = values[key].trim();
-    if ((!values[key] && key !== "category") || values[key].length > 75 || /[\x00-\x1f]/.test(values[key]))
+    if ((!values[key] && !["category","problem"].includes(key)) || values[key].length > (key === "problem" ? 160 : 75) || /[\x00-\x1f]/.test(values[key]))
       throw Error("Invalid "+key);
   }
+  if (educational(values.category) || educational(values.problem)) throw Error("Coaching and teaching are excluded.");
   if (values.source.toLowerCase() === values.target.toLowerCase()) throw Error("Choose different markets.");
   if (!/^[1-8]$/.test(values.limit)) throw Error("Choose a limit from 1 to 8.");
   if (values.preview === "") throw Error("Provide a preview filename.");
@@ -35,6 +38,7 @@ export function options(args) {
 
 export async function run(config,services) {
   const report = await research(config,services);
+  services.log?.(report.ideas.length + " supported gaps, " + report.rejected.length + " ruled out.");
   const html = render(report);
   if (config.preview) {
     writeFileSync(config.preview,html,{flag:"wx"});

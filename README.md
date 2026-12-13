@@ -32,12 +32,16 @@ Run with Node 24 or later, Git, npm, and Codex CLI signed into ChatGPT with acce
 
 ```bash
 node tools/businesses/index.mjs
-node tools/businesses/index.mjs --target Chicago --category "home services"
+node tools/businesses/index.mjs --target Chicago --category "rental comparison" --problem "compare apartments when heating costs are unknown"
 node tools/businesses/index.mjs --source Manchester --target Chicago
 node tools/businesses/index.mjs --source Melbourne --target Seattle --limit 2 --preview /tmp/shortlist.html
 ```
 
-The default run compares the UK with the US. Use explicit countries for ambiguous city names. The finder makes five discovery searches and seven follow-up searches per idea, up to four ideas by default. Use `--limit` for one to eight ideas. Transient search failures can add retries. Luna reads search excerpts. Check the linked sources for context.
+The default run compares the UK with the US. It looks for online products with a permanent useful free plan, a way to reach users, low delivery costs and a paid upgrade. It excludes coaching and teaching. Use `--category` to focus source discovery and `--problem` to specify the question to investigate in the target. Omit both to discover ideas from scratch.
+
+Only supported gaps are ranked. Open “Ideas ruled out” for matches and weak leads. A successful report can have an empty shortlist. The free and paid plans are proposals. Search excerpts cannot establish that a competitor is absent or that customers will pay.
+
+Use explicit countries for ambiguous city names. The finder makes five discovery searches and seven follow-up searches per idea, up to four ideas by default. Use `--limit` for one to eight ideas. Transient search failures can add retries. Luna reads search excerpts. Check the linked sources for context.
 
 **The default command publishes the report, including search terms, to the unlisted but publicly accessible /businesses/ page.** Use `--preview` with a new filename for a local copy only. No schedule runs in the background.
 

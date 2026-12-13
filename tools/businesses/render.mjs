@@ -26,15 +26,9 @@ function queries(label, searches) {
   </details>`;
 }
 
-function opportunity(idea, index) {
-  return `<li class="opportunity">
-    <div class="rank">${String(index + 1).padStart(2, "0")}</div>
-    <h2>${escape(idea.title)}</h2>
-    <div class="score">${escape(idea.score)}<small>/100</small></div>
-    <p class="status" data-match="${escape(idea.status)}">${escape(idea.status)}</p>
-    <p class="gap">${escape(idea.gap)}</p>
-    <details class="analysis">
-      <summary>Evidence and test <span class="visually-hidden">for ${escape(idea.title)}</span></summary>
+function analysis(idea, shortlisted) {
+  return `<details class="analysis">
+      <summary>${shortlisted ? "Evidence and test" : "Evidence"} <span class="visually-hidden">for ${escape(idea.title)}</span></summary>
       <div class="findings-grid">
         <section class="findings"><h3>How it works</h3><p>${escape(idea.model)}</p></section>
         <section class="findings"><h3>Why location matters</h3><p>${escape(idea.local)}</p></section>
@@ -47,11 +41,54 @@ function opportunity(idea, index) {
         ${evidence("Closest alternatives", idea.alternatives, "No alternative verified")}
         ${evidence("Local demand", idea.demand, "No demand signal verified")}
         <section class="findings"><h3>What could get in the way</h3><p>${escape(idea.risk)}</p></section>
-        <section class="trial"><h3>Cheapest test</h3><p>${escape(idea.test)}</p></section>
+        ${shortlisted ? `
+        <section class="findings"><h3>How to reach users</h3><p>${escape(idea.acquisition)}</p></section>
+        <section class="findings"><h3>How to keep costs low</h3><p>${escape(idea.costControl)}</p></section>
+        <section class="trial"><h3>Cheapest test</h3><p>${escape(idea.test)}</p></section>` : ""}
       </div>
       ${queries("Searches for this idea", idea.searches)}
-    </details>
+    </details>`;
+}
+
+function opportunity(idea, index) {
+  return `<li class="opportunity">
+    <div class="rank">${String(index + 1).padStart(2, "0")}</div>
+    <h2>${escape(idea.title)}</h2>
+    <div class="score">${escape(idea.score)}<small>/100</small></div>
+    <p class="status" data-match="${escape(idea.status)}">${escape(idea.status)}</p>
+    <p class="gap">${escape(idea.gap)}</p>
+    <div class="offer">
+      <section class="free-plan"><h3>Proposed free plan</h3><p>${escape(idea.freePlan)}</p></section>
+      <section class="paid-plan"><h3>Paid upgrade</h3><p>${escape(idea.paidPlan)}</p></section>
+    </div>
+    ${analysis(idea, true)}
   </li>`;
+}
+
+function results(report) {
+  const shortlist = [];
+  const rejected = [...(report.rejected ?? [])];
+  for (const idea of report.ideas) {
+    const eligible = ["no direct match found", "partial alternatives found"].includes(idea.status);
+    if (eligible && idea.freePlan && idea.paidPlan && idea.acquisition && idea.costControl) shortlist.push(idea);
+    else rejected.push(idea);
+  }
+  const ranked = shortlist.length
+    ? `<ol class="shortlist" aria-label="Ranked shortlist">${shortlist.map(opportunity).join("")}</ol>`
+    : `<section class="empty"><h2>No gap met the criteria</h2>
+      <p>This search found no clear unmet need that a free online product could address.</p></section>`;
+  if (!rejected.length) return ranked;
+  return `${ranked}
+    <details class="rejected">
+      <summary>Ideas ruled out (${rejected.length})</summary>
+      <ul class="unranked">${rejected.map(idea => `
+        <li class="excluded">
+          <h2>${escape(idea.title)}</h2>
+          <p class="status">${escape(idea.status)}</p>
+          <p class="reason">${escape(idea.reason || idea.gap)}</p>
+          ${analysis(idea, false)}
+        </li>`).join("")}</ul>
+    </details>`;
 }
 
 export function render(report) {
@@ -77,13 +114,13 @@ export function render(report) {
     <h1>${escape(report.source)} <span class="direction">→</span> <em>${escape(report.target)}</em></h1>
     <p class="category">${escape(report.category || "All categories")}</p>
   </div>
-  <p class="limits">A search can miss competitors. A missing result alone never proves a gap.</p>
-  <ol class="shortlist" aria-label="Ranked shortlist">${report.ideas.map(opportunity).join("")}</ol>
+  <p class="limits">Online products with a useful free plan and a reason to upgrade. Coaching and teaching are excluded.</p>
+  ${results(report)}
 </main>
 <footer class="method">
   <h2>How to read the ranking</h2>
-  <p>Luna analysed Brave Search snippets. Traction counts for up to 40 points, local demand 30 and a specific gap 30. Company claims carry less weight. A direct match caps the score at 25 and insufficient evidence caps it at 20. Check the linked sources before investing.</p>
-  <p>We looked for operators in regional news, trade publications, directories, awards and company pages. We checked local terms, customer problems, national coverage, substitutes and past closures.</p>
+  <p>Luna analysed Brave Search excerpts for traction, customer demand and a specific need that existing options leave open. The shortlist excludes direct matches and ideas with insufficient evidence. A missing result alone never proves a gap.</p>
+  <p>We checked local terms, customer problems, online alternatives, substitutes and past closures. The proposed plans and tests are hypotheses. Check the linked sources before investing.</p>
   ${queries("All searches", report.searches)}
 </footer>
 </body>
@@ -133,11 +170,16 @@ time { color: var(--ink); white-space: nowrap }
 .direction { font-weight: 400; color: var(--muted) }
 .category { color: var(--lime); font-size: 19px }
 .limits { max-width: none; margin-bottom: 32px }
-.shortlist, .evidence { list-style: none }
+.shortlist, .evidence, .unranked { list-style: none }
+.empty, .excluded, .rejected { border-top: 1px solid var(--line); padding-block: 22px }
+.empty p, .excluded p { margin-top: 8px }
+.excluded h2 { font-size: 22px }
+.offer { grid-area: offer; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 4%; margin-block: 12px; font-size: 16px }
+.free-plan h3 { color: var(--lime) }
 .opportunity {
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr) auto auto;
-  grid-template-areas: "rank title status score" ". gap gap gap" ". analysis analysis analysis";
+  grid-template-areas: "rank title status score" ". gap gap gap" ". offer offer offer" ". analysis analysis analysis";
   gap: 8px 26px;
   padding-block: 30px 20px;
   align-items: baseline;
@@ -174,12 +216,12 @@ h3 { color: var(--ink) }
 @media(max-width: 860px) {
   .opportunity {
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "rank title score" "status status status" "gap gap gap" "analysis analysis analysis";
+    grid-template-areas: "rank title score" "status status status" "gap gap gap" "offer offer offer" "analysis analysis analysis";
     column-gap: 12px;
   }
   .rank { font-size: 23px }
   .score { font-size: 18px; min-width: auto }
-  .findings-grid { grid-template-columns: 1fr; gap: 20px }
+  .findings-grid, .offer { grid-template-columns: 1fr; gap: 20px }
   .trial { grid-column: auto }
   .queries { columns: 1 }
 }

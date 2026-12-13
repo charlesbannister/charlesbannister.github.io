@@ -5,10 +5,12 @@ import { research, rank } from "../tools/businesses/research.mjs";
 import { brave } from "../tools/businesses/providers.mjs";
 
 const market = options(["--source","Melbourne","--target","Seattle","--category","repairs","--limit","1"]);
-const item = { title:"Mobile fixes", businesses:["Fix Co"], ids:[1], term:"mobile repair",
+const item = { title:"Bike repair booking calendar", businesses:["Fix Co"], ids:[1], term:"mobile repair",
   problem:"broken bike at work", substitute:"bike shop pickup" };
 const evidence = (id, kind = "independent") => ({id,kind,quote:"Expanded into three areas",text:"Fix Co expanded into three areas."});
-const assessment = { payer:"Employees",offer:"pay for a bike repair at work.", local:"Travel matters.",
+const assessment = { payer:"Shops",offer:"pay for automated online booking.",
+  selfServe:true, sustainableFree:true, freePlan:"Keep a free booking calendar forever.",
+  paidPlan:"Shops pay for team dispatch.",acquisition:"Share booking pages.",costControl:"Batch reminders.", local:"Travel matters.",
   risk:"Seasonal demand.", test:"Presell one day.", gap:"Weekend slots only.",
   adequate:true, traction:[evidence(1)], alternatives:[{...evidence(4,"company"),fit:"substitute"}],
   demand:[evidence(5)], strength:"strong", demandStrength:"strong", specificGap:true };
@@ -48,7 +50,7 @@ test("thin evidence cannot outrank well supported gaps", async () => {
     {traction:[evidence(1,"company")]},{demand:[]},{specificGap:false}
   ]) assert.ok(rank({...assessment,status:"partial alternatives found",...change}) < top.score);
   const thin = await research(market,services({...assessment,status:"no direct match found",alternatives:[],demand:[]}));
-  assert.equal(thin.ideas[0].status,"insufficient evidence");
+  assert.equal(thin.rejected[0].status,"insufficient evidence");
 });
 
 test("no findings, misattributed links, bad outputs or failed services never reach publication", async () => {
@@ -90,9 +92,10 @@ test("a matching local provider overrides any gap and a closed attempt is no lon
   for (const [fit,expected] of [["direct","direct match found"],["closed","no direct match found"],
     ["substitute","partial alternatives found"],["unverified","insufficient evidence"]]) {
     const data={...assessment,alternatives:[{...evidence(4),fit}]};
-    const {ideas:[idea]}=await research(market,services(data));
+    const report=await research(market,services(data));
+    const idea=report.ideas[0] ?? report.rejected[0];
     assert.equal(idea.status,expected);
-    if (fit==="direct") assert.ok(idea.score<=25);
+    if (fit==="direct") assert.equal(report.ideas.length,0);
   }
 });
 
@@ -109,7 +112,7 @@ test("a cross-border competitor can be cited even with the same URL in both mark
     if (region==="Seattle" && first) {first=false;return [result(1)];}
     return search(q,region);
   };
-  const {ideas:[idea]}=await research(market,service);
+  const {rejected:[idea]}=await research(market,service);
   assert.equal(idea.alternatives[0].url,idea.traction[0].url);
   assert.equal(idea.status,"direct match found");
 });
@@ -158,6 +161,80 @@ test("open discovery looks for named operators with evidence of growth in differ
   assert.equal(report.ideas.length,4);
   assert.deepEqual(report.ideas.map(idea=>idea.traction[0].url),[1,2,3,4].map(n=>result(n).url));
   assert.match(prompts[0],/different sectors/);
-  assert.ok(report.searches.slice(0,5).some(q=>q.includes('"fastest growing"')));
+  assert.ok(report.searches.slice(0,5).some(q=>q.includes("online")));
   assert.ok(report.searches.slice(0,5).every(q=>q.startsWith("UK ")));
+});
+
+test("only supported self-service gaps with a permanent free use case qualify",async()=>{
+  for(const change of [{selfServe:false},{sustainableFree:false},{demandStrength:"weak"},{specificGap:false},
+    {demand:[]},{alternatives:[]},{alternatives:[{...evidence(4),fit:"direct"}]}]){
+    const report=await research(market,services({...assessment,...change}));
+    assert.equal(report.ideas.length,0,JSON.stringify(change));
+    assert.ok(report.rejected[0].reason);
+  }
+  const {ideas:[accepted]}=await research(market,services());
+  for(const key of ["freePlan","paidPlan","acquisition","costControl"]) assert.equal(accepted[key],assessment[key]);
+});
+
+test("excluded educational services never receive a slot or follow-up searches",async()=>{
+  const config=options(["--problem","repair booking across shops"]);
+  const service=services();
+  const report=await research(config,{...service,analyse:async(stage,prompt)=>{
+    if(stage==="discover") return {ideas:["Online coaching","Language teaching","Math tutoring","Video courses",item.title].map(title=>({...item,title}))};
+    assert.match(prompt,/repair booking across shops/);
+    return assessment;
+  }});
+  assert.equal(report.ideas.length,1);
+  assert.equal(report.ideas[0].title,item.title);
+  assert.equal(report.rejected.length,0);
+  assert.equal(report.searches.length,12);
+  assert.ok(report.ideas[0].searches.some(q=>q.includes(config.problem)));
+  assert.ok(report.ideas[0].searches.some(q=>q.includes("free")));
+  assert.throws(()=>options(["--category","career coaching"]));
+});
+
+test("long search suggestions keep the relevant phrase and drop the analysis",async()=>{
+  const service=services();
+  const verbose={...item,term:"repair calendar; booking app; subscription",problem:"Where can staff book a repair? "+ "Unsupported speculation. ".repeat(10)};
+  const report=await research(market,{...service,analyse:async stage=>stage==="discover"?{ideas:[verbose]}:assessment});
+  assert.ok(report.ideas[0].searches.some(q=>q.includes("Where can staff book a repair")));
+  assert.ok(report.ideas[0].searches.every(q=>!q.includes("speculation")&&!q.includes(";")));
+});
+
+test("open UK searches include independent publications, scoped categories stay local",async()=>{
+  const report=await research(options([]),services());
+  assert.ok(report.searches.some(query=>query.includes("site:uktech.news")));
+  assert.ok(!(await research(market,services())).searches.some(query=>query.includes("site:uktech.news")));
+});
+
+test("weak source listings without traction are excluded, missing strong citations fail closed", async()=>{
+  const report=await research(market,services({...assessment,traction:[],strength:"weak"}));
+  assert.equal(report.ideas.length,0);
+  assert.equal(report.rejected[0].status,"insufficient evidence");
+  await assert.rejects(research(market,services({...assessment,traction:[]})),/traction citation/);
+});
+
+test("the scope accepts a normal customer problem and disallows trial-only offers", async()=>{
+  const problem="Make the complete booking calendar available to every shop with a public page that staff can share";
+  assert.equal(options(["--problem",problem]).problem,problem);
+  const {ideas}=await research(market,services({...assessment,freePlan:"A 7-day free trial only."}));
+  assert.equal(ideas.length,0);
+});
+
+test("teaching filters allow travel and sports venues without admitting lessons",()=>{
+  for(const category of ["Amtrak coach fares","golf course booking","intercity coaches"]) assert.equal(options(["--category",category]).category,category);
+  for(const category of ["online training","online mentorship","language classes","masterclass","sales coaching"]) assert.throws(()=>options(["--category",category]));
+});
+
+test("a source excerpt code can only reference text in the cited search result",async()=>{
+  const data={...assessment,traction:[{...evidence(1),quote:"Q1.1"}]};
+  const report=await research(market,services(data));
+  assert.equal(report.ideas[0].traction[0].quote,"Expanded into three areas.");
+  await assert.rejects(research(market,services({...assessment,traction:[{...evidence(1),quote:"Q2.1"}]})),/excerpt/);
+});
+
+test("searches for first-hand reports separately from provider pages",async()=>{
+  const report=await research(market,services());
+  assert.ok(report.searches.some(q=>q.includes("site:reddit.com") && q.includes(item.problem)));
+  assert.ok(report.searches.some(q=>q.includes("Fix Co") && q.includes("news")));
 });
