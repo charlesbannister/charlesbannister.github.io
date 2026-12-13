@@ -238,3 +238,14 @@ test("searches for first-hand reports separately from provider pages",async()=>{
   assert.ok(report.searches.some(q=>q.includes("site:reddit.com") && q.includes(item.problem)));
   assert.ok(report.searches.some(q=>q.includes("Fix Co") && q.includes("news")));
 });
+
+test("investor announcements and press releases cannot boost independent traction",async()=>{
+  for(const title of ["Fund exits Fix Co after two-year investment | Fund","Press release: Fix Co expands"]){
+    const service=services();
+    const search=service.search;
+    service.search=async(...args)=>(await search(...args)).map(hit=>({...hit,title:hit.title.endsWith(" 1") ? title : hit.title}));
+    const {ideas:[idea]}=await research(market,service);
+    assert.equal(idea.traction[0].kind,"company");
+    assert.equal(idea.score,75);
+  }
+});

@@ -94,6 +94,10 @@ function cite(entries, market, pool) {
       "The support phrase was missing from its cited excerpt");
     const numbers = figures(hit.title+" "+hit.description);
     requireValid(figures(words(text)).every(number=>numbers.includes(number)), "Unsupported figure in evidence");
+    // Investor exit announcements and syndicated releases are interested sources.
+    const release = /press[- ]release|newswire|investor[- ]relations/i.test(hit.title+" "+hit.url);
+    const exit = /\bexits?\b/i.test(hit.title) && /\b(investment|portfolio|private equity)\b/i.test(hit.title+" "+hit.description);
+    if (label === "independent" && (release || exit)) label = "company";
     return {kind:label,text:words(text),quote:words(quote,180),title:hit.title,url:hit.url};
   });
 }
