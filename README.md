@@ -26,6 +26,23 @@ Pushes to `main` run tests, build `dist/`, and publish GitHub Pages.
 
 The `CNAME` file is `charlesbannister.com`. HTTPS on the custom domain only works after DNS points at GitHub Pages.
 
+## Business finder
+
+Run with Node 24 or later, Git, npm, and Codex CLI signed into ChatGPT with access to `gpt-6-luna`. Supply a Brave Search token through `BRAVE_SEARCH_API_KEY` in the process environment or as a macOS Keychain generic password with that service name. Keep credentials outside the repository.
+
+```bash
+node tools/businesses/index.mjs
+node tools/businesses/index.mjs --target Chicago --category "home services"
+node tools/businesses/index.mjs --source Manchester --target Chicago
+node tools/businesses/index.mjs --source Melbourne --target Seattle --limit 2 --preview /tmp/shortlist.html
+```
+
+The default run compares the UK with the US. Use explicit countries for ambiguous city names. The finder makes five discovery searches and seven follow-up searches per idea, up to four ideas by default. Use `--limit` for one to eight ideas. Transient search failures can add retries. Luna reads search excerpts. Check the linked sources for context.
+
+**The default command publishes the report, including search terms, to the unlisted but publicly accessible /businesses/ page.** Use `--preview` with a new filename for a local copy only. No schedule runs in the background.
+
+A successful analysis creates a clean temporary checkout of the personal site's remote main branch, builds and tests the site, then pushes only the new report. GitHub Pages deploys after its own checks. A search, validation, build or push failure stops the update. A deployment failure leaves the previous page online. Exit code 2 means Git accepted the report but the page has yet to be verified. Check the Pages workflow before spending more search credits. A later successful deployment can include a previously submitted report.
+
 ## Food catalog
 
 Edit the individual dishes in `tools/food-a-la-carte.json` and the reviewed picks for both tabs in `tools/food-popular-picks.json`. Reviewed picks require at least 4.7 out of 5 from 100 ratings on the linked original. Regenerate the site data offline with `python3 tools/update-food-catalog.py`.
