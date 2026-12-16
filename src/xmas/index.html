@@ -46,7 +46,7 @@
   <p>Charles &amp; Kristen · Fri 18 Dec – Sun 27 Dec 2026</p>
 
   <nav>
-    <a href="#plans">Plans</a><a href="#flights">Flights</a><a href="#hotel">Hotel</a><a href="#weather">Weather</a><a href="#entry">Entry &amp; documents</a><a href="#phone">Phone</a><a href="#checklist">Checklist</a>
+    <a href="#plans">Plans</a><a href="#flights">Flights</a><a href="#hotel">Hotel</a><a href="#weather">Weather</a><a href="#entry">Entry &amp; documents</a><a href="#phone">Phone</a><a href="#checklist">Checklist</a><a href="#links">Live links</a>
   </nav>
 
   <div class="facts">
@@ -108,9 +108,9 @@
   </table></div>
 
   <h2 id="weather">🌦️ Weather: Accrington</h2>
-  <p class="muted">Forecast as of 16 Dec from <a href="https://open-meteo.com/">Open-Meteo</a>. Days further out are less certain. For the latest, see the <a href="https://weather.metoffice.gov.uk/forecast/gcw3f198q">Met Office</a>.</p>
+  <p class="muted" id="wx-status">Forecast as of 16 Dec from <a href="https://open-meteo.com/">Open-Meteo</a>. Days further out are less certain. For the latest, see the <a href="https://weather.metoffice.gov.uk/forecast/gcw3f198q">Met Office</a>.</p>
   <div class="scroll"><table>
-    <tr><th>Day</th><th>Sky</th><th>High / low</th><th>Rain chance</th><th>Wind</th></tr>
+    <thead><tr><th>Day</th><th>Sky</th><th>High / low</th><th>Rain chance</th><th>Wind</th></tr></thead><tbody id="wx">
     <tr><td>Sat 19</td><td>🌧️ Light rain</td><td>8° / 4°C</td><td>100%</td><td>30 km/h</td></tr>
     <tr><td>Sun 20</td><td>🌦️ Drizzle</td><td>5° / 2°C</td><td>16%</td><td>24 km/h</td></tr>
     <tr><td>Mon 21</td><td>🌧️ Light rain</td><td>5° / 2°C</td><td>75%</td><td>25 km/h</td></tr>
@@ -120,7 +120,7 @@
     <tr><td><strong>Fri 25 🎄</strong></td><td>🌦️ Drizzle</td><td>7° / 3°C</td><td>40%</td><td>25 km/h</td></tr>
     <tr><td>Sat 26</td><td>🌨️ Snow showers</td><td>7° / 3°C</td><td>42%</td><td>37 km/h</td></tr>
     <tr><td>Sun 27</td><td>🌧️ Drizzle</td><td>5° / 0°C</td><td>51%</td><td>40 km/h</td></tr>
-  </table></div>
+  </tbody></table></div>
   <p class="muted">Expect cold, wet and windy weather (about 41–52°F). Bring a waterproof coat, warm layers and shoes that can get wet.</p>
 
   <h2 id="entry">🛂 Entry &amp; documents</h2>
@@ -183,6 +183,16 @@
     <li><label><input type="checkbox"><span>Heating set, taps off</span></label></li>
     <li><label><input type="checkbox"><span>Bins out</span></label></li>
   </ul>
+  <h2 id="links">🔗 Live links</h2>
+  <div class="scroll"><table>
+    <tr><th>Flights</th><td><a href="https://www.aerlingus.com/travel-information/flight-status/">Aer Lingus flight status</a> · <a href="https://www.aerlingus.com/html/manage-my-booking.html">Manage booking / check in</a><br>
+    Track: <a href="https://www.flightaware.com/live/flight/EIN122">EI 122</a> · <a href="https://www.flightaware.com/live/flight/EIN202">EI 202</a> · <a href="https://www.flightaware.com/live/flight/EIN3323">EI 3323</a> · <a href="https://www.flightaware.com/live/flight/EIN125">EI 125</a></td></tr>
+    <tr><th>Airports</th><td><a href="https://www.flychicago.com/ohare/home/pages/default.aspx">Chicago O'Hare</a> · <a href="https://www.dublinairport.com/flight-information/live-departures">Dublin departures</a> · <a href="https://www.dublinairport.com/flight-information/live-arrivals">Dublin arrivals</a> · <a href="https://www.manchesterairport.co.uk/flight-information/departures/">Manchester departures</a></td></tr>
+    <tr><th>Strike news</th><td><a href="https://www.rte.ie/news/">RTÉ News</a> · <a href="https://www.forsa.ie/">Fórsa</a> · <a href="https://www.aerlingus.com/support/travel-updates/">Aer Lingus travel updates</a></td></tr>
+    <tr><th>Weather</th><td><a href="https://weather.metoffice.gov.uk/forecast/gcw3f198q">Met Office: Accrington</a> · <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">UK weather warnings</a></td></tr>
+    <tr><th>Travel</th><td><a href="https://www.nationalrail.co.uk/">National Rail</a> · <a href="https://www.google.com/maps/dir/Manchester+Airport/Mercure+Blackburn+Dunkenhalgh+Hotel">Airport → hotel directions</a> · <a href="https://www.google.com/maps/dir/Oswaldtwistle/Lytham+St+Annes">Oswaldtwistle → Lytham</a></td></tr>
+    <tr><th>Other</th><td><a href="https://www.visible.com/help/international-services">Visible Global Pass</a> · <a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta">UK ETA</a> · <a href="https://all.accor.com/hotel/6617/index.en.shtml">Mercure Dunkenhalgh</a></td></tr>
+  </table></div>
 </main>
 <script>
   document.querySelectorAll("ul.check input").forEach((box, i) => {
@@ -190,6 +200,27 @@
     try { const v = localStorage.getItem(key); if (v !== null) box.checked = v === "1"; } catch (e) {}
     box.addEventListener("change", () => { try { localStorage.setItem(key, box.checked ? "1" : "0"); } catch (e) {} });
   });
+</script>
+<script>
+  document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  (async () => {
+    const W = {0:"☀️ Clear",1:"🌤️ Mostly clear",2:"⛅ Partly cloudy",3:"☁️ Cloudy",45:"🌫️ Fog",48:"🌫️ Fog",51:"🌦️ Drizzle",53:"🌦️ Drizzle",55:"🌧️ Drizzle",61:"🌧️ Light rain",63:"🌧️ Rain",65:"🌧️ Heavy rain",71:"🌨️ Light snow",73:"🌨️ Snow",75:"❄️ Heavy snow",80:"🌦️ Showers",81:"🌧️ Showers",82:"⛈️ Heavy showers",85:"🌨️ Snow showers",86:"🌨️ Snow showers",95:"⛈️ Thunder"};
+    try {
+      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=53.753&longitude=-2.364&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe/London&start_date=2026-12-19&end_date=2026-12-27");
+      if (!r.ok) return;
+      const d = (await r.json()).daily, rows = [];
+      d.time.forEach((t, i) => {
+        if (d.temperature_2m_max[i] == null) return;
+        const day = new Date(t + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric" });
+        const x = t.endsWith("-25") ? "<strong>" + day + " 🎄</strong>" : day;
+        rows.push(`<tr><td>${x}</td><td>${W[d.weather_code[i]] || "—"}</td><td>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°C</td><td>${d.precipitation_probability_max[i] ?? "—"}%</td><td>${Math.round(d.wind_speed_10m_max[i])} km/h</td></tr>`);
+      });
+      if (rows.length) {
+        document.getElementById("wx").innerHTML = rows.join("");
+        document.getElementById("wx-status").innerHTML = "🟢 Live forecast, updated " + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) + ', from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Days further out are less certain.';
+      }
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>
