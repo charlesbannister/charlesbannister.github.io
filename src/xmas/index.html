@@ -37,21 +37,28 @@
     ul.check input { width:1.15rem; height:1.15rem; margin-top:.2rem; accent-color:var(--link); flex:none; }
     ul.check input:checked + span { color:var(--muted); text-decoration:line-through; }
     .muted { color:var(--muted); font-size:.88rem; }
+    .daypick { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .6rem; }
+    .daypick button { background:var(--card); color:var(--text); border:1px solid var(--rule); border-radius:.5rem; padding:.35rem .6rem; font:inherit; font-size:.9rem; cursor:pointer; }
+    .daypick button[aria-pressed="true"] { background:var(--link); color:#1c1b18; border-color:var(--link); }
+    .day { background:var(--card); border:1px solid var(--rule); border-radius:.6rem; padding:.2rem 1rem .6rem; }
+    .day ul { padding-left:1.1rem; } .day li { margin:.35rem 0; }
+    .bring { border-top:1px solid var(--rule); padding-top:.5rem; margin:.4rem 0 0; }
     @media print { :root { --paper:#fff; --card:#fff; --text:#111; --heading:#000; --muted:#555; --rule:#bbb; --link:#000; } nav { display:none; } }
   </style>
 </head>
 <body>
 <main>
   <h1>Christmas 2026 🎄 Chicago → Manchester</h1>
-  <p>Charles &amp; Kristen · Fri 18 Dec – Sun 27 Dec 2026</p>
+  <p>Charles &amp; Kristen · Thu 17 Dec – Sun 27 Dec 2026</p>
 
   <nav>
-    <a href="#plans">Plans</a><a href="#flights">Flights</a><a href="#hotel">Hotel</a><a href="#car">Car hire</a><a href="#weather">Weather</a><a href="#entry">Entry &amp; documents</a><a href="#phone">Phone</a><a href="#checklist">Checklist</a><a href="#links">Live links</a>
+    <a href="#days">Day by day</a><a href="#plans">Plans</a><a href="#flights">Flights</a><a href="#hotel">Hotel</a><a href="#car">Car hire</a><a href="#weather">Weather</a><a href="#entry">Entry &amp; documents</a><a href="#phone">Phone</a><a href="#checklist">Checklist</a><a href="#links">Live links</a>
   </nav>
 
   <div class="facts">
     <div class="fact"><b>Airline</b><span>Aer Lingus (via Dublin)</span></div>
-    <div class="fact"><b>Leave</b><span>Fri 18 Dec, 15:55 · ORD T3</span></div>
+    <div class="fact"><b>Leave home</b><span>Thu 17 Dec (dog to Jeanne's)</span></div>
+    <div class="fact"><b>Fly out</b><span>Fri 18 Dec, 15:55 · ORD T3</span></div>
     <div class="fact"><b>Return</b><span>Sun 27 Dec, 12:00 · MAN T2</span></div>
     <div class="fact"><b>Hotel</b><span>19–24 Dec · Mercure Dunkenhalgh<br>26–27 Dec · Marriott Piccadilly, Manchester</span></div>
     <div class="fact"><b>Bags (each)</b><span>1 × 23 kg checked · 10 kg carry-on · personal item 40×30×20 cm</span></div>
@@ -61,6 +68,22 @@
   <div class="note warn" id="strike"><strong>⚠️ Aer Lingus strike update (16 Dec):</strong> The Fórsa union, which represents cabin crew and office staff, has called a 12-hour strike for <strong>Wed 23 Dec (05:00–17:00)</strong> and a second stoppage for <strong>Sat 26 Dec</strong>, over planned compulsory redundancies. No flights have been cancelled yet, and talks may still stop it.<br>
   <strong>Our flights:</strong> the outbound (18–19 Dec) is before both strike days. The return on <strong>Sun 27 Dec</strong> isn't on a strike day, but it's the day after one, so expect knock-on delays and fuller flights. Check the Aer Lingus app on the 26th and make sure your contact details are in the booking. If the flight is cancelled, Aer Lingus must rebook or refund you, and EU rules may entitle you to compensation.
   <span class="muted">Sources: <a href="https://www.rte.ie/news/ireland/2026/1215/1602906-aer-lingus/">RTÉ</a>, <a href="https://irishexaminer.com/business/companies/arid-41951311.html">Irish Examiner</a>, <a href="https://www.thejournal.ie/aer-lingus-strike-ballot-7258844-Dec2026/">TheJournal</a></span></div>
+
+  <h2 id="days">📆 Day by day</h2>
+  <div class="daypick" id="daypick"></div>
+  <div id="daylist">
+<section class="day" data-day="2026-12-17"><h3>Thu 17 Dec · leave home</h3><ul><li><strong>Leave the house with everything for the whole trip.</strong> You don't come back before the flight.</li><li>Drop the dog at Jeanne's.</li><li>~16:00 online check-in opens (Aer Lingus app). Check in both of you and save boarding passes to Wallet. <a href="https://mail.google.com/mail/u/0/#all/1a27a284a9002d37">📧 Aer Lingus check-in email</a></li><li>Turn on Visible Global Pass before bed.</li></ul><p class="bring"><strong>Bring:</strong> <strong>both passports, Charles's green card</strong>, driving licence, the card used to book the hotels and SIXT, phones + chargers, UK plug adapters, packed bags (23 kg each), dog's things</p></section>
+<section class="day" data-day="2026-12-18"><h3>Fri 18 Dec · fly out</h3><ul><li>~12:15 park at O'Hare. Cheapest on-airport is <a href="https://www.google.com/maps/search/?api=1&amp;query=O'Hare+Economy+Parking+Lot+G">Economy Lot G</a> (about $16/day, so about $160 for 10 days); take the free ATS train to T3. Or the T3 garage, about $43/day. No parking booking was found in email, so turn up or book online. <strong>Photo the lot/row sign.</strong> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Chicago&amp;destination=O'Hare+Economy+Parking+Lot+G">directions</a></li><li>13:00 be at <a href="https://www.google.com/maps/search/?api=1&amp;query=O'Hare+Terminal+3">ORD Terminal 3</a>, bag drop at Aer Lingus.</li><li>15:55 EI 122 to Dublin, seats 21H · 21G. <a href="https://mail.google.com/mail/u/0/#all/1a12711055f26e8f">📧 Aer Lingus booking</a></li></ul><p class="bring"><strong>Bring:</strong> <strong>passports, green card</strong>, boarding passes, parking ticket (photo it)</p></section>
+<section class="day" data-day="2026-12-19"><h3>Sat 19 Dec · land, car, hotel</h3><ul><li>05:15 land Dublin T2. Only 1 h 15 m: go straight to the 06:30 EI 202 (seats 26C · 26D). Bags go through.</li><li>07:35 land <a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Airport+Terminal+2">Manchester T2</a>. Passport control (Charles: UK passport lane; Kristen: ETA is on her passport).</li><li>09:00 <strong>SIXT pick-up</strong>: take the free shuttle bus to the <a href="https://www.google.com/maps/search/?api=1&amp;query=SIXT+Manchester+Airport+Car+Rental+Village+M22+5WH">Car Rental Village</a>. Standard SUV (Jeep Compass or similar), <strong>manual</strong>, paid £489.91. They hold a £300 deposit on the card. Same-fuel return. Check in on the SIXT app first to skip the counter. <a href="https://mail.google.com/mail/u/0/#all/1a20618e46cffa20">📧 SIXT booking</a></li><li>11:00 check in at <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercure+Blackburn+Dunkenhalgh+Hotel+BB5+5JP">Mercure Dunkenhalgh</a> (early check-in paid). <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Manchester+Airport&amp;destination=Mercure+Blackburn+Dunkenhalgh+Hotel+BB5+5JP">directions</a> <a href="https://mail.google.com/mail/u/0/#all/1a127201930a560d">📧 Mercure booking</a></li></ul><p class="bring"><strong>Bring:</strong> <strong>driving licence + the credit card that booked SIXT</strong> (main driver's name), passports, hotel booking card</p></section>
+<section class="day" data-day="2026-12-20"><h3>Sun 20 Dec</h3><ul><li>🎉 Family Christmas party at Oliver &amp; Nicholas's, <a href="https://www.google.com/maps/search/?api=1&amp;query=Oswaldtwistle">Oswaldtwistle</a>.</li></ul></section>
+<section class="day" data-day="2026-12-21"><h3>Mon 21 Dec</h3><ul><li>Free day. Staying at <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercure+Blackburn+Dunkenhalgh+Hotel+BB5+5JP">Mercure Dunkenhalgh</a>.</li></ul></section>
+<section class="day" data-day="2026-12-22"><h3>Tue 22 Dec</h3><ul><li>Free day. Staying at <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercure+Blackburn+Dunkenhalgh+Hotel+BB5+5JP">Mercure Dunkenhalgh</a>.</li></ul></section>
+<section class="day" data-day="2026-12-23"><h3>Wed 23 Dec</h3><ul><li>Free day. Aer Lingus strike today (05:00–17:00); our flights aren't affected, but keep an eye on news for the 26th.</li><li>Fill up the car: stations are short-hours on the 25th.</li></ul></section>
+<section class="day" data-day="2026-12-24"><h3>Thu 24 Dec · Christmas Eve</h3><ul><li>11:00 check out of <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercure+Blackburn+Dunkenhalgh+Hotel+BB5+5JP">Mercure Dunkenhalgh</a>.</li><li>17:00 🍽️ dinner with Mum, <a href="https://www.google.com/maps/search/?api=1&amp;query=Darwen">Darwen</a>.</li><li>⚠️ No hotel found for tonight or the 25th.</li></ul><p class="bring"><strong>Bring:</strong> all bags (you leave the hotel)</p></section>
+<section class="day" data-day="2026-12-25"><h3>Fri 25 Dec · Christmas Day 🎄</h3><ul><li>12:00 meet Martin, <a href="https://www.google.com/maps/search/?api=1&amp;query=Oswaldtwistle">Oswaldtwistle</a>.</li><li>15:00 🦃 Christmas dinner, <a href="https://www.google.com/maps/search/?api=1&amp;query=Lytham+St+Annes">Lytham St Annes</a> (about 45 min) <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Oswaldtwistle&amp;destination=Lytham+St+Annes">directions</a></li><li>Free cancellation on the Marriott ends 23:59 tonight.</li></ul></section>
+<section class="day" data-day="2026-12-26"><h3>Sat 26 Dec · Boxing Day</h3><ul><li>Check the Aer Lingus app: strike day, tomorrow may see knock-on delays. <a href="https://mail.google.com/mail/u/0/#all/1a12711055f26e8f">📧 Aer Lingus booking</a></li><li>From 16:00 check in at <a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Marriott+Hotel+Piccadilly+M1+2PG">Marriott Piccadilly</a>, Manchester. £126.50 paid at the hotel, booking in Kristen's name. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Oswaldtwistle&amp;destination=Manchester+Marriott+Hotel+Piccadilly+M1+2PG">directions</a> <a href="https://mail.google.com/mail/u/0/#all/1a205a7c6f201aaa">📧 Marriott booking</a></li><li>Evening with Liam.</li><li>Top up fuel to the level you collected it at.</li></ul></section>
+<section class="day" data-day="2026-12-27"><h3>Sun 27 Dec · fly home</h3><ul><li>~08:15 leave the Marriott. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Manchester+Marriott+Hotel+Piccadilly+M1+2PG&amp;destination=SIXT+Manchester+Airport+Car+Rental+Village+M22+5WH">directions</a></li><li>09:00 return the car to <a href="https://www.google.com/maps/search/?api=1&amp;query=SIXT+Manchester+Airport+Car+Rental+Village+M22+5WH">SIXT, Car Rental Village</a>, same fuel level; shuttle to T2. <a href="https://mail.google.com/mail/u/0/#all/1a20618e46cffa20">📧 SIXT booking</a></li><li>12:00 EI 3323 to Dublin (10C · 10D). <strong>US Preclearance in Dublin</strong> (Charles: green card).</li><li>15:50 EI 125 to Chicago, land 18:20 (domestic arrival). Pick up the car at O'Hare (use your photo of the row).</li><li>Collect the dog from Jeanne's.</li></ul><p class="bring"><strong>Bring:</strong> <strong>passports, green card</strong>, boarding passes, parking ticket</p></section>
+  </div>
 
   <h2 id="plans">📅 Plans</h2>
   <div class="scroll"><table>
@@ -124,12 +147,14 @@
   </table></div>
 
   <h2 id="car">🚗 Car hire</h2>
-  <div class="note warn"><strong>No car hire booking found</strong> in Charles's Gmail. If it's booked under another email or app, add the details here. If not, book soon: Christmas week sells out, and the plans need a car (Darwen, Oswaldtwistle, Lytham St Annes).</div>
+  <div class="note">Booked with <strong>SIXT</strong> and paid. <a href="https://mail.google.com/mail/u/0/#all/1a20618e46cffa20">📧 SIXT booking</a></div>
   <div class="scroll"><table>
-    <tr><th>Pick up</th><td>Sat 19 Dec, about 08:30 · Manchester Airport <a href="https://www.manchesterairport.co.uk/at-the-airport/car-rental">Car Rental Village</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Airport+Car+Rental+Village+M22+5WH">Ringway Road, M22 5WH</a> (free bus from each terminal, every 10 min)</td></tr>
-    <tr><th>Drop off</th><td>Sun 27 Dec by about 09:30, before the 12:00 flight</td></tr>
+    <tr><th>Car</th><td>Standard SUV (Jeep Compass, Peugeot 3008 or similar) · <strong>manual</strong> · 5 seats, 4 bags</td></tr>
+    <tr><th>Pick up</th><td><strong>09:00</strong> Sat 19 Dec · Manchester Airport <a href="https://www.manchesterairport.co.uk/at-the-airport/car-rental">Car Rental Village</a>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Airport+Car+Rental+Village+M22+5WH">Ringway Road, M22 5WH</a> (free bus from each terminal, every 10 min)</td></tr>
+    <tr><th>Drop off</th><td><strong>09:00</strong> Sun 27 Dec, same place · same fuel level as at pick-up</td></tr>
+    <tr><th>Paid</th><td>£489.91 paid. £300 deposit held on the card at pick-up. 1,100 miles included. No damage cover bought (you're liable for damage unless your card covers it)</td></tr>
     <tr><th>Bring</th><td>Driving licence · <strong>credit card in the driver's name</strong> (for the deposit) · passport</td></tr>
-    <tr><th>Rules</th><td>Drive on the <strong>left</strong> · speeds are in mph · a US licence is fine for visitors (12 months), no permit needed · most hire cars are manual, so <strong>book an automatic</strong> if you need one</td></tr>
+    <tr><th>Rules</th><td>Drive on the <strong>left</strong> · speeds are in mph · a US licence is fine for visitors (12 months), no permit needed · the booking is a <strong>manual</strong>; ask at the desk if you want an automatic</td></tr>
     <tr><th>Christmas</th><td>Most petrol stations and rental desks close or run short hours on 25 Dec, so fill up on the 24th</td></tr>
   </table></div>
 
@@ -189,9 +214,11 @@
     <li><label><input type="checkbox"><span>Check in online: opens Thu 17 Dec, about 16:00</span></label></li>
     <li><label><input type="checkbox"><span>Tell your banks you're travelling; bring a no-fee card and some pounds</span></label></li>
     <li><label><input type="checkbox"><span>Sort where you're staying 24–27 Dec</span></label></li>
-    <li><label><input type="checkbox"><span><strong>Car hire</strong>: confirm the booking or book one (automatic?)</span></label></li>
+    <li><label><input type="checkbox"><span>Check in on the SIXT app (car hire)</span></label></li>
+    <li><label><input type="checkbox"><span>Decide on O'Hare parking (Lot G about $16/day)</span></label></li>
+    <li><label><input type="checkbox"><span>Dog to Jeanne's, Thu 17 Dec</span></label></li>
     <li><label><input type="checkbox"><span>Travel insurance</span></label></li>
-    <li><label><input type="checkbox"><span>Be at ORD T3 by about 13:00 on Fri 18 Dec</span></label></li>
+    <li><label><input type="checkbox"><span>Leave home Thu 17 Dec with everything; be at ORD T3 by about 13:00 Fri 18 Dec</span></label></li>
   </ul>
   <h3>Packing</h3>
   <ul class="check">
@@ -217,9 +244,21 @@
     <tr><th>Strike news</th><td><a href="https://www.rte.ie/news/">RTÉ News</a> · <a href="https://www.forsa.ie/">Fórsa</a> · <a href="https://www.aerlingus.com/support/disrupted-flights/latest-travel-updates/">Aer Lingus travel updates</a></td></tr>
     <tr><th>Weather</th><td><a href="https://weather.metoffice.gov.uk/forecast/gcw3f198q">Met Office: Accrington</a> · <a href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">UK weather warnings</a></td></tr>
     <tr><th>Travel</th><td><a href="https://www.manchesterairport.co.uk/at-the-airport/car-rental">Manchester Airport car hire</a> · <a href="https://www.nationalrail.co.uk/">National Rail</a> · <a href="https://www.google.com/maps/dir/Manchester+Airport/Mercure+Blackburn+Dunkenhalgh+Hotel">Airport → hotel directions</a> · <a href="https://www.google.com/maps/dir/Oswaldtwistle/Lytham+St+Annes">Oswaldtwistle → Lytham</a></td></tr>
+    <tr><th>Emails</th><td><a href="https://mail.google.com/mail/u/0/#all/1a12711055f26e8f">📧 Aer Lingus booking</a> · <a href="https://mail.google.com/mail/u/0/#all/1a27a284a9002d37">📧 Aer Lingus check-in email</a> · <a href="https://mail.google.com/mail/u/0/#all/1a20618e46cffa20">📧 SIXT booking</a> · <a href="https://mail.google.com/mail/u/0/#all/1a127201930a560d">📧 Mercure booking</a> · <a href="https://mail.google.com/mail/u/0/#all/1a205a7c6f201aaa">📧 Marriott booking</a><br><span class="muted">Open in Charles's Gmail.</span></td></tr>
+    <tr><th>Parking</th><td><a href="https://www.flychicago.com/ohare/tofrom/parking/Pages/Economy.aspx">O'Hare economy parking</a></td></tr>
     <tr><th>Other</th><td><a href="https://www.visible.com/help/international-services">Visible Global Pass</a> · <a href="https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta">UK ETA</a> · <a href="https://all.accor.com/hotel/6617/index.en.shtml">Mercure Dunkenhalgh</a> · <a href="https://www.marriott.com/en-us/hotels/manpm-manchester-marriott-hotel-piccadilly/overview/">Marriott Piccadilly</a></td></tr>
   </table></div>
 </main>
+<script>
+  (() => {
+    const days=[...document.querySelectorAll(".day")], pick=document.getElementById("daypick");
+    const show=k=>{days.forEach(d=>d.hidden=d.dataset.day!==k);pick.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===k));try{localStorage.setItem("xmas2026-day",k)}catch(e){}};
+    days.forEach(d=>{const b=document.createElement("button");b.type="button";b.dataset.day=d.dataset.day;b.textContent=d.querySelector("h3").textContent.split(" · ")[0].replace(" Dec","");b.onclick=()=>show(d.dataset.day);pick.append(b);});
+    const t=new Date(), today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+    const keys=days.map(d=>d.dataset.day);
+    show(keys.includes(today)?today:(today<keys[0]?keys[0]:keys[keys.length-1]));
+  })();
+</script>
 <script>
   document.querySelectorAll("ul.check input").forEach((box, i) => {
     const key = "xmas2026-" + i;
