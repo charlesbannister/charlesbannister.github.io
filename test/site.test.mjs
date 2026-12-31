@@ -239,7 +239,7 @@ test("the public blog links to a standalone article with its diagram and reader 
   assert.match(blog, new RegExp(`href="${slug}/"`));
 
   const article = readRequired(`src/blog/${slug}/index.html`);
-  assert.match(article, /<h1[^>]*>Automation Pitfalls: Focusing on reducing stock<\/h1>/);
+  assert.match(article, /<h1[^>]*>Automation Pitfalls: Focusing Only on Clearing the Backlog<\/h1>/);
   assert.match(article, /Sometimes the easiest way to get through the pile is to change what goes into it\./);
   assert.match(article, /href="\.\.\/" aria-label="Back to Blog"/);
   assert.match(article, /src="work-queue\.png" alt="[^"]+"/);
