@@ -231,3 +231,20 @@ test("visitors can send a message instead of booking a call", () => {
   }
   assert.match(readRequired("src/contact.html"), /data-mode="message" hidden/);
 });
+
+test("the public blog links to a standalone article with its diagram and reader controls", () => {
+  assert.match(readRequired("src/index.html"), /href="blog\/">Blog<\/a>/);
+  const blog = readRequired("src/blog/index.html");
+  const slug = "automation-pitfalls-focusing-on-reducing-stock";
+  assert.match(blog, new RegExp(`href="${slug}/"`));
+
+  const article = readRequired(`src/blog/${slug}/index.html`);
+  assert.match(article, /<h1[^>]*>Automation Pitfalls: Focusing on reducing stock<\/h1>/);
+  assert.match(article, /Sometimes the easiest way to get through the pile is to change what goes into it\./);
+  assert.match(article, /href="\.\.\/" aria-label="Back to Blog"/);
+  assert.match(article, /src="work-queue\.png" alt="[^"]+"/);
+  assert.ok(statSync(projectPath(`src/blog/${slug}/work-queue.png`)).size > 0);
+  assert.match(article, /src="\.\.\/reader\.js"/);
+  assert.match(article, /aria-label="Full screen reading"/);
+  assert.doesNotMatch(article, /noindex/);
+});

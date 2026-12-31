@@ -1,0 +1,226 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("../assets/font-4.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("../assets/font-3.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0d10;
+  --control: #121318;
+  --panel: #1c1f26;
+  --text: #eeeae2;
+  --soft: #b7b2a8;
+  --muted: #9b978e;
+  --line: #303138;
+  --accent: #e8c37a;
+  --glow: rgba(232, 195, 122, .07);
+  --serif: Newsreader, Georgia, serif;
+  --sans: system-ui, sans-serif;
+  --toolbar-height: calc(60px + env(safe-area-inset-top));
+  background-color: var(--bg);
+}
+
+:root[data-reader-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f3ec;
+  --control: #efebe2;
+  --panel: #f7f3ea;
+  --text: #1d1b17;
+  --soft: #4c473e;
+  --muted: #6b6559;
+  --line: #d5cec1;
+  --accent: #885b0f;
+  --glow: rgba(154, 106, 18, .07);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 80% -10%, var(--glow), transparent 60%) fixed;
+  color: var(--text);
+  font: 15px/1.55 var(--sans);
+}
+a { color: inherit; text-underline-offset: .2em; }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: fixed; top: 8px; left: 12px; z-index: 5; padding: 8px; background: var(--panel); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.reading-progress {
+  position: fixed;
+  z-index: 4;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: var(--accent);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+.reader-toolbar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--toolbar-height);
+  padding: env(safe-area-inset-top) max(clamp(12px, 3vw, 28px), env(safe-area-inset-right)) 0
+    max(clamp(12px, 3vw, 28px), env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(16px);
+  transition: transform .25s;
+}
+.reader-title {
+  flex: 1;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+}
+.reader-toolbar.is-scrolled .reader-title { opacity: 1; }
+.reader-toolbar.is-hidden:not(:focus-within),
+.is-focused .reader-toolbar:not(.is-revealed):not(:focus-within) { transform: translateY(-100%); }
+.reader-control {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--control);
+  color: var(--soft);
+  cursor: pointer;
+}
+.reader-control:hover,
+.reader-control[aria-expanded="true"] { color: var(--text); border-color: var(--muted); }
+.reader-control svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.collapse-icon, .moon-icon, .is-focused .expand-icon,
+[data-reader-theme="light"] .sun-icon { display: none; }
+.is-focused .collapse-icon, [data-reader-theme="light"] .moon-icon { display: block; }
+
+.reading-preferences {
+  position: absolute;
+  top: calc(100% - 5px);
+  right: max(clamp(12px, 3vw, 28px), env(safe-area-inset-right));
+  display: grid;
+  gap: 12px;
+  width: min(250px, calc(100% - 24px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 16px 35px -18px #0009;
+}
+.reading-preferences label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.reading-preferences input { width: 100%; margin: 0; accent-color: var(--accent); }
+
+.reader-article {
+  max-width: var(--reader-width, 66ch);
+  margin: 0 auto;
+  padding: 4vh max(clamp(20px, 5vw, 24px), env(safe-area-inset-right)) 18vh
+    max(clamp(20px, 5vw, 24px), env(safe-area-inset-left));
+  font-size: var(--reader-size, 19px);
+  scroll-margin-top: var(--toolbar-height);
+}
+.article-heading h1 {
+  margin: .5em 0 .45em;
+  font: 400 clamp(1.9em, 5.4vw, 2.9em)/1.06 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 2em;
+  padding-bottom: 2em;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 14px var(--sans);
+}
+.article-prose {
+  color: color-mix(in srgb, var(--text) 94%, var(--bg));
+  font-family: var(--serif);
+  line-height: var(--reader-spacing, 1.65);
+  overflow-wrap: anywhere;
+}
+.article-prose h2 {
+  margin: 2em 0 .6em;
+  color: var(--text);
+  font: 600 .8em/1.4 var(--sans);
+  letter-spacing: .02em;
+}
+.article-prose p, .article-prose ul { margin: 0 0 1.05em; }
+.article-prose ul { padding-inline-start: 1.2em; }
+.article-prose li { margin-block: .3em; }
+.article-prose li::marker { color: var(--accent); }
+.article-prose > p:first-of-type { display: flow-root; }
+.article-prose > p:first-of-type::first-letter {
+  float: left;
+  padding: .06em .1em 0 0;
+  color: var(--accent);
+  font-size: 3.4em;
+  line-height: .9;
+}
+.article-figure { margin: 1.6em -8px 1.8em; }
+.article-figure a { display: block; border-radius: 10px; }
+.article-figure img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.article-footer {
+  margin-top: 3em;
+  padding-top: 2em;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font: 14px var(--sans);
+}
+
+.is-focused .reading-progress { height: 3px; }
+.is-focused .article-footer { visibility: hidden; }
+.fullscreen-exit {
+  position: fixed;
+  z-index: 3;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  opacity: .65;
+}
+.fullscreen-exit:hover, .fullscreen-exit:focus-visible { opacity: 1; }
+
+@media (max-width: 640px) {
+  .article-heading h1 { font-size: clamp(1.6em, 8vw, 2.2em); }
+  .article-prose > p:first-of-type::first-letter { font-size: 2.8em; }
+}
+@media (pointer: coarse) {
+  .reader-control { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-toolbar { transition: none; }
+}
