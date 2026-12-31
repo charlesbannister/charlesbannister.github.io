@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("../assets/font-4.woff2") format("woff2");
+  font-display: swap;
+}
+
+.blog-index {
+  --blog-secondary: color-mix(in srgb, var(--ink) 76%, var(--cream));
+  font-size: 17px;
+  padding-block: clamp(48px, 8vw, 108px) clamp(52px, 9vw, 112px);
+}
+
+.blog-intro { margin-block-end: clamp(32px, 5vw, 58px); }
+.blog-intro h1 {
+  margin: 0;
+  font: 400 clamp(3.6rem, 8vw, 6rem)/.95 Newsreader, Georgia, serif;
+  letter-spacing: -.035em;
+}
+.blog-intro p {
+  margin: .65em 0 0;
+  color: var(--blog-secondary);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.blog-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+.blog-post { border-block-end: 1px solid var(--line); }
+.blog-post-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5.5vw, 80px);
+  padding-block: clamp(26px, 4.5vw, 56px);
+  text-decoration: none;
+}
+.blog-post-link h2 {
+  margin: 0;
+  font: 400 clamp(1.95rem, 3.6vw, 3.25rem)/1.04 Newsreader, Georgia, serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.blog-post-link:hover h2,
+.blog-post-link:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-thickness: .05em;
+  text-underline-offset: .14em;
+}
+.blog-post-link:focus-visible { outline: 2px solid var(--lime); }
+.blog-post-excerpt {
+  max-width: 48ch;
+  margin: .8em 0 0;
+  color: var(--blog-secondary);
+}
+.blog-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 1.25em 0 0;
+  color: var(--blog-secondary);
+  font-size: .875rem;
+}
+.blog-post-arrow {
+  color: var(--lime);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.blog-post-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  padding: clamp(8px, 1.3vw, 18px);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 60%, var(--cream));
+}
+
+@media (max-width: 700px) {
+  .blog-post-link {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .blog-post-thumbnail { max-width: 480px; }
+}

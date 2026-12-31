@@ -7,6 +7,7 @@
   <link rel="canonical" href="https://charlesbannister.com/blog/">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../consultancy.css">
+  <link rel="stylesheet" href="index.css">
   <title>Blog | Charles Bannister</title>
 </head>
 <body>
@@ -23,12 +24,23 @@
       <a class="talk" href="../contact.html">Book a free call</a>
     </nav>
   </header>
-  <main class="wrap band" id="main">
-    <h1>Blog</h1>
-    <article class="blog-entry">
-      <h2><a href="automation-pitfalls-focusing-on-reducing-stock/">Automation Pitfalls: Focusing Only on Clearing the Backlog</a></h2>
-      <p>Before you automate how work gets done, look at how it gets to you in the first place.</p>
-    </article>
+  <main class="wrap blog-index" id="main">
+    <div class="blog-intro">
+      <h1>Blog</h1>
+      <p>Articles on automation and custom software.</p>
+    </div>
+    <ul class="blog-posts" role="list">
+      <li class="blog-post">
+        <a class="blog-post-link" href="automation-pitfalls-focusing-on-reducing-stock/" aria-labelledby="backlog-title">
+          <div class="blog-post-summary">
+            <h2 id="backlog-title">Automation Pitfalls: Focusing Only on Clearing the Backlog</h2>
+            <p class="blog-post-excerpt">Before you automate how work gets done, look at how it gets to you in the first place.</p>
+            <p class="blog-post-meta">2 min read <span class="blog-post-arrow" aria-hidden="true">→</span></p>
+          </div>
+          <img class="blog-post-thumbnail" src="automation-pitfalls-focusing-on-reducing-stock/work-queue.png" alt="" width="1392" height="530">
+        </a>
+      </li>
+    </ul>
   </main>
 </body>
 </html>

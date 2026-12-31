@@ -237,12 +237,15 @@ test("the public blog links to a standalone article with its diagram and reader 
   const blog = readRequired("src/blog/index.html");
   const slug = "automation-pitfalls-focusing-on-reducing-stock";
   assert.match(blog, new RegExp(`href="${slug}/"`));
+  assert.match(blog, /<ul class="blog-posts"[^>]*>/);
 
   const article = readRequired(`src/blog/${slug}/index.html`);
   assert.match(article, /<h1[^>]*>Automation Pitfalls: Focusing Only on Clearing the Backlog<\/h1>/);
+  assert.doesNotMatch(article, /<p>Automation Pitfalls: Focusing Only on Clearing the Backlog<\/p>/);
   assert.match(article, /Sometimes the easiest way to get through the pile is to change what goes into it\./);
   assert.match(article, /href="\.\.\/" aria-label="Back to Blog"/);
   assert.match(article, /src="work-queue\.png" alt="[^"]+"/);
+  assert.match(article, /<img[^>]+src="work-queue\.png"[^>]*>\s*<\/a>\s*<figcaption>[^<]+<\/figcaption>/);
   assert.ok(statSync(projectPath(`src/blog/${slug}/work-queue.png`)).size > 0);
   assert.match(article, /src="\.\.\/reader\.js"/);
   assert.match(article, /aria-label="Full screen reading"/);
